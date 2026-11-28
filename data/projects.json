@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T13:26:18+00:00",
+  "generated_at": "2026-11-28T21:12:23+00:00",
   "source": "api-privada",
   "projects": [
     {
@@ -32,7 +32,7 @@
           "url": "https://mangrovex.github.io/cognira-enterprise/"
         }
       ],
-      "pushed_at": "2026-11-28T04:50:29Z",
+      "pushed_at": "2026-11-28T15:27:43Z",
       "stars": 0,
       "auto": false,
       "new": true
@@ -66,7 +66,7 @@
           "url": "https://mangrovex.github.io/cognira/"
         }
       ],
-      "pushed_at": "2026-11-28T04:50:29Z",
+      "pushed_at": "2026-11-28T15:27:43Z",
       "stars": 0,
       "auto": false,
       "new": true
@@ -105,7 +105,7 @@
           "url": "https://mangrovex.github.io/musubi/"
         }
       ],
-      "pushed_at": "2026-11-27T03:38:59Z",
+      "pushed_at": "2026-11-28T15:38:41Z",
       "stars": 0,
       "auto": false,
       "new": false
@@ -407,6 +407,30 @@
       "new": false
     },
     {
+      "name": "nexblo",
+      "code": "mangrovex/nexblo",
+      "icon": "🆕",
+      "vis": "public",
+      "st": "wip",
+      "cat": [],
+      "featured": false,
+      "desc": "Nuevo repositorio, recién creado.",
+      "bullets": [],
+      "tags": [
+        "HTML"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/nexblo"
+        }
+      ],
+      "pushed_at": "2026-11-28T18:34:25Z",
+      "stars": 0,
+      "auto": true,
+      "new": true
+    },
+    {
       "name": "rizoma",
       "code": "rizoma",
       "icon": "🆕",
@@ -599,12 +623,11 @@
     "sammy",
     "school",
     "openedunav",
-    "OdooHA",
     "Workshop_ACE"
   ],
   "counts": {
-    "active": 13,
-    "public": 29,
-    "private": 35
+    "active": 14,
+    "public": 30,
+    "private": 34
   }
 }
