@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T03:02:32+00:00",
+  "generated_at": "2026-11-29T03:06:35+00:00",
   "source": "api-privada",
   "projects": [
     {
@@ -107,7 +107,7 @@
     },
     {
       "name": "b2bridge",
-      "desc": "",
+      "desc": "Aplicación web basada en Vaadin y Spring Boot con interfaz de gestión y paneles.",
       "vis": "private"
     },
     {
@@ -139,7 +139,7 @@
     },
     {
       "name": "cablecaribe",
-      "desc": "",
+      "desc": "Conjunto de módulos de Odoo para gestión administrativa y contable.",
       "vis": "private"
     },
     {
@@ -182,12 +182,12 @@
     },
     {
       "name": "cognira-odoo",
-      "desc": "",
+      "desc": "Suite para integrar agentes de inteligencia artificial, recuperación de información y controles de seguridad en Odoo 19.",
       "vis": "private"
     },
     {
       "name": "contigo_app",
-      "desc": "",
+      "desc": "Aplicación móvil desarrollada con Flutter para la iniciativa Contigo.",
       "vis": "private"
     },
     {
@@ -357,12 +357,12 @@
     },
     {
       "name": "fifoan-platform",
-      "desc": "",
+      "desc": "Módulo de Odoo 19 para planificación y análisis financiero, pronósticos y escenarios.",
       "vis": "private"
     },
     {
       "name": "fintec-iso20022",
-      "desc": "",
+      "desc": "Framework Python para analizar, construir y administrar mensajes financieros ISO 20022.",
       "vis": "private"
     },
     {
@@ -482,7 +482,7 @@
     },
     {
       "name": "Hydriapac",
-      "desc": "",
+      "desc": "Proyecto de integración desarrollado con Zato.",
       "vis": "private"
     },
     {
@@ -528,12 +528,12 @@
           "url": "https://github.com/mangrovex/mangrovex.github.io"
         }
       ],
-      "pushed_at": "2026-11-29T03:02:23Z",
+      "pushed_at": "2026-11-29T03:02:32Z",
       "stars": 0
     },
     {
       "name": "mangrovex17",
-      "desc": "",
+      "desc": "Espacio de desarrollo de módulos y personalizaciones para Odoo 17.",
       "vis": "private"
     },
     {
@@ -543,12 +543,12 @@
     },
     {
       "name": "medec",
-      "desc": "",
+      "desc": "Módulos personalizados de Odoo para procesos administrativos y contables de MEDEC.",
       "vis": "private"
     },
     {
       "name": "medec_app",
-      "desc": "",
+      "desc": "Aplicación móvil de MEDEC desarrollada con Flutter.",
       "vis": "private"
     },
     {
@@ -691,7 +691,7 @@
     },
     {
       "name": "odoo-namirial",
-      "desc": "",
+      "desc": "Conectores de Odoo 19 para enviar documentos a firma electrónica mediante Namirial eviSign.",
       "vis": "private"
     },
     {
@@ -701,7 +701,7 @@
     },
     {
       "name": "openedunav",
-      "desc": "",
+      "desc": "Sistema integrado de educación basado en módulos y personalizaciones de Odoo.",
       "vis": "private"
     },
     {
@@ -750,7 +750,7 @@
     },
     {
       "name": "pos_cr",
-      "desc": "",
+      "desc": "Personalización del punto de venta de Odoo 17 para operar con dos monedas.",
       "vis": "private"
     },
     {
@@ -799,7 +799,7 @@
     },
     {
       "name": "rizoma",
-      "desc": "",
+      "desc": "Suite para gestionar procesos de medicina prepagada en Odoo.",
       "vis": "private"
     },
     {
@@ -809,7 +809,7 @@
     },
     {
       "name": "runakuna",
-      "desc": "",
+      "desc": "Servicio de búsqueda y comparación de entidades basado en la API de código abierto yente.",
       "vis": "private"
     },
     {
@@ -847,7 +847,7 @@
     },
     {
       "name": "teudoo",
-      "desc": "",
+      "desc": "Suite de Odoo 19 para la gestión de operaciones de agentes de carga y logística.",
       "vis": "private"
     },
     {

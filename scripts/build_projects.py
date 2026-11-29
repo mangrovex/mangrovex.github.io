@@ -48,7 +48,8 @@ def main():
     for repo in repos:
         name = repo["name"]
         if repo["private"]:
-            projects.append({"name": name, "desc": repo.get("description") or "", "vis": "private"})
+            description = repo.get("description") or cfg.get("private_descriptions", {}).get(name, "")
+            projects.append({"name": name, "desc": description, "vis": "private"})
             continue
         card = cards.get(name, {})
         links = [{"label": "Repositorio", "url": repo["html_url"]}] + card.get("links", [])

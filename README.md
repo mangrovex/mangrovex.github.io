@@ -21,4 +21,5 @@ propio, se usa una ilustración creada para el catálogo; los nuevos proyectos
 sin icono y los privados muestran un monograma neutro. Añade el icono público
 original al directorio y actualiza ese mapa cuando esté disponible.
 Las descripciones y presentaciones personalizadas de proyectos públicos se
-configuran en `cards`; las descripciones de privados provienen de GitHub.
+configuran en `cards`. Para privados se usa la descripción de GitHub; si no
+existe, se utiliza la descripción de `private_descriptions` en el catálogo.

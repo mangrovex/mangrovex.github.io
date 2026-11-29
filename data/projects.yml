@@ -269,3 +269,28 @@ cards:
   - smart_home_animation
   description: Ejemplo de aplicación Flutter para un hogar inteligente, con animaciones,
     transiciones y efecto parallax.
+private_descriptions:
+  b2bridge: Aplicación web basada en Vaadin y Spring Boot con interfaz de gestión
+    y paneles.
+  cablecaribe: Conjunto de módulos de Odoo para gestión administrativa y contable.
+  cognira-odoo: Suite para integrar agentes de inteligencia artificial, recuperación
+    de información y controles de seguridad en Odoo 19.
+  contigo_app: Aplicación móvil desarrollada con Flutter para la iniciativa Contigo.
+  fifoan-platform: Módulo de Odoo 19 para planificación y análisis financiero, pronósticos
+    y escenarios.
+  fintec-iso20022: Framework Python para analizar, construir y administrar mensajes
+    financieros ISO 20022.
+  Hydriapac: Proyecto de integración desarrollado con Zato.
+  mangrovex17: Espacio de desarrollo de módulos y personalizaciones para Odoo 17.
+  medec: Módulos personalizados de Odoo para procesos administrativos y contables
+    de MEDEC.
+  medec_app: Aplicación móvil de MEDEC desarrollada con Flutter.
+  odoo-namirial: Conectores de Odoo 19 para enviar documentos a firma electrónica
+    mediante Namirial eviSign.
+  openedunav: Sistema integrado de educación basado en módulos y personalizaciones
+    de Odoo.
+  pos_cr: Personalización del punto de venta de Odoo 17 para operar con dos monedas.
+  rizoma: Suite para gestionar procesos de medicina prepagada en Odoo.
+  runakuna: Servicio de búsqueda y comparación de entidades basado en la API de código
+    abierto yente.
+  teudoo: Suite de Odoo 19 para la gestión de operaciones de agentes de carga y logística.
