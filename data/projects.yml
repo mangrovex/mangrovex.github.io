@@ -1,4 +1,4 @@
-# Presentación de proyectos públicos e iconos propios.
+# Presentación de proyectos públicos e iconos.
 # Los repositorios privados se generan solo con nombre y descripción.
 project_icons:
   chaskidoo: assets/projects/chaskidoo.svg
@@ -11,6 +11,23 @@ project_icons:
   nexblo-tutorial: assets/projects/nexblo.svg
   panache: assets/projects/panache.png
   postman-to-openapi: assets/projects/postman-to-openapi.svg
+  mangrovex: assets/mangrovex-icon.svg
+  account_facturaec_invoice: assets/projects/account_facturaec_invoice.svg
+  AxelorCourse: assets/projects/AxelorCourse.svg
+  banner_carousel_odoo: assets/projects/banner_carousel_odoo.svg
+  CursoBP: assets/projects/CursoBP.svg
+  CursoDA: assets/projects/CursoDA.svg
+  CursoPython: assets/projects/CursoPython.svg
+  Curso_API_rest: assets/projects/Curso_API_rest.svg
+  eActividades: assets/projects/eActividades.svg
+  fastApiOdoo: assets/projects/fastApiOdoo.svg
+  flutter_odoo_repository: assets/projects/flutter_odoo_repository.svg
+  flutter_paymentez_sdk: assets/projects/flutter_paymentez_sdk.svg
+  frac2023: assets/projects/frac2023.svg
+  mycompany: assets/projects/mycompany.svg
+  RabbitMQCourse: assets/projects/RabbitMQCourse.svg
+  RESGASA: assets/projects/RESGASA.svg
+  smart_home_animation: assets/projects/smart_home_animation.svg
 cards:
 - name: Cognira Enterprise
   repos:
@@ -122,8 +139,7 @@ cards:
   categories:
   - fin
   - mobile
-  description: SDK en Flutter para integrar pagos con tarjeta mediante Paymentez en
-    apps móviles.
+  description: SDK de Flutter para integrar tarjetas y pagos mediante Paymentez.
   tags:
   - Flutter
   - Dart
@@ -136,7 +152,7 @@ cards:
   categories:
   - odoo
   - integ
-  description: Experimento de API externa en FastAPI conectada a Odoo.
+  description: Ejemplo de una API creada con FastAPI que utiliza Odoo como backend.
   tags:
   - FastAPI
   - Odoo
@@ -148,10 +164,12 @@ cards:
   status: prod
   categories:
   - odoo
-  description: Carrusel de banners para el sitio web de Odoo.
+  description: Componente Flutter para consultar y mostrar un carrusel de banners
+    publicados desde Odoo.
   tags:
-  - Odoo Website
-  - JavaScript
+  - Flutter
+  - Dart
+  - Odoo
 - name: Laboratorio17
   repos:
   - Laboratorio17
@@ -163,3 +181,91 @@ cards:
   tags:
   - Odoo 17
   - Python
+- name: account_facturaec_invoice
+  repos:
+  - account_facturaec_invoice
+  description: Complemento de Odoo para integrar la facturación con FacturaEC.
+- name: AxelorCourse
+  repos:
+  - AxelorCourse
+  description: Material de formación sobre Axelor, Java y Gradle, con sesiones, ejercicios
+    y plantillas.
+- name: crm-lead-routing
+  repos:
+  - crm-lead-routing
+  description: Módulos para Odoo 19 que asignan oportunidades mediante reglas y sincronizan
+    prospectos de Facebook Lead Ads.
+- name: CursoBP
+  repos:
+  - CursoBP
+  description: Material de curso sobre APIs REST y microservicios, con ejemplos y
+    laboratorios de Spring Boot.
+- name: CursoDA
+  repos:
+  - CursoDA
+  description: Recursos de formación para el diseño de aplicaciones móviles, experiencia
+    de usuario y desarrollo con Flutter.
+- name: CursoPython
+  repos:
+  - CursoPython
+  description: Curso introductorio de Python con guía, apuntes y ejercicios en cuadernos
+    interactivos.
+- name: Curso_API_rest
+  repos:
+  - Curso_API_rest
+  description: Recopilación de materiales para aprender diseño, desarrollo y seguridad
+    de APIs REST.
+- name: eActividades
+  repos:
+  - eActividades
+  description: Material de una charla sobre GitHub, desarrollo de software y trabajo
+    colaborativo.
+- name: flutter_odoo_repository
+  repos:
+  - flutter_odoo_repository
+  description: Biblioteca Dart para comunicar aplicaciones Flutter con Odoo, con caché
+    local y soporte sin conexión.
+- name: frac2023
+  repos:
+  - frac2023
+  description: Implementación de referencia de control de acceso mediante reconocimiento
+    facial, preparada para un evento de ESPOL.
+- name: mangrovex
+  repos:
+  - mangrovex
+  description: Repositorio del perfil de Manuel Vega en GitHub, con información profesional
+    y automatización de su presentación.
+- name: mangrovex.github.io
+  repos:
+  - mangrovex.github.io
+  description: Código del sitio personal de Manuel Vega y su catálogo de proyectos.
+- name: mycompany
+  repos:
+  - mycompany
+  description: Fork de una aplicación empresarial para pequeñas empresas basada en
+    la plataforma lsFusion.
+- name: nexblo
+  repos:
+  - nexblo
+  description: Sitio y propuesta de Nexblo, iniciativa para conectar Odoo con Hyperledger
+    Fabric y trazabilidad empresarial.
+- name: nexblo-odoo
+  repos:
+  - nexblo-odoo
+  description: Componentes de Nexblo para conectar Odoo con Hyperledger Fabric mediante
+    un gateway y una cola de integración.
+- name: RabbitMQCourse
+  repos:
+  - RabbitMQCourse
+  description: Material de formación y documentos de diseño sobre integración empresarial
+    con RabbitMQ.
+- name: RESGASA
+  repos:
+  - RESGASA
+  description: Repositorio de pruebas de desarrollo; la documentación pública no detalla
+    su finalidad.
+- name: smart_home_animation
+  repos:
+  - smart_home_animation
+  description: Ejemplo de aplicación Flutter para un hogar inteligente, con animaciones,
+    transiciones y efecto parallax.

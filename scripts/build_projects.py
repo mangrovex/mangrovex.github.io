@@ -35,7 +35,7 @@ def main():
     cfg = yaml.safe_load((ROOT / "data/projects.yml").read_text(encoding="utf-8"))
     icons = cfg.get("project_icons", {})
     cards = {c["repos"][0]: c for c in cfg.get("cards", [])
-             if len(c.get("repos", [])) == 1 and c["repos"][0] != "mangrovex.github.io"
+             if len(c.get("repos", [])) == 1 and not c.get("hide_repository")
              and c.get("visibility") != "private"}
     repos = fetch_repos()
     projects = []

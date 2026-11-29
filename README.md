@@ -16,8 +16,9 @@ Si falta el secreto o falla la consulta, la sincronización falla sin reemplazar
 el catálogo por una lista incompleta.
 
 Los iconos públicos están en `assets/projects/` y se asignan mediante
-`project_icons` en `data/projects.yml`. Los proyectos sin un icono público
-identificado, incluidos los privados, muestran un monograma neutro. Añade el
-icono público original al directorio y actualiza ese mapa cuando esté disponible.
+`project_icons` en `data/projects.yml`. Cuando no se ha encontrado un icono
+propio, se usa una ilustración creada para el catálogo; los nuevos proyectos
+sin icono y los privados muestran un monograma neutro. Añade el icono público
+original al directorio y actualiza ese mapa cuando esté disponible.
 Las descripciones y presentaciones personalizadas de proyectos públicos se
 configuran en `cards`; las descripciones de privados provienen de GitHub.
