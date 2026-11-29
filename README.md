@@ -31,19 +31,73 @@ Las descripciones y presentaciones personalizadas de proyectos públicos se
 configuran en `cards`. Para privados se usa la descripción de GitHub; si no
 existe, se utiliza la descripción de `private_descriptions` en el catálogo.
 
-## Credencial de sincronización
+## Autorizar un repositorio privado
 
-`GH_PAT` debe ser un token de acceso preciso (fine-grained), del propietario
-correspondiente, limitado a los repositorios necesarios y con permiso de
-repositorio **Metadata: Read-only**, sin permisos de escritura ni acceso a
-contenido. Para descubrir automáticamente nuevos repositorios privados antes de
-autorizarlos, el token debe abarcar todos los repositorios de la cuenta; si se
-seleccionan repositorios concretos, hay que conceder acceso también a cada nuevo
-repositorio. Revisa su propietario, alcance, caducidad y rotación en la
-configuración del token de GitHub. El valor y sus permisos no se pueden
-inspeccionar desde el secreto de Actions.
+La publicación de un repositorio privado requiere dos autorizaciones distintas:
+acceso al token y autorización para mostrar su nombre y descripción en el sitio.
+La lista, el catálogo y su historial Git son públicos. Comprueba que ambos datos
+se puedan divulgar antes de continuar.
 
-La lista y el catálogo son públicos. Retirar una entrada impide futuras
-publicaciones, pero el historial Git, copias y buscadores pueden conservar
-información ya publicada. Revisa la lista cuando un repositorio se elimine o
-se reutilice su nombre.
+1. En GitHub, abre **Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens** y selecciona `mangrovex-site-catalog-metadata`.
+2. En **Access on @mangrovex**, pulsa **Edit** y, bajo **Only select
+   repositories**, agrega el repositorio privado. Conserva todos los ya
+   seleccionados y guarda. Mantén como único permiso de repositorio
+   **Metadata: Read-only**, sin permisos de cuenta, contenido ni escritura.
+   El token también puede leer los repositorios públicos. GitHub permite hasta
+   50 repositorios en la selección: si se alcanza ese límite, habrá que revisar
+   la arquitectura de acceso antes de agregar más.
+3. Añade el nombre exacto del repositorio a `private_allowlist` en
+   `data/projects.yml` y publica el cambio en `main`. Esta lista se compara sin
+   distinguir mayúsculas y minúsculas. Para una descripción alternativa cuando
+   GitHub no tenga una, añádela a `private_descriptions` en el mismo archivo.
+   Si GitHub ya tiene descripción, esta tiene prioridad.
+4. En **Actions → Sincronizar proyectos**, comprueba la ejecución provocada por
+   el cambio o usa **Run workflow** en `main`. Verifica que termine correctamente
+   y que la tarjeta aparezca en el sitio con solo nombre y descripción. Revisa
+   también los demás proyectos: una ejecución exitosa no garantiza por sí sola
+   que el token tenga acceso a todos los autorizados.
+
+Para retirar un privado, elimina su nombre de `private_allowlist` y ejecuta la
+sincronización; también retira su acceso del token si ya no se necesita. La
+retirada no borra los datos del historial Git, copias ni buscadores. Si un
+repositorio se elimina o se reutiliza su nombre, revisa la lista de autorización.
+
+## Renovar el token antes de que venza
+
+El token actual se llama `mangrovex-site-catalog-metadata`. GitHub indica que
+vence el **26 de febrero de 2027**; consulta siempre la fecha vigente en la
+configuración del token, porque cambia al renovarlo. Planifica la renovación con
+antelación. Si vence, la sincronización falla y el catálogo publicado permanece
+con los últimos datos generados.
+
+Para evitar una interrupción, crea primero un token de reemplazo y cambia el
+secreto antes de revocar el anterior:
+
+1. Abre **Settings → Developer settings → Personal access tokens → Fine-grained
+   tokens** en la cuenta `mangrovex` y genera un nuevo token con un nombre
+   identificable y una fecha de expiración apropiada.
+2. Selecciona el propietario `mangrovex`, **Only select repositories** y todos
+   los privados que deban seguir publicados. Confirma que el único permiso de
+   repositorio sea **Metadata: Read-only** y que no existan permisos de cuenta,
+   de contenido ni de escritura.
+3. Copia el valor mostrado una sola vez. En el repositorio
+   `mangrovex/mangrovex.github.io`, abre **Settings → Secrets and variables →
+   Actions → Repository secrets**, elige **GH_PAT → Update**, pega el valor y
+   guarda. No lo pegues en el chat, archivos, comandos con argumentos, capturas
+   ni logs. GitHub no permite leer después el valor guardado en el secreto.
+4. Ejecuta **Actions → Sincronizar proyectos → Run workflow** en `main`. Comprueba
+   el resultado, el catálogo y los proyectos privados esperados; revisa también
+   **pages build and deployment** si hubo cambios. Si falla, corrige el secreto
+   o los permisos antes de revocar el token anterior.
+5. Una vez validado el reemplazo, elimina o revoca el token anterior en la
+   configuración de tokens y registra la nueva fecha de vencimiento en esta guía.
+
+Si se usa **Regenerate token** en lugar de crear uno nuevo, el valor anterior
+se invalida y cualquier integración que lo use debe actualizarse. Sustituye
+`GH_PAT` inmediatamente y realiza la misma comprobación. El paso de diagnóstico
+que informa de alcances clásicos no demuestra los permisos de un token granular:
+revísalos en la página de configuración del propio token.
+
+Referencias: [tokens de acceso personal de GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) y
+[secretos de GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
