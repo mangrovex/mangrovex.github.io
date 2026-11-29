@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-11-29T02:06:39+00:00",
+  "generated_at": "2026-11-29T02:53:03+00:00",
   "source": "api-privada",
   "projects": [
     {
       "name": "Cognira Enterprise",
       "code": "iniciativa en evolución",
-      "icon": "◌",
       "vis": "public",
+      "desc": "Evolución de Cognira hacia una plataforma corporativa para conectar conocimiento, sistemas, agentes y gobierno de IA bajo un solo punto de control.",
+      "icon_url": "cognira/assets/exec-5e0298ae-1bd3-470e-8f2d-5cc70344effb.png",
       "st": "plan",
       "cat": [
         "integ",
         "odoo"
       ],
       "featured": true,
-      "desc": "Evolución de Cognira hacia una plataforma corporativa para conectar conocimiento, sistemas, agentes y gobierno de IA bajo un solo punto de control.",
       "bullets": [
         "Odoo como primer conector; fuentes corporativas ampliadas por etapas",
         "Identidad, sensibilidad, aprobación humana y auditoría como controles transversales",
@@ -31,23 +31,19 @@
           "label": "Conocer Cognira Enterprise",
           "url": "https://mangrovex.github.io/cognira-enterprise/"
         }
-      ],
-      "pushed_at": "2026-11-28T21:12:24Z",
-      "stars": 0,
-      "auto": false,
-      "new": true
+      ]
     },
     {
       "name": "Cognira para Odoo",
       "code": "iniciativa en desarrollo",
-      "icon": "◌",
       "vis": "public",
+      "desc": "Iniciativa para gestionar la adopción de IA en Odoo como un portafolio de inversión y transformación, con evidencia, responsables y decisiones de escala.",
+      "icon_url": "cognira/assets/exec-5e0298ae-1bd3-470e-8f2d-5cc70344effb.png",
       "st": "wip",
       "cat": [
         "odoo"
       ],
       "featured": true,
-      "desc": "Iniciativa para gestionar la adopción de IA en Odoo como un portafolio de inversión y transformación, con evidencia, responsables y decisiones de escala.",
       "bullets": [
         "Priorización de casos por impacto, factibilidad, datos, riesgo y capacidad",
         "Criterios para avanzar, ajustar, detener o escalar cada iniciativa",
@@ -65,63 +61,99 @@
           "label": "Conocer Cognira",
           "url": "https://mangrovex.github.io/cognira/"
         }
-      ],
-      "pushed_at": "2026-11-28T21:12:24Z",
-      "stars": 0,
-      "auto": false,
-      "new": true
+      ]
     },
     {
-      "name": "Musubi",
-      "code": "mangrovex/musubi",
-      "icon": "🧶",
+      "name": "account_facturaec_invoice",
+      "code": "mangrovex/account_facturaec_invoice",
       "vis": "public",
-      "st": "wip",
+      "repo_name": "account_facturaec_invoice",
+      "desc": "Odoo addon for FacturaEC invoice integration.",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/account_facturaec_invoice"
+        }
+      ],
+      "pushed_at": "2026-11-25T23:51:28Z",
+      "stars": 0
+    },
+    {
+      "name": "AxelorCourse",
+      "code": "mangrovex/AxelorCourse",
+      "vis": "public",
+      "repo_name": "AxelorCourse",
+      "desc": "",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/AxelorCourse"
+        }
+      ],
+      "pushed_at": "2019-02-04T03:08:06Z",
+      "stars": 1
+    },
+    {
+      "name": "b2bridge",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "banner_carousel_odoo",
+      "code": "mangrovex/banner_carousel_odoo",
+      "vis": "public",
+      "repo_name": "banner_carousel_odoo",
+      "desc": "Carrusel de banners para el sitio web de Odoo.",
+      "icon_url": "",
+      "st": "prod",
       "cat": [
-        "integ",
-        "devops"
+        "odoo"
       ],
-      "featured": true,
-      "desc": "Framework de integración sobre Zato 4.1. Sistemas, APIs e IA conectados en un solo punto, de forma explícita y reproducible.",
-      "bullets": [
-        "CLI sin dependencias: init, profiles, validate, doctor",
-        "Perfiles dev / stage / prod con políticas progresivas",
-        "Docker Compose con Zato 4.1 + Caddy, CI en Python 3.11/3.12"
-      ],
+      "featured": false,
+      "bullets": [],
       "tags": [
-        "Python",
-        "Zato 4.1",
-        "Docker",
-        "Caddy",
-        "GitHub Actions"
+        "Odoo Website",
+        "JavaScript"
       ],
       "links": [
         {
           "label": "Repositorio",
-          "url": "https://github.com/mangrovex/musubi"
-        },
-        {
-          "label": "Sitio",
-          "url": "https://mangrovex.github.io/musubi/"
+          "url": "https://github.com/mangrovex/banner_carousel_odoo"
         }
       ],
-      "pushed_at": "2026-11-28T15:38:41Z",
-      "stars": 0,
-      "auto": false,
-      "new": false
+      "pushed_at": "2024-06-04T20:18:00Z",
+      "stars": 1
+    },
+    {
+      "name": "cablecaribe",
+      "desc": "",
+      "vis": "private"
     },
     {
       "name": "Chaskidoo",
-      "code": "mangrovex/chaskidoo · fork de rocketdoo",
-      "icon": "🏃",
+      "code": "mangrovex/chaskidoo",
       "vis": "public",
+      "repo_name": "chaskidoo",
+      "desc": "Entornos de desarrollo y despliegue de Odoo con Docker, con opciones flexibles de base de datos y proxy.",
+      "icon_url": "assets/projects/chaskidoo.svg",
       "st": "wip",
       "cat": [
         "odoo",
         "devops"
       ],
       "featured": true,
-      "desc": "Entornos de desarrollo y despliegue de Odoo con Docker, con opciones flexibles de base de datos y proxy.",
       "bullets": [
         "rkd init pregunta: PostgreSQL en Docker o en el VPS",
         "Proxy Nginx o Traefik a elección",
@@ -145,51 +177,168 @@
         }
       ],
       "pushed_at": "2026-11-26T01:32:10Z",
-      "stars": 0,
-      "auto": false,
-      "new": false
+      "stars": 0
     },
     {
-      "name": "flutter_paymentez_sdk",
-      "code": "mangrovex/flutter_paymentez_sdk",
-      "icon": "💳",
+      "name": "cognira-odoo",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "contigo_app",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "crm-lead-routing",
+      "code": "mangrovex/crm-lead-routing",
       "vis": "public",
-      "st": "prod",
-      "cat": [
-        "fin",
-        "mobile"
-      ],
+      "repo_name": "crm-lead-routing",
+      "desc": "",
+      "icon_url": "assets/projects/crm-lead-routing.png",
+      "st": "repo",
+      "cat": [],
       "featured": false,
-      "desc": "SDK en Flutter para integrar pagos con tarjeta mediante Paymentez en apps móviles.",
       "bullets": [],
       "tags": [
-        "Flutter",
-        "Dart",
-        "Pagos"
+        "Python"
       ],
       "links": [
         {
           "label": "Repositorio",
-          "url": "https://github.com/mangrovex/flutter_paymentez_sdk"
+          "url": "https://github.com/mangrovex/crm-lead-routing"
         }
       ],
-      "pushed_at": "2026-01-21T03:50:20Z",
-      "stars": 1,
-      "auto": false,
-      "new": false
+      "pushed_at": "2026-11-26T05:44:31Z",
+      "stars": 0
+    },
+    {
+      "name": "CursoBP",
+      "code": "mangrovex/CursoBP",
+      "vis": "public",
+      "repo_name": "CursoBP",
+      "desc": "Curso API Rest y Microservicios",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "HTML"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/CursoBP"
+        }
+      ],
+      "pushed_at": "2018-05-23T12:59:20Z",
+      "stars": 0
+    },
+    {
+      "name": "CursoDA",
+      "code": "mangrovex/CursoDA",
+      "vis": "public",
+      "repo_name": "CursoDA",
+      "desc": "Diseñando Apps",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/CursoDA"
+        }
+      ],
+      "pushed_at": "2020-03-07T13:31:25Z",
+      "stars": 0
+    },
+    {
+      "name": "CursoPython",
+      "code": "mangrovex/CursoPython",
+      "vis": "public",
+      "repo_name": "CursoPython",
+      "desc": "Curso: Python para Principiantes",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "Jupyter Notebook"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/CursoPython"
+        }
+      ],
+      "pushed_at": "2020-03-04T19:11:48Z",
+      "stars": 0
+    },
+    {
+      "name": "Curso_API_rest",
+      "code": "mangrovex/Curso_API_rest",
+      "vis": "public",
+      "repo_name": "Curso_API_rest",
+      "desc": "",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/Curso_API_rest"
+        }
+      ],
+      "pushed_at": "2020-06-10T00:48:27Z",
+      "stars": 0
+    },
+    {
+      "name": "eActividades",
+      "code": "mangrovex/eActividades",
+      "vis": "public",
+      "repo_name": "eActividades",
+      "desc": "Charla Github - Desarrollo de software",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/eActividades"
+        }
+      ],
+      "pushed_at": "2020-06-08T22:24:47Z",
+      "stars": 0
+    },
+    {
+      "name": "easydocs",
+      "desc": "Easy Docs Document Management",
+      "vis": "private"
     },
     {
       "name": "fastApiOdoo",
       "code": "mangrovex/fastApiOdoo",
-      "icon": "⚡",
       "vis": "public",
+      "repo_name": "fastApiOdoo",
+      "desc": "Experimento de API externa en FastAPI conectada a Odoo.",
+      "icon_url": "",
       "st": "arch",
       "cat": [
         "odoo",
         "integ"
       ],
       "featured": false,
-      "desc": "Experimento de API externa en FastAPI conectada a Odoo.",
       "bullets": [],
       "tags": [
         "FastAPI",
@@ -203,242 +352,84 @@
         }
       ],
       "pushed_at": "2023-02-25T16:59:33Z",
-      "stars": 1,
-      "auto": false,
-      "new": false
+      "stars": 1
     },
     {
-      "name": "banner_carousel_odoo",
-      "code": "mangrovex/banner_carousel_odoo",
-      "icon": "🖼️",
+      "name": "fifoan-platform",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "fintec-iso20022",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "flowtax",
+      "desc": "Repositorio para Odoo 19 en Docker ",
+      "vis": "private"
+    },
+    {
+      "name": "flutter_odoo_repository",
+      "code": "mangrovex/flutter_odoo_repository",
       "vis": "public",
-      "st": "prod",
-      "cat": [
-        "odoo"
-      ],
+      "repo_name": "flutter_odoo_repository",
+      "desc": "Modificación de Odoo Repository para integrarnos con Odo versión 12, 16 y 17 y flutter 3",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
       "featured": false,
-      "desc": "Carrusel de banners para el sitio web de Odoo.",
       "bullets": [],
       "tags": [
-        "Odoo Website",
-        "JavaScript"
-      ],
-      "links": [
-        {
-          "label": "Repositorio",
-          "url": "https://github.com/mangrovex/banner_carousel_odoo"
-        }
-      ],
-      "pushed_at": "2024-06-04T20:18:00Z",
-      "stars": 1,
-      "auto": false,
-      "new": false
-    },
-    {
-      "name": "Laboratorio17",
-      "code": "mangrovex/Laboratorio17",
-      "icon": "🧪",
-      "vis": "public",
-      "st": "arch",
-      "cat": [
-        "odoo"
-      ],
-      "featured": false,
-      "desc": "Laboratorio de pruebas y ejemplos sobre Odoo 17.",
-      "bullets": [],
-      "tags": [
-        "Odoo 17",
-        "Python"
-      ],
-      "links": [
-        {
-          "label": "Repositorio",
-          "url": "https://github.com/mangrovex/Laboratorio17"
-        }
-      ],
-      "pushed_at": null,
-      "stars": 0,
-      "auto": false,
-      "new": false
-    },
-    {
-      "name": "Despliegue de Odoo Enterprise",
-      "code": "odoo-enterprise-deploy · odoo-enterprise-addons · odoo-custom-addons",
-      "icon": "🚀",
-      "vis": "private",
-      "st": "prod",
-      "cat": [
-        "devops",
-        "odoo"
-      ],
-      "featured": true,
-      "desc": "Infraestructura y repositorios de addons para desplegar Odoo Enterprise de forma repetible.",
-      "bullets": [
-        "Scripts e imágenes de despliegue",
-        "Addons Enterprise y personalizados versionados por separado"
-      ],
-      "tags": [
-        "Docker",
-        "Odoo EE",
-        "Python"
-      ],
-      "links": [],
-      "pushed_at": "2026-04-01T19:25:26Z",
-      "stars": 0,
-      "auto": false,
-      "new": false
-    },
-    {
-      "name": "nginx-edge",
-      "code": "nginx-edge",
-      "icon": "🌐",
-      "vis": "private",
-      "st": "prod",
-      "cat": [
-        "devops"
-      ],
-      "featured": false,
-      "desc": "Configuración de borde con Nginx: proxy inverso, TLS y enrutamiento hacia los servicios.",
-      "bullets": [],
-      "tags": [
-        "Nginx",
-        "TLS"
-      ],
-      "links": [],
-      "pushed_at": null,
-      "stars": 0,
-      "auto": false,
-      "new": false
-    },
-    {
-      "name": "Entornos Odoo 17 / 19",
-      "code": "mangrovex17 · mangrovex19",
-      "icon": "🧰",
-      "vis": "private",
-      "st": "wip",
-      "cat": [
-        "odoo"
-      ],
-      "featured": false,
-      "desc": "Espacios de trabajo personales con addons y pruebas sobre Odoo 17 y Odoo 19.",
-      "bullets": [],
-      "tags": [
-        "Odoo 17",
-        "Odoo 19",
-        "Python"
-      ],
-      "links": [],
-      "pushed_at": "2026-03-23T22:45:40Z",
-      "stars": 0,
-      "auto": false,
-      "new": false
-    },
-    {
-      "name": "APIs para Odoo",
-      "code": "graphql_odoo · graphql_base · odoo_api_17",
-      "icon": "🧬",
-      "vis": "private",
-      "st": "arch",
-      "cat": [
-        "integ",
-        "odoo"
-      ],
-      "featured": false,
-      "desc": "Capas GraphQL y REST sobre Odoo para apps móviles y sistemas externos.",
-      "bullets": [],
-      "tags": [
-        "GraphQL",
-        "REST",
-        "Odoo 17"
-      ],
-      "links": [],
-      "pushed_at": "2025-07-01T16:26:37Z",
-      "stars": 0,
-      "auto": false,
-      "new": false
-    },
-    {
-      "name": "TJ_Teller_v1",
-      "code": "TJ_Teller_v1",
-      "icon": "💸",
-      "vis": "private",
-      "st": "arch",
-      "cat": [
-        "fin"
-      ],
-      "featured": false,
-      "desc": "Primera versión de una aplicación de caja (teller) para operaciones de remesas.",
-      "bullets": [],
-      "tags": [
-        "Remesas",
-        "Caja"
-      ],
-      "links": [],
-      "pushed_at": "2023-09-11T20:26:58Z",
-      "stars": 0,
-      "auto": false,
-      "new": false
-    },
-    {
-      "name": "Laboratorio Flutter",
-      "code": "flutter_lab · smart_home_animation · badges_app",
-      "icon": "📱",
-      "vis": "public",
-      "st": "arch",
-      "cat": [
-        "mobile"
-      ],
-      "featured": false,
-      "desc": "Pruebas de interfaz, animaciones y componentes para apps móviles en Flutter.",
-      "bullets": [],
-      "tags": [
-        "Flutter",
         "Dart"
       ],
       "links": [
         {
           "label": "Repositorio",
-          "url": "https://github.com/mangrovex/flutter_lab"
+          "url": "https://github.com/mangrovex/flutter_odoo_repository"
         }
       ],
-      "pushed_at": "2024-03-18T17:28:08Z",
-      "stars": 0,
-      "auto": false,
-      "new": false
+      "pushed_at": "2025-03-23T02:57:49Z",
+      "stars": 1
     },
     {
-      "name": "nexblo-odoo",
-      "code": "mangrovex/nexblo-odoo",
-      "icon": "🆕",
+      "name": "flutter_paymentez_sdk",
+      "code": "mangrovex/flutter_paymentez_sdk",
       "vis": "public",
-      "st": "wip",
-      "cat": [],
+      "repo_name": "flutter_paymentez_sdk",
+      "desc": "SDK en Flutter para integrar pagos con tarjeta mediante Paymentez en apps móviles.",
+      "icon_url": "",
+      "st": "prod",
+      "cat": [
+        "fin",
+        "mobile"
+      ],
       "featured": false,
-      "desc": "Nuevo repositorio, recién creado.",
       "bullets": [],
       "tags": [
-        "Python"
+        "Flutter",
+        "Dart",
+        "Pagos"
       ],
       "links": [
         {
           "label": "Repositorio",
-          "url": "https://github.com/mangrovex/nexblo-odoo"
+          "url": "https://github.com/mangrovex/flutter_paymentez_sdk"
         }
       ],
-      "pushed_at": "2026-11-29T01:44:42Z",
-      "stars": 0,
-      "auto": true,
-      "new": true
+      "pushed_at": "2026-01-21T03:50:20Z",
+      "stars": 1
     },
     {
-      "name": "nexblo-tutorial",
-      "code": "mangrovex/nexblo-tutorial",
-      "icon": "🆕",
+      "name": "frac2023",
+      "code": "mangrovex/frac2023",
       "vis": "public",
-      "st": "wip",
+      "repo_name": "frac2023",
+      "desc": "Código FRAC para evento ESPOL",
+      "icon_url": "",
+      "st": "repo",
       "cat": [],
       "featured": false,
-      "desc": "Tutorial de Hyperledger Fabric 2.5.16 en español, por Nexblo.",
       "bullets": [],
       "tags": [
         "JavaScript"
@@ -446,46 +437,198 @@
       "links": [
         {
           "label": "Repositorio",
-          "url": "https://github.com/mangrovex/nexblo-tutorial"
-        },
-        {
-          "label": "Sitio",
-          "url": "https://mangrovex.github.io/nexblo/"
+          "url": "https://github.com/mangrovex/frac2023"
         }
       ],
-      "pushed_at": "2026-11-29T01:06:00Z",
-      "stars": 0,
-      "auto": true,
-      "new": true
+      "pushed_at": "2023-05-05T09:24:54Z",
+      "stars": 0
     },
     {
-      "name": "cognira-odoo",
-      "code": "cognira-odoo",
-      "icon": "🆕",
-      "vis": "private",
-      "st": "wip",
+      "name": "fred_ux",
+      "desc": "Flutter Redux Started",
+      "vis": "private"
+    },
+    {
+      "name": "graphql_base",
+      "desc": "This modules enables the creation of GraphQL endpoints. ",
+      "vis": "private"
+    },
+    {
+      "name": "graphql_odoo",
+      "desc": "Implementación del módulo graphql_base el cual pertenece al rest-framework creado por la comunidad de OCA",
+      "vis": "private"
+    },
+    {
+      "name": "HADWIN",
+      "code": "mangrovex/HADWIN",
+      "vis": "public",
+      "repo_name": "HADWIN",
+      "desc": "a prototype of a fund transfer platform built with flutter",
+      "icon_url": "assets/projects/HADWIN.png",
+      "st": "repo",
       "cat": [],
       "featured": false,
-      "desc": "Nuevo repositorio, recién creado.",
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/HADWIN"
+        }
+      ],
+      "pushed_at": "2023-03-12T15:54:40Z",
+      "stars": 0
+    },
+    {
+      "name": "Hydriapac",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "mangrovex",
+      "code": "mangrovex/mangrovex",
+      "vis": "public",
+      "repo_name": "mangrovex",
+      "desc": "",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
       "bullets": [],
       "tags": [
         "Python"
       ],
-      "links": [],
-      "pushed_at": "2026-11-28T23:52:53Z",
-      "stars": 0,
-      "auto": true,
-      "new": true
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/mangrovex"
+        }
+      ],
+      "pushed_at": "2026-11-28T20:20:45Z",
+      "stars": 0
+    },
+    {
+      "name": "mangrovex.github.io",
+      "code": "mangrovex/mangrovex.github.io",
+      "vis": "public",
+      "repo_name": "mangrovex.github.io",
+      "desc": "",
+      "icon_url": "assets/projects/mangrovex.github.io.svg",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "HTML"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/mangrovex.github.io"
+        }
+      ],
+      "pushed_at": "2026-11-29T02:06:40Z",
+      "stars": 0
+    },
+    {
+      "name": "mangrovex17",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "mangrovex19",
+      "desc": "Repositorio de investigación Odoo 19",
+      "vis": "private"
+    },
+    {
+      "name": "medec",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "medec_app",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "medec_app_2026",
+      "desc": "Medec Flutter app",
+      "vis": "private"
+    },
+    {
+      "name": "medec_import",
+      "desc": "Código para importar datos del sistema promedec a contigo",
+      "vis": "private"
+    },
+    {
+      "name": "Musubi",
+      "code": "mangrovex/musubi",
+      "vis": "public",
+      "repo_name": "musubi",
+      "desc": "Framework de integración sobre Zato 4.1. Sistemas, APIs e IA conectados en un solo punto, de forma explícita y reproducible.",
+      "icon_url": "assets/projects/musubi.svg",
+      "st": "wip",
+      "cat": [
+        "integ",
+        "devops"
+      ],
+      "featured": true,
+      "bullets": [
+        "CLI sin dependencias: init, profiles, validate, doctor",
+        "Perfiles dev / stage / prod con políticas progresivas",
+        "Docker Compose con Zato 4.1 + Caddy, CI en Python 3.11/3.12"
+      ],
+      "tags": [
+        "Python",
+        "Zato 4.1",
+        "Docker",
+        "Caddy",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/musubi"
+        },
+        {
+          "label": "Sitio",
+          "url": "https://mangrovex.github.io/musubi/"
+        }
+      ],
+      "pushed_at": "2026-11-28T15:38:41Z",
+      "stars": 0
+    },
+    {
+      "name": "mycompany",
+      "code": "mangrovex/mycompany",
+      "vis": "public",
+      "repo_name": "mycompany",
+      "desc": "ERP-system for small businesses",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/mycompany"
+        }
+      ],
+      "pushed_at": "2022-05-31T11:55:07Z",
+      "stars": 0
     },
     {
       "name": "nexblo",
       "code": "mangrovex/nexblo",
-      "icon": "🆕",
       "vis": "public",
-      "st": "wip",
+      "repo_name": "nexblo",
+      "desc": "",
+      "icon_url": "assets/projects/nexblo.svg",
+      "st": "repo",
       "cat": [],
       "featured": false,
-      "desc": "Nuevo repositorio, recién creado.",
       "bullets": [],
       "tags": [
         "HTML"
@@ -497,76 +640,18 @@
         }
       ],
       "pushed_at": "2026-11-28T23:44:03Z",
-      "stars": 0,
-      "auto": true,
-      "new": true
+      "stars": 0
     },
     {
-      "name": "rizoma",
-      "code": "rizoma",
-      "icon": "🆕",
-      "vis": "private",
-      "st": "wip",
-      "cat": [],
-      "featured": false,
-      "desc": "Nuevo repositorio, recién creado.",
-      "bullets": [],
-      "tags": [
-        "Python"
-      ],
-      "links": [],
-      "pushed_at": "2026-11-27T13:34:56Z",
-      "stars": 0,
-      "auto": true,
-      "new": true
-    },
-    {
-      "name": "teudoo",
-      "code": "teudoo",
-      "icon": "🆕",
-      "vis": "private",
-      "st": "wip",
-      "cat": [],
-      "featured": false,
-      "desc": "Nuevo repositorio, recién creado.",
-      "bullets": [],
-      "tags": [
-        "Python"
-      ],
-      "links": [],
-      "pushed_at": "2026-11-26T19:14:30Z",
-      "stars": 0,
-      "auto": true,
-      "new": true
-    },
-    {
-      "name": "odoo-namirial",
-      "code": "odoo-namirial",
-      "icon": "🆕",
-      "vis": "private",
-      "st": "wip",
-      "cat": [],
-      "featured": false,
-      "desc": "Nuevo repositorio, recién creado.",
-      "bullets": [],
-      "tags": [
-        "Python"
-      ],
-      "links": [],
-      "pushed_at": "2026-11-26T12:51:33Z",
-      "stars": 0,
-      "auto": true,
-      "new": true
-    },
-    {
-      "name": "crm-lead-routing",
-      "code": "mangrovex/crm-lead-routing",
-      "icon": "🆕",
+      "name": "nexblo-odoo",
+      "code": "mangrovex/nexblo-odoo",
       "vis": "public",
-      "st": "wip",
+      "repo_name": "nexblo-odoo",
+      "desc": "",
+      "icon_url": "assets/projects/nexblo.svg",
+      "st": "repo",
       "cat": [],
       "featured": false,
-      "desc": "Nuevo repositorio, recién creado.",
       "bullets": [],
       "tags": [
         "Python"
@@ -574,125 +659,210 @@
       "links": [
         {
           "label": "Repositorio",
-          "url": "https://github.com/mangrovex/crm-lead-routing"
+          "url": "https://github.com/mangrovex/nexblo-odoo"
         }
       ],
-      "pushed_at": "2026-11-26T05:44:31Z",
-      "stars": 0,
-      "auto": true,
-      "new": true
-    }
-  ],
-  "archive": [
-    {
-      "name": "account_facturaec_invoice",
-      "label": "proyecto",
-      "pushed_at": "2026-11-25T23:51:28Z"
+      "pushed_at": "2026-11-29T02:33:03Z",
+      "stars": 0
     },
     {
-      "name": "flutter_odoo_repository",
-      "label": "Dart",
-      "pushed_at": "2025-03-23T02:57:49Z"
+      "name": "nexblo-tutorial",
+      "code": "mangrovex/nexblo-tutorial",
+      "vis": "public",
+      "repo_name": "nexblo-tutorial",
+      "desc": "Tutorial de Hyperledger Fabric 2.5.16 en español, por Nexblo.",
+      "icon_url": "assets/projects/nexblo.svg",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "JavaScript"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/nexblo-tutorial"
+        }
+      ],
+      "pushed_at": "2026-11-29T01:06:00Z",
+      "stars": 0
     },
     {
-      "name": "prowide-core",
-      "label": "fork · SWIFT MT",
-      "pushed_at": "2024-03-27T18:22:34Z"
+      "name": "odoo-namirial",
+      "desc": "",
+      "vis": "private"
     },
     {
-      "name": "prowide-iso20022",
-      "label": "fork · ISO 20022",
-      "pushed_at": "2024-01-17T14:13:03Z"
+      "name": "odoo_api_17",
+      "desc": "Módulos que implementan API rest y GraphQl para odoo 17",
+      "vis": "private"
     },
     {
-      "name": "pain001",
-      "label": "fork · pagos ISO 20022",
-      "pushed_at": "2024-01-12T19:18:05Z"
-    },
-    {
-      "name": "frac2023",
-      "label": "proyecto",
-      "pushed_at": "2023-05-05T09:24:54Z"
-    },
-    {
-      "name": "HADWIN",
-      "label": "fork",
-      "pushed_at": "2023-03-12T15:54:40Z"
-    },
-    {
-      "name": "postman-to-openapi",
-      "label": "fork · OpenAPI",
-      "pushed_at": "2022-07-16T11:25:40Z"
-    },
-    {
-      "name": "mycompany",
-      "label": "fork",
-      "pushed_at": "2022-05-31T11:55:07Z"
+      "name": "openedunav",
+      "desc": "",
+      "vis": "private"
     },
     {
       "name": "panache",
-      "label": "fork · Flutter themes",
-      "pushed_at": "2022-05-20T23:11:32Z"
+      "code": "mangrovex/panache",
+      "vis": "public",
+      "repo_name": "panache",
+      "desc": "🎨 Flutter Material Theme editor",
+      "icon_url": "assets/projects/panache.png",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "Dart"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/panache"
+        }
+      ],
+      "pushed_at": "2022-05-20T23:11:32Z",
+      "stars": 0
     },
     {
-      "name": "RESGASA",
-      "label": "proyecto",
-      "pushed_at": "2020-07-07T17:06:26Z"
+      "name": "postman-to-openapi",
+      "code": "mangrovex/postman-to-openapi",
+      "vis": "public",
+      "repo_name": "postman-to-openapi",
+      "desc": "🛸 Convert postman collection to OpenAPI",
+      "icon_url": "assets/projects/postman-to-openapi.svg",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/postman-to-openapi"
+        }
+      ],
+      "pushed_at": "2022-07-16T11:25:40Z",
+      "stars": 0
     },
     {
-      "name": "Curso_API_rest",
-      "label": "curso · API REST",
-      "pushed_at": "2020-06-10T00:48:27Z"
-    },
-    {
-      "name": "eActividades",
-      "label": "proyecto",
-      "pushed_at": "2020-06-08T22:24:47Z"
-    },
-    {
-      "name": "CursoDA",
-      "label": "curso",
-      "pushed_at": "2020-03-07T13:31:25Z"
-    },
-    {
-      "name": "CursoPython",
-      "label": "curso · Python",
-      "pushed_at": "2020-03-04T19:11:48Z"
-    },
-    {
-      "name": "AxelorCourse",
-      "label": "curso · Axelor",
-      "pushed_at": "2019-02-04T03:08:06Z"
+      "name": "pos_cr",
+      "desc": "",
+      "vis": "private"
     },
     {
       "name": "RabbitMQCourse",
-      "label": "curso · RabbitMQ",
-      "pushed_at": "2018-06-13T11:25:49Z"
+      "code": "mangrovex/RabbitMQCourse",
+      "vis": "public",
+      "repo_name": "RabbitMQCourse",
+      "desc": "",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/RabbitMQCourse"
+        }
+      ],
+      "pushed_at": "2018-06-13T11:25:49Z",
+      "stars": 1
     },
     {
-      "name": "CursoBP",
-      "label": "curso",
-      "pushed_at": "2018-05-23T12:59:20Z"
+      "name": "RESGASA",
+      "code": "mangrovex/RESGASA",
+      "vis": "public",
+      "repo_name": "RESGASA",
+      "desc": "Tests",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "Scala"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/RESGASA"
+        }
+      ],
+      "pushed_at": "2020-07-07T17:06:26Z",
+      "stars": 0
+    },
+    {
+      "name": "rizoma",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "rooster",
+      "desc": "Sistema de peleas de gallos",
+      "vis": "private"
+    },
+    {
+      "name": "runakuna",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "sammy",
+      "desc": "Facturación Electrónica Ecuador",
+      "vis": "private"
+    },
+    {
+      "name": "school",
+      "desc": "Sistema Integrado Educativo para la Armada del Ecuador",
+      "vis": "private"
+    },
+    {
+      "name": "smart_home_animation",
+      "code": "mangrovex/smart_home_animation",
+      "vis": "public",
+      "repo_name": "smart_home_animation",
+      "desc": "",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "Dart"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/smart_home_animation"
+        }
+      ],
+      "pushed_at": "2024-03-16T13:37:16Z",
+      "stars": 0
+    },
+    {
+      "name": "teudoo",
+      "desc": "",
+      "vis": "private"
+    },
+    {
+      "name": "TJ_Teller_v1",
+      "desc": "Primera versión del teller para Transferjeis",
+      "vis": "private"
+    },
+    {
+      "name": "Workshop_ACE",
+      "desc": "Curso IBM ACE ",
+      "vis": "private"
     }
   ],
-  "private_other": [
-    "flowtax",
-    "easydocs",
-    "pos_cr",
-    "rooster",
-    "contigo_app",
-    "eShop",
-    "fred_ux",
-    "runakuna",
-    "b2bridge",
-    "sammy",
-    "school",
-    "openedunav",
-    "Workshop_ACE"
-  ],
   "counts": {
-    "active": 17,
-    "public": 31,
-    "private": 32
+    "active": 57,
+    "public": 27,
+    "private": 30
   }
 }

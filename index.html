@@ -94,6 +94,8 @@
     .card.featured::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--teal),rgba(20,169,184,0))}
     .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
     .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--soft);border:1px solid var(--line)}
+    .ico img{width:100%;height:100%;object-fit:contain;padding:4px}
+    .ico.monogram{font:700 14px "Space Grotesk",sans-serif;color:var(--teal-ink)}
     .badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
     .badge{font:500 11px "JetBrains Mono";padding:4px 8px;border-radius:7px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;background:#fff}
     .badge.pub{color:var(--ok);border-color:rgba(30,138,90,.3);background:rgba(30,138,90,.06)}
@@ -155,7 +157,7 @@
         <li><a href="#desarrollos">Desarrollos</a></li>
         <li><a href="#iniciativa-nexblo">Nexblo</a></li>
         <li><a href="consultoria/">Consultoría Odoo</a></li>
-        <li><a href="#archivo">Archivo</a></li>
+
         <li><a href="#contacto">Contacto</a></li>
         <li><a href="https://github.com/mangrovex">GitHub ↗</a></li>
       </ul>
@@ -178,7 +180,7 @@
       <div class="hero-art"><img src="assets/mangrovex-icon.svg?v=20261126b" alt="Ícono de mangrovex: un manglar cuyas ramas son pistas de circuito, con raíces que terminan en conectores y líneas de integración"></div>
     </div>
     <div class="stats">
-      <div class="stat"><b id="s-active">0</b><span>desarrollos activos</span></div>
+      <div class="stat"><b id="s-active">0</b><span>repositorios en catálogo</span></div>
       <div class="stat"><b id="s-public">0</b><span>proyectos públicos</span></div>
       <div class="stat"><b id="s-private">0</b><span>repositorios privados</span></div>
       <div class="stat"><b>30+</b><span>años desarrollando software</span></div>
@@ -199,7 +201,7 @@
     <div class="sec-head">
       <div>
         <h2><small>// portafolio</small>Desarrollos</h2>
-        <p>Filtra por visibilidad o por área. Los estados indican en qué punto está cada proyecto.</p>
+        <p>Explora los repositorios públicos y privados. Los privados muestran solo su nombre y descripción.</p>
       </div>
     </div>
     <div class="toolbar" id="toolbar">
@@ -215,18 +217,6 @@
     </div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty">No hay proyectos que coincidan con el filtro.</div>
-  </section>
-
-  <section class="wrap" id="archivo">
-    <div class="sec-head">
-      <div>
-        <h2><small>// histórico</small>Archivo y formación</h2>
-        <p>Repositorios públicos anteriores (cursos, laboratorios y forks de estudio) y el resto de repositorios privados.</p>
-      </div>
-    </div>
-    <div class="archive" id="archive"></div>
-    <h3 style="font:600 18px 'Space Grotesk';margin:32px 0 14px">Otros repositorios privados</h3>
-    <div class="archive" id="archive-priv"></div>
   </section>
 
   <section class="wrap" id="contacto">
@@ -251,10 +241,9 @@
 <script>
 const GH = "https://github.com/mangrovex/";
 const DATA_URLS = [
-  "https://raw.githubusercontent.com/mangrovex/mangrovex.github.io/main/data/projects.json",
   "data/projects.json"
 ];
-const ST = {prod:"Producción", wip:"En desarrollo", plan:"Diseño / SDD", arch:"Archivo"};
+const ST = {prod:"Producción", wip:"En desarrollo", plan:"Diseño / SDD", arch:"Archivado", repo:"Repositorio"};
 const CAT_KEYS = ["public","private","cat:odoo","cat:integ","cat:fin","cat:devops","cat:mobile"];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -270,16 +259,15 @@ function ago(iso){
 }
 
 function card(p){
-  const vis = p.vis === "public" ? '<span class="badge pub">Público</span>' : '<span class="badge priv">🔒 Privado</span>';
+  const icon = p.icon_url ? `<div class="ico"><img src="${esc(p.icon_url)}" alt="" loading="lazy"></div>`
+    : `<div class="ico monogram" aria-hidden="true">${esc((p.name||"?").slice(0,2).toUpperCase())}</div>`;
+  if (p.vis === "private") return `<article class="card"><div class="card-top">${icon}<div class="badges"><span class="badge priv">Privado</span></div></div><h3>${esc(p.name)}</h3><p>${esc(p.desc || "Sin descripción disponible.")}</p></article>`;
   const bullets = p.bullets && p.bullets.length ? `<ul>${p.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>` : "";
-  const links = p.links && p.links.length ? p.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")
-                        : '<span class="locked">Repositorio privado · demo bajo solicitud</span>';
+  const links = (p.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
   const meta = [p.pushed_at ? `⟳ ${ago(p.pushed_at)}` : "", p.stars ? `★ ${p.stars}` : ""].filter(Boolean).join(" · ");
   return `<article class="card${p.featured?" featured":""}">
-    <div class="card-top"><div class="ico">${esc(p.icon)}</div>
-      <div class="badges">${p.new?'<span class="badge new">Nuevo</span>':''}${vis}<span class="badge st ${p.st}">${ST[p.st]||p.st}</span></div></div>
-    <h3>${esc(p.name)}</h3><div class="code">${esc(p.code)}</div>
-    <p>${esc(p.desc)}</p>${bullets}
+    <div class="card-top">${icon}<div class="badges"><span class="badge pub">Público</span><span class="badge st ${esc(p.st)}">${esc(ST[p.st]||p.st)}</span></div></div>
+    <h3>${esc(p.name)}</h3><div class="code">${esc(p.code)}</div><p>${esc(p.desc || "Sin descripción disponible.")}</p>${bullets}
     <div class="tags">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
     <div class="links">${links}${meta?`<span class="meta">${meta}</span>`:""}</div></article>`;
 }
@@ -314,7 +302,7 @@ async function load(){
 }
 
 load().then(data => {
-  PROJECTS = [...data.projects].sort((a,b)=> (b.featured|0)-(a.featured|0) || (b.new|0)-(a.new|0) || order[a.st]-order[b.st]
+  PROJECTS = [...data.projects].sort((a,b)=> (b.featured|0)-(a.featured|0) || (b.new|0)-(a.new|0) || (order[a.st]??4)-(order[b.st]??4)
     || String(b.pushed_at||"").localeCompare(String(a.pushed_at||"")));
 
   document.querySelectorAll(".chip").forEach(c=>{
@@ -327,10 +315,6 @@ load().then(data => {
   });
   document.getElementById("q").addEventListener("input", render);
 
-  document.getElementById("archive").innerHTML = data.archive.map(a =>
-    `<a class="arch-item" href="${GH+encodeURIComponent(a.name)}" target="_blank" rel="noopener"><span>${esc(a.name)}</span><small>${esc(a.label)}</small></a>`).join("");
-  document.getElementById("archive-priv").innerHTML = data.private_other.map(n =>
-    `<div class="arch-item"><span>${esc(n)}</span><small>🔒 privado</small></div>`).join("");
 
   const g = new Date(data.generated_at);
   document.getElementById("updated").textContent = `Actualizado · ${g.getDate()} de ${MESES[g.getMonth()]} ${g.getFullYear()}`;
