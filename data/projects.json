@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T03:22:49+00:00",
+  "generated_at": "2026-11-29T03:38:49+00:00",
   "source": "api-privada",
   "projects": [
     {
@@ -528,7 +528,7 @@
           "url": "https://github.com/mangrovex/mangrovex.github.io"
         }
       ],
-      "pushed_at": "2026-11-29T03:22:40Z",
+      "pushed_at": "2026-11-29T03:36:20Z",
       "stars": 0
     },
     {
@@ -597,27 +597,6 @@
         }
       ],
       "pushed_at": "2026-11-28T15:38:41Z",
-      "stars": 0
-    },
-    {
-      "name": "mycompany",
-      "code": "mangrovex/mycompany",
-      "vis": "public",
-      "repo_name": "mycompany",
-      "desc": "Fork de una aplicación empresarial para pequeñas empresas basada en la plataforma lsFusion.",
-      "icon_url": "assets/projects/mycompany.svg",
-      "st": "repo",
-      "cat": [],
-      "featured": false,
-      "bullets": [],
-      "tags": [],
-      "links": [
-        {
-          "label": "Repositorio",
-          "url": "https://github.com/mangrovex/mycompany"
-        }
-      ],
-      "pushed_at": "2022-05-31T11:55:07Z",
       "stars": 0
     },
     {
@@ -862,8 +841,8 @@
     }
   ],
   "counts": {
-    "active": 57,
-    "public": 27,
+    "active": 56,
+    "public": 26,
     "private": 30
   }
 }
