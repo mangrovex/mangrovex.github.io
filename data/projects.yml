@@ -269,6 +269,40 @@ cards:
   - smart_home_animation
   description: Ejemplo de aplicación Flutter para un hogar inteligente, con animaciones,
     transiciones y efecto parallax.
+# Solo estos repositorios privados están autorizados para el catálogo público.
+# Los nombres se comparan sin distinguir mayúsculas.
+private_allowlist:
+  - b2bridge
+  - cablecaribe
+  - cognira-odoo
+  - contigo_app
+  - easydocs
+  - fifoan-platform
+  - fintec-iso20022
+  - flowtax
+  - fred_ux
+  - graphql_base
+  - graphql_odoo
+  - Hydriapac
+  - mangrovex17
+  - mangrovex19
+  - medec
+  - medec_app
+  - medec_app_2026
+  - medec_import
+  - odoo-namirial
+  - odoo_api_17
+  - openedunav
+  - pos_cr
+  - rizoma
+  - rooster
+  - runakuna
+  - sammy
+  - school
+  - teudoo
+  - TJ_Teller_v1
+  - Workshop_ACE
+
 private_descriptions:
   b2bridge: Aplicación web basada en Vaadin y Spring Boot con interfaz de gestión
     y paneles.

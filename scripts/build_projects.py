@@ -37,7 +37,12 @@ def main():
     cards = {c["repos"][0]: c for c in cfg.get("cards", [])
              if len(c.get("repos", [])) == 1 and not c.get("hide_repository")
              and c.get("visibility") != "private"}
-    repos = fetch_repos()
+    allowed = cfg.get("private_allowlist")
+    if not isinstance(allowed, list) or any(not isinstance(n, str) or not n.strip() for n in allowed):
+        raise ValueError("private_allowlist debe ser una lista explícita de nombres no vacíos.")
+    allowed = {n.casefold() for n in allowed}
+    repos = [repo for repo in fetch_repos()
+             if not repo["private"] or repo["name"].casefold() in allowed]
     projects = []
     for card in cfg.get("cards", []):
         if card.get("hide_repository") and card.get("links"):

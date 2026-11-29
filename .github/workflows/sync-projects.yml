@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # botón "Run workflow" en la pestaña Actions
   push:
     branches: [main]
-    paths: ["data/projects.yml", "scripts/build_projects.py"]
+    paths: ["data/projects.yml", "scripts/build_projects.py", "scripts/check_token_scope.py", "tests/test_catalog.py", ".github/workflows/sync-projects.yml"]
 
 permissions:
   contents: write
@@ -25,11 +25,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Instalar dependencias y validar el catálogo
+        run: |
+          pip install --quiet pyyaml
+          python -m unittest discover -s tests -v
+
+      - name: Revisar alcance clásico de GH_PAT
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: python scripts/check_token_scope.py
+
       - name: Generar data/projects.json
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
-          pip install --quiet pyyaml
           python scripts/build_projects.py
 
       - name: Publicar cambios
