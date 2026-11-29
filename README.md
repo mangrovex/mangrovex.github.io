@@ -55,8 +55,15 @@ se puedan divulgar antes de continuar.
 4. En **Actions → Sincronizar proyectos**, comprueba la ejecución provocada por
    el cambio o usa **Run workflow** en `main`. Verifica que termine correctamente
    y que la tarjeta aparezca en el sitio con solo nombre y descripción. Revisa
-   también los demás proyectos: una ejecución exitosa no garantiza por sí sola
-   que el token tenga acceso a todos los autorizados.
+   que la ejecución haya comprobado el acceso a todos los nombres autorizados.
+
+Si falta algún nombre de `private_allowlist` en la respuesta de GitHub, la
+sincronización falla antes de modificar el catálogo. Esto puede indicar falta de
+acceso, un nombre incorrecto, cambio de nombre, eliminación o transferencia;
+GitHub no permite distinguir estas situaciones con esta comprobación. Revisa el
+alcance del token y la lista. Un repositorio autorizado que ahora sea público se
+considera accesible y se muestra como público. La validación no garantiza que la
+lista completa de repositorios públicos esté disponible.
 
 Para retirar un privado, elimina su nombre de `private_allowlist` y ejecuta la
 sincronización; también retira su acceso del token si ya no se necesita. La

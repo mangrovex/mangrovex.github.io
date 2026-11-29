@@ -41,7 +41,15 @@ def main():
     if not isinstance(allowed, list) or any(not isinstance(n, str) or not n.strip() for n in allowed):
         raise ValueError("private_allowlist debe ser una lista explícita de nombres no vacíos.")
     allowed = {n.casefold() for n in allowed}
-    repos = [repo for repo in fetch_repos()
+    fetched = fetch_repos()
+    visible = {repo["name"].casefold() for repo in fetched}
+    missing = sorted(name for name in allowed if name not in visible)
+    if missing:
+        raise RuntimeError(
+            "Repositorios autorizados no encontrados o sin acceso: " + ", ".join(missing)
+            + ". Revisa el alcance de GH_PAT y la lista; no se modificó el catálogo."
+        )
+    repos = [repo for repo in fetched
              if not repo["private"] or repo["name"].casefold() in allowed]
     projects = []
     for card in cfg.get("cards", []):
