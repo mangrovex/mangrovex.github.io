@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T16:59:42+00:00",
+  "generated_at": "2026-12-04T23:47:34+00:00",
   "source": "api-privada",
   "projects": [
     {
@@ -302,6 +302,52 @@
       "stars": 0
     },
     {
+      "name": "custodia",
+      "code": "mangrovex/custodia",
+      "vis": "public",
+      "repo_name": "custodia",
+      "desc": "",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/custodia"
+        }
+      ],
+      "pushed_at": "2026-12-04T22:06:55Z",
+      "stars": 0
+    },
+    {
+      "name": "Dosojin",
+      "code": "mangrovex/Dosojin",
+      "vis": "public",
+      "repo_name": "Dosojin",
+      "desc": "Transporte terrestre",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/Dosojin"
+        }
+      ],
+      "pushed_at": "2026-12-04T21:43:17Z",
+      "stars": 0
+    },
+    {
       "name": "eActividades",
       "code": "mangrovex/eActividades",
       "vis": "public",
@@ -505,7 +551,7 @@
           "url": "https://github.com/mangrovex/mangrovex"
         }
       ],
-      "pushed_at": "2026-12-04T08:04:05Z",
+      "pushed_at": "2026-12-04T21:00:28Z",
       "stars": 0
     },
     {
@@ -528,7 +574,7 @@
           "url": "https://github.com/mangrovex/mangrovex.github.io"
         }
       ],
-      "pushed_at": "2026-12-04T08:10:20Z",
+      "pushed_at": "2026-12-04T22:43:30Z",
       "stars": 0
     },
     {
@@ -825,6 +871,27 @@
       "stars": 0
     },
     {
+      "name": "Sumiyoshi",
+      "code": "mangrovex/Sumiyoshi",
+      "vis": "public",
+      "repo_name": "Sumiyoshi",
+      "desc": "Es el nombre de tres deidades del mar que protegen a marineros, pescadores y viajes por agua",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/Sumiyoshi"
+        }
+      ],
+      "pushed_at": "2026-12-04T21:18:10Z",
+      "stars": 0
+    },
+    {
       "name": "teudoo",
       "desc": "Suite de Odoo 19 para la gestión de operaciones de agentes de carga y logística.",
       "vis": "private"
@@ -841,8 +908,8 @@
     }
   ],
   "counts": {
-    "active": 56,
-    "public": 26,
+    "active": 59,
+    "public": 29,
     "private": 30
   }
 }
