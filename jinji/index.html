@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jinji · RRHH y nómina ecuatoriana sobre Odoo</title>
-  <meta name="description" content="Jinji reúne nómina ecuatoriana, asistencias, vacaciones, talento, clima laboral y seguridad y salud en el trabajo en una sola plataforma sobre Odoo Enterprise.">
+  <meta name="description" content="Jinji reúne nómina ecuatoriana, asistencia, ausencias, vacaciones, reclutamiento, desempeño, formación, flota, clima laboral, HSE y planificación estratégica en una sola plataforma sobre Odoo Enterprise.">
   <meta name="author" content="Manuel Vega">
   <meta property="og:title" content="Jinji · RRHH y nómina sobre Odoo">
   <meta property="og:description" content="Tu nómina ecuatoriana, cerrada a tiempo y sin hojas de cálculo.">
@@ -84,6 +84,8 @@
     .contact h2{color:#fff;font-size:clamp(30px,3.6vw,40px);line-height:1.15}
     .contact p{margin:16px 0 0;font-size:17px;color:#C9D5E3;max-width:560px}
 
+    .contact .info{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;color:#C9D5E3;font-size:15px}
+    .contact .info a{color:#fff}
     footer{background:var(--navy2);color:#9FB3CA;font-size:14px}
     footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     footer a{color:#C9D5E3}
@@ -106,6 +108,7 @@
     <a class="logo" href="#inicio" aria-label="Jinji, inicio"><span aria-hidden="true">人</span><span>Jinji</span></a>
     <nav class="menu" aria-label="Secciones">
       <a href="#modulos">Módulos</a>
+      <a href="#ciclo">Gestión centralizada</a>
       <a href="#nomina">Nómina Ecuador</a>
       <a href="#implementacion">Implementación</a>
       <a class="btn gold" href="#contacto">Agendar demo</a>
@@ -119,7 +122,7 @@
     <div class="hero-copy">
       <span class="eyebrow">RRHH y nómina sobre Odoo Enterprise</span>
       <h1>Tu nómina ecuatoriana, cerrada a tiempo y sin hojas de cálculo.</h1>
-      <p>Jinji reúne nómina, asistencias, vacaciones, talento, clima laboral y seguridad y salud en el trabajo en una sola plataforma, integrada con tu contabilidad en Odoo.</p>
+      <p>Jinji reúne nómina, asistencia, ausencias, vacaciones, reclutamiento, desempeño, clima laboral, seguridad y salud en el trabajo y planificación estratégica en una sola plataforma, integrada con tu contabilidad en Odoo.</p>
       <div class="cta">
         <a class="btn gold" href="#contacto">Agendar una demo</a>
         <a class="btn ghost" href="#modulos">Ver módulos</a>
@@ -151,17 +154,49 @@
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Todo RRHH en un solo lugar</span>
-      <h2>Ocho módulos que hablan entre sí, desde la marcación hasta el asiento contable.</h2>
+      <h2>Doce módulos que hablan entre sí, desde el reclutamiento hasta el asiento contable.</h2>
     </div>
     <div class="cards">
-      <article class="card"><span class="n">01</span><h3>Nómina</h3><p>Roles de pago, provisiones, liquidaciones y asientos contables automáticos.</p></article>
-      <article class="card"><span class="n">02</span><h3>Asistencias</h3><p>Marcaciones, turnos, atrasos y horas extra que alimentan la nómina.</p></article>
-      <article class="card"><span class="n">03</span><h3>Ausencias y vacaciones</h3><p>Solicitudes, aprobaciones y saldos de vacaciones siempre al día.</p></article>
-      <article class="card"><span class="n">04</span><h3>Gestión del talento</h3><p>Selección, incorporación, evaluaciones de desempeño y planes de carrera.</p></article>
-      <article class="card"><span class="n">05</span><h3>Clima laboral</h3><p>Encuestas periódicas y resultados por área para actuar a tiempo.</p></article>
-      <article class="card"><span class="n">06</span><h3>Planificación estratégica</h3><p>Objetivos e indicadores de la empresa conectados con cada equipo.</p></article>
-      <article class="card"><span class="n">07</span><h3>Seguridad y salud (HSE)</h3><p>Riesgos, incidentes, capacitaciones y controles de seguridad laboral.</p></article>
-      <article class="card"><span class="n">08</span><h3>Portal del colaborador</h3><p>Cada persona consulta sus roles, pide vacaciones y actualiza sus datos.</p></article>
+      <article class="card"><span class="n">01</span><h3>Nómina</h3><p>Sueldos, aportes al IESS, décimos, utilidades y beneficios sociales, integrados con la contabilidad.</p></article>
+      <article class="card"><span class="n">02</span><h3>Empleados</h3><p>Datos del personal, contratos, ausencias y evaluaciones de cada colaborador en un solo lugar.</p></article>
+      <article class="card"><span class="n">03</span><h3>Asistencia</h3><p>Registro de entradas y salidas, turnos, horas trabajadas, atrasos e informes que alimentan la nómina.</p></article>
+      <article class="card"><span class="n">04</span><h3>Ausencias y vacaciones</h3><p>Solicitudes de vacaciones y permisos con aprobación, registro y saldos al día, integrados con la nómina.</p></article>
+      <article class="card"><span class="n">05</span><h3>Evaluación del desempeño</h3><p>Criterios de evaluación y revisiones periódicas del rendimiento de cada colaborador.</p></article>
+      <article class="card"><span class="n">06</span><h3>Reclutamiento y selección</h3><p>Publicación de vacantes, seguimiento de candidatos, entrevistas y comunicación automatizada.</p></article>
+      <article class="card"><span class="n">07</span><h3>Habilidades y formación</h3><p>Registro de competencias, planificación y seguimiento de capacitaciones y desarrollo profesional.</p></article>
+      <article class="card"><span class="n">08</span><h3>Flota</h3><p>Vehículos de la empresa: asignación a colaboradores, mantenimiento y costos.</p></article>
+      <article class="card"><span class="n">09</span><h3>Clima laboral</h3><p>Encuestas periódicas y resultados por área para actuar a tiempo.</p></article>
+      <article class="card"><span class="n">10</span><h3>Seguridad y salud (HSE)</h3><p>Riesgos, incidentes, capacitaciones y controles de seguridad laboral.</p></article>
+      <article class="card"><span class="n">11</span><h3>Planificación estratégica</h3><p>Objetivos e indicadores de la empresa conectados con cada equipo.</p></article>
+      <article class="card"><span class="n">12</span><h3>Portal del colaborador</h3><p>Cada persona consulta sus roles y registros de tiempo, pide vacaciones y actualiza sus datos.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="block white" id="ciclo">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Gestión centralizada</span>
+      <h2>Todo el ciclo de vida del colaborador, sin hojas de cálculo ni sistemas aislados.</h2>
+    </div>
+    <div class="cards">
+      <article class="card"><h3>Todo en una plataforma</h3><p>Reclutamiento, incorporación, nómina, permisos, evaluaciones y gastos en el mismo sistema.</p></article>
+      <article class="card"><h3>La información en un solo lugar</h3><p>Expediente, contratos, rendimiento y ausencias de cada colaborador, siempre a mano.</p></article>
+      <article class="card"><h3>Ahorro de tiempo y recursos</h3><p>Con el portal, cada colaborador hace sus consultas y solicitudes y RRHH deja de digitarlas.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="vacaciones">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Vacaciones y ausencias</span>
+      <h2>Una solicitud de vacaciones en tres pasos.</h2>
+    </div>
+    <div class="cards">
+      <div class="phase"><span>PASO 1</span><h3>El colaborador solicita</h3><p>Pide vacaciones o un permiso desde el portal, con su saldo disponible a la vista.</p></div>
+      <div class="phase"><span>PASO 2</span><h3>El supervisor decide</h3><p>Aprueba o rechaza la solicitud y queda registrada.</p></div>
+      <div class="phase"><span>PASO 3</span><h3>Todos quedan al tanto</h3><p>El colaborador recibe la notificación, la ausencia aparece en el calendario y llega a la nómina.</p></div>
     </div>
   </div>
 </section>
@@ -207,11 +242,17 @@
   <div class="wrap">
     <div>
       <h2>Mira Jinji con los datos de tu empresa.</h2>
-      <p>Agenda una demo. Revisamos cómo procesas hoy tu nómina y te mostramos el mismo cierre dentro de Jinji.</p>
+      <p>Pide una demo o una cotización de implementación. Revisamos cómo procesas hoy tu nómina y te mostramos el mismo cierre dentro de Jinji.</p>
+      <ul class="info">
+        <li>Ventas: <a href="tel:+593993586792">+593 99 358 6792</a></li>
+        <li>Soporte: <a href="tel:+593986701694">+593 98 670 1694</a></li>
+        <li>Correo: <a href="mailto:info@manexware.com">info@manexware.com</a></li>
+        <li>Alborada 14va., Guayaquil, Ecuador</li>
+      </ul>
     </div>
     <div class="cta">
-      <a class="btn gold" href="https://www.linkedin.com/in/manuel-vega-9442898/" target="_blank" rel="noopener">Escríbeme por LinkedIn ↗</a>
-      <a class="btn ghost" href="https://manexware.com" target="_blank" rel="noopener">Manexware S.A. ↗</a>
+      <a class="btn gold" href="https://wa.me/593993586792?text=Hola%2C%20quiero%20una%20demo%20de%20Jinji" target="_blank" rel="noopener">Pedir demo por WhatsApp ↗</a>
+      <a class="btn ghost" href="https://www.manexware.com/rrhh" target="_blank" rel="noopener">Manexware S.A. ↗</a>
     </div>
   </div>
 </section>
@@ -219,7 +260,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Manexware S.A. · Jinji · Guayaquil, Ecuador</span>
+    <span>© 2026 Manexware S.A. · Jinji · Más de 23 años de experiencia · Odoo Silver Partner certificado</span>
     <a href="../">Más iniciativas en mangrovex</a>
   </div>
 </footer>
