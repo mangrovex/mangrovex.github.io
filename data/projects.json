@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T12:23:27+00:00",
+  "generated_at": "2026-12-06T20:48:47+00:00",
   "source": "api-privada",
   "projects": [
     {
@@ -321,7 +321,7 @@
           "url": "https://github.com/mangrovex/custodia"
         }
       ],
-      "pushed_at": "2026-12-06T01:06:45Z",
+      "pushed_at": "2026-12-06T14:56:50Z",
       "stars": 0
     },
     {
@@ -551,7 +551,30 @@
           "url": "https://github.com/mangrovex/mangrovex"
         }
       ],
-      "pushed_at": "2026-12-06T07:50:39Z",
+      "pushed_at": "2026-12-06T20:44:21Z",
+      "stars": 0
+    },
+    {
+      "name": "mangrovex-typeface",
+      "code": "mangrovex/mangrovex-typeface",
+      "vis": "public",
+      "repo_name": "mangrovex-typeface",
+      "desc": "",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "Python"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/mangrovex-typeface"
+        }
+      ],
+      "pushed_at": "2026-12-06T18:58:44Z",
       "stars": 0
     },
     {
@@ -574,7 +597,7 @@
           "url": "https://github.com/mangrovex/mangrovex.github.io"
         }
       ],
-      "pushed_at": "2026-12-06T03:25:42Z",
+      "pushed_at": "2026-12-06T20:43:16Z",
       "stars": 0
     },
     {
@@ -908,8 +931,8 @@
     }
   ],
   "counts": {
-    "active": 59,
-    "public": 29,
+    "active": 60,
+    "public": 30,
     "private": 30
   }
 }
