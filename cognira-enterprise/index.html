@@ -39,5 +39,6 @@
   <script>
     (() => { const body=document.body, toggle=document.querySelector(".theme-toggle"), saved=localStorage.getItem("cognira-enterprise-theme"); const setTheme=(theme)=>{const dark=theme==="dark";body.dataset.theme=theme;toggle.setAttribute("aria-pressed",String(dark));toggle.setAttribute("aria-label",dark?"Activar modo claro":"Activar modo oscuro");toggle.textContent=dark?"☀ Tema claro":"◐ Tema oscuro"}; setTheme(saved==="dark"?"dark":"light"); toggle.addEventListener("click",()=>{const theme=body.dataset.theme==="dark"?"light":"dark";localStorage.setItem("cognira-enterprise-theme",theme);setTheme(theme)}) })();
   </script>
+<script src="/assets/mangrovex-brand.js?v=20261206" defer></script>
 </body>
 </html>
