@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T20:48:47+00:00",
+  "generated_at": "2026-12-07T02:15:41+00:00",
   "source": "api-privada",
   "projects": [
     {
@@ -344,7 +344,7 @@
           "url": "https://github.com/mangrovex/Dosojin"
         }
       ],
-      "pushed_at": "2026-12-05T18:44:00Z",
+      "pushed_at": "2026-12-06T21:04:47Z",
       "stars": 0
     },
     {
@@ -527,6 +527,29 @@
       "stars": 0
     },
     {
+      "name": "hr_employee_dashboard",
+      "code": "mangrovex/hr_employee_dashboard",
+      "vis": "public",
+      "repo_name": "hr_employee_dashboard",
+      "desc": "",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "SCSS"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/hr_employee_dashboard"
+        }
+      ],
+      "pushed_at": "2026-12-07T00:13:33Z",
+      "stars": 0
+    },
+    {
       "name": "Hydriapac",
       "desc": "Proyecto de integración desarrollado con Zato.",
       "vis": "private"
@@ -597,7 +620,7 @@
           "url": "https://github.com/mangrovex/mangrovex.github.io"
         }
       ],
-      "pushed_at": "2026-12-06T20:43:16Z",
+      "pushed_at": "2026-12-07T00:17:46Z",
       "stars": 0
     },
     {
@@ -931,8 +954,8 @@
     }
   ],
   "counts": {
-    "active": 60,
-    "public": 30,
+    "active": 61,
+    "public": 31,
     "private": 30
   }
 }
