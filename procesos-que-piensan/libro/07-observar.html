@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capítulo 7. Observar: la minería de procesos | Procesos que piensan</title>
+<meta name="description" content="Ver lo que ocurrió de verdad. Tres laboratorios con PM4Py.">
+<meta name="author" content="Manuel Vega Ulloa">
+<meta name="theme-color" content="#0e2240">
+<link rel="canonical" href="https://mangrovex.github.io/procesos-que-piensan/libro/07-observar.html">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Capítulo 7. Observar: la minería de procesos | Procesos que piensan">
+<meta property="og:description" content="Ver lo que ocurrió de verdad. Tres laboratorios con PM4Py.">
+<meta property="og:url" content="https://mangrovex.github.io/procesos-que-piensan/libro/07-observar.html">
+<meta property="og:image" content="https://mangrovex.github.io/procesos-que-piensan/compartir.png">
+<meta property="og:image:alt" content="Portada del libro Procesos que piensan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fuentes/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css?v=578baae7">
+<script src="../sitio.js?v=578baae7" defer></script>
+</head>
+<body data-cap="07">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra oscuro">
+<a class="marca" href="../">Procesos que piensan</a>
+<a href="../#capitulos">Capítulos</a>
+<a href="../#laboratorios">Laboratorios</a>
+<a class="opc" href="../procesos-que-piensan.pdf">PDF</a>
+<a class="opc" href="https://github.com/mangrovex/mangrovex.github.io/tree/main/procesos-que-piensan/fuente">GitHub</a>
+</header>
+<main class="lectura" id="contenido"><nav class="indice" aria-label="En esta página"><p>En esta página</p><ol><li><a href="#tres-columnas-bastan-para-empezar">Tres columnas bastan para empezar</a></li><li><a href="#un-ejemplo-que-cabe-en-la-mano">Un ejemplo que cabe en la mano</a></li><li><a href="#los-tres-usos-clásicos">Los tres usos clásicos</a></li><li><a href="#de-un-caso-a-muchos-objetos">De un caso a muchos objetos</a></li><li><a href="#tres-cuidados">Tres cuidados</a></li><li><a href="#preparar-los-laboratorios-de-minería">Preparar los laboratorios de minería</a></li><li><a href="#laboratorio-71-variantes-y-conformidad-de-cinco-pedidos">Laboratorio 7.1. Variantes y conformidad de cinco pedidos</a></li><li><a href="#laboratorio-72-encontrar-el-cuello-de-botella">Laboratorio 7.2. Encontrar el cuello de botella</a></li><li><a href="#laboratorio-73-los-eventos-de-su-propio-odoo-20">Laboratorio 7.3. Los eventos de su propio Odoo 20</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></nav><article class="capitulo"><h1 id="capítulo-7-observar-la-minería-de-procesos"><span>Capítulo 7</span>Observar: la minería de procesos</h1><details class="indice"><summary>En esta página</summary><ol><li><a href="#tres-columnas-bastan-para-empezar">Tres columnas bastan para empezar</a></li><li><a href="#un-ejemplo-que-cabe-en-la-mano">Un ejemplo que cabe en la mano</a></li><li><a href="#los-tres-usos-clásicos">Los tres usos clásicos</a></li><li><a href="#de-un-caso-a-muchos-objetos">De un caso a muchos objetos</a></li><li><a href="#tres-cuidados">Tres cuidados</a></li><li><a href="#preparar-los-laboratorios-de-minería">Preparar los laboratorios de minería</a></li><li><a href="#laboratorio-71-variantes-y-conformidad-de-cinco-pedidos">Laboratorio 7.1. Variantes y conformidad de cinco pedidos</a></li><li><a href="#laboratorio-72-encontrar-el-cuello-de-botella">Laboratorio 7.2. Encontrar el cuello de botella</a></li><li><a href="#laboratorio-73-los-eventos-de-su-propio-odoo-20">Laboratorio 7.3. Los eventos de su propio Odoo 20</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></details>
+<p>La minería de procesos reconstruye lo que ocurrió a partir de las huellas que dejan los sistemas. Reemplaza el «yo creo que» por «en estos casos pasó esto». Para una empresa con ERP, los datos suelen estar ya guardados y falta mirarlos.</p>
+<h2 id="tres-columnas-bastan-para-empezar">Tres columnas bastan para empezar</h2>
+<p>Cada fila del registro de eventos necesita tres datos: qué caso, qué actividad y cuándo. Todo lo demás enriquece el análisis.</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Caso</th>
+<th scope="col">Actividad</th>
+<th scope="col">Fecha y hora</th>
+<th scope="col">Usuario</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P-03</td>
+<td>Solicitar</td>
+<td>2026-11-03 09:12</td>
+<td>Compras 1</td>
+</tr>
+<tr class="even">
+<td>P-03</td>
+<td>Ordenar</td>
+<td>2026-11-03 11:40</td>
+<td>Compras 1</td>
+</tr>
+<tr class="odd">
+<td>P-03</td>
+<td>Aprobar</td>
+<td>2026-11-06 16:05</td>
+<td>Jefe de área</td>
+</tr>
+<tr class="even">
+<td>P-03</td>
+<td>Recibir</td>
+<td>2026-11-09 10:20</td>
+<td>Bodega</td>
+</tr>
+<tr class="odd">
+<td>P-03</td>
+<td>Pagar</td>
+<td>2026-11-11 09:12</td>
+<td>Tesorería</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="un-ejemplo-que-cabe-en-la-mano">Un ejemplo que cabe en la mano</h2>
+<p>Estos son cinco pedidos inventados. El modelo oficial dice: Solicitar → Aprobar → Ordenar → Recibir → Pagar.</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Caso</th>
+<th scope="col">Recorrido real</th>
+<th scope="col">Días</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P-01</td>
+<td>Solicitar → Aprobar → Ordenar → Recibir → Pagar</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>P-02</td>
+<td>Solicitar → Aprobar → Ordenar → Recibir → Pagar</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>P-03</td>
+<td>Solicitar → <strong>Ordenar → Aprobar</strong> → Recibir → Pagar</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>P-04</td>
+<td>Solicitar → <strong>Devolver → Corregir</strong> → Aprobar → Ordenar → Recibir → Pagar</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>P-05</td>
+<td>Solicitar → Aprobar → Ordenar → Recibir → Pagar</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con esa tabla ya se puede decir bastante:</p>
+<ul>
+<li><strong>Hay tres variantes.</strong> La oficial cubre tres de cinco casos, un 60 %.</li>
+<li><strong>El promedio engaña.</strong> Es de 11,4 días, pero la mediana es de 10. Un solo caso con devolución explica la diferencia.</li>
+<li><strong>El caso más rápido es el que rompió la regla.</strong> P-03 compró primero y pidió permiso después. Si solo se premia la velocidad, se premia el incumplimiento.</li>
+<li><strong>El retraso nace al inicio.</strong> P-04 no necesitaba aprobadores más veloces. Necesitaba una solicitud bien hecha.</li>
+</ul>
+<p>Ese es el valor de la técnica: velocidad y cumplimiento se ven en el mismo lugar.</p>
+<h2 id="los-tres-usos-clásicos">Los tres usos clásicos</h2>
+<ol type="1">
+<li><strong>Descubrir</strong> el proceso real a partir del registro.</li>
+<li><strong>Comprobar la conformidad</strong>, es decir, comparar lo ocurrido con lo diseñado.</li>
+<li><strong>Mejorar</strong>, al sumar tiempos, costos y responsables sobre el modelo.</li>
+</ol>
+<h2 id="de-un-caso-a-muchos-objetos">De un caso a muchos objetos</h2>
+<p>La minería clásica obliga a elegir un solo identificador. La realidad es menos ordenada: un pedido genera dos entregas, y esas entregas se juntan en una factura con otras tres. ¿Cuál es «el caso»?</p>
+<p>La minería centrada en objetos evita la elección forzada. Un evento puede tocar a la vez un pedido, una entrega y una factura. El estándar <a href="https://arxiv.org/abs/2403.01975">OCEL 2.0</a>, publicado en 2024, define cómo guardar esos registros en SQLite, XML o JSON. Para el formato tradicional existe XES, normado como IEEE 1849.</p>
+<p>Para experimentar sin comprar una plataforma existe <a href="https://github.com/process-intelligence-solutions/pm4py">PM4Py</a>, una biblioteca de minería de procesos en Python. Su edición abierta usa la licencia AGPL-3.0, que obliga a compartir el código en ciertos usos. Revísela antes de incluirla en un producto comercial; el proyecto ofrece otra licencia para código cerrado.</p>
+<h2 id="tres-cuidados">Tres cuidados</h2>
+<p><strong>La hora del registro no siempre es la hora del trabajo.</strong> Quien recibe mercadería el lunes y la registra el jueves crea una demora que no existió.</p>
+<p><strong>Lo que no pasa por el sistema no aparece.</strong> La llamada, el favor y el papel quedan fuera. La minería indica dónde mirar, y después hay que ir a mirar.</p>
+<p><strong>Se analiza el proceso, no a la persona.</strong> El campo «usuario» es un dato personal. Usarlo para vigilar individuos destruye la confianza y puede traer problemas legales. Agrupe por rol siempre que sea posible.</p>
+<h2 id="preparar-los-laboratorios-de-minería">Preparar los laboratorios de minería</h2>
+<p>Los tres usan el mismo entorno. <em>Probados con PM4Py 2.7.23.18.</em></p>
+<div class="codigo con"><div class="sourceCode" id="cb1"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="ex">pip</span> install pm4py==2.7.23.18 requests</span></code></pre></div><button type="button">Copiar</button></div>
+<p>El mapa del laboratorio 7.2 necesita además el programa <a href="https://graphviz.org/download/">Graphviz</a>.</p>
+<section class="lab"><h2 id="laboratorio-71-variantes-y-conformidad-de-cinco-pedidos">Laboratorio 7.1. Variantes y conformidad de cinco pedidos</h2>
+<p><strong>Objetivo:</strong> comprobar con código lo que este capítulo calculó a mano. <strong>Tiempo:</strong> unos 20 minutos.</p>
+<p>Guarde esto como <code>variantes.py</code>:</p>
+<div class="codigo con"><div class="sourceCode" id="cb2"><pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="co">"""Laboratorio 7.1: los cinco pedidos del capítulo, analizados con PM4Py."""</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="im">import</span> pm4py</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a></span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a>OFICIAL <span class="op">=</span> [<span class="st">"Solicitar"</span>, <span class="st">"Aprobar"</span>, <span class="st">"Ordenar"</span>, <span class="st">"Recibir"</span>, <span class="st">"Pagar"</span>]</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a>CASOS <span class="op">=</span> {</span>
+<span id="cb2-7"><a aria-hidden="true" href="#cb2-7" tabindex="-1"></a>    <span class="st">"P-01"</span>: (OFICIAL, <span class="dv">9</span>),</span>
+<span id="cb2-8"><a aria-hidden="true" href="#cb2-8" tabindex="-1"></a>    <span class="st">"P-02"</span>: (OFICIAL, <span class="dv">11</span>),</span>
+<span id="cb2-9"><a aria-hidden="true" href="#cb2-9" tabindex="-1"></a>    <span class="st">"P-03"</span>: ([<span class="st">"Solicitar"</span>, <span class="st">"Ordenar"</span>, <span class="st">"Aprobar"</span>, <span class="st">"Recibir"</span>, <span class="st">"Pagar"</span>], <span class="dv">8</span>),</span>
+<span id="cb2-10"><a aria-hidden="true" href="#cb2-10" tabindex="-1"></a>    <span class="st">"P-04"</span>: ([<span class="st">"Solicitar"</span>, <span class="st">"Devolver"</span>, <span class="st">"Corregir"</span>] <span class="op">+</span> OFICIAL[<span class="dv">1</span>:], <span class="dv">19</span>),</span>
+<span id="cb2-11"><a aria-hidden="true" href="#cb2-11" tabindex="-1"></a>    <span class="st">"P-05"</span>: (OFICIAL, <span class="dv">10</span>),</span>
+<span id="cb2-12"><a aria-hidden="true" href="#cb2-12" tabindex="-1"></a>}</span>
+<span id="cb2-13"><a aria-hidden="true" href="#cb2-13" tabindex="-1"></a>filas <span class="op">=</span> []</span>
+<span id="cb2-14"><a aria-hidden="true" href="#cb2-14" tabindex="-1"></a><span class="cf">for</span> caso, (pasos, dias) <span class="kw">in</span> CASOS.items():</span>
+<span id="cb2-15"><a aria-hidden="true" href="#cb2-15" tabindex="-1"></a>    inicio <span class="op">=</span> pd.Timestamp(<span class="st">"2026-11-03 09:00"</span>, tz<span class="op">=</span><span class="st">"UTC"</span>)</span>
+<span id="cb2-16"><a aria-hidden="true" href="#cb2-16" tabindex="-1"></a>    <span class="cf">for</span> i, paso <span class="kw">in</span> <span class="bu">enumerate</span>(pasos):</span>
+<span id="cb2-17"><a aria-hidden="true" href="#cb2-17" tabindex="-1"></a>        hora <span class="op">=</span> inicio <span class="op">+</span> pd.Timedelta(days<span class="op">=</span>dias) <span class="op">*</span> i <span class="op">/</span> (<span class="bu">len</span>(pasos) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb2-18"><a aria-hidden="true" href="#cb2-18" tabindex="-1"></a>        filas.append({<span class="st">"caso"</span>: caso, <span class="st">"actividad"</span>: paso, <span class="st">"hora"</span>: hora})</span>
+<span id="cb2-19"><a aria-hidden="true" href="#cb2-19" tabindex="-1"></a>registro <span class="op">=</span> pm4py.format_dataframe(pd.DataFrame(filas), case_id<span class="op">=</span><span class="st">"caso"</span>,</span>
+<span id="cb2-20"><a aria-hidden="true" href="#cb2-20" tabindex="-1"></a>                                  activity_key<span class="op">=</span><span class="st">"actividad"</span>, timestamp_key<span class="op">=</span><span class="st">"hora"</span>)</span>
+<span id="cb2-21"><a aria-hidden="true" href="#cb2-21" tabindex="-1"></a></span>
+<span id="cb2-22"><a aria-hidden="true" href="#cb2-22" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"VARIANTES"</span>)</span>
+<span id="cb2-23"><a aria-hidden="true" href="#cb2-23" tabindex="-1"></a><span class="cf">for</span> variante, cantidad <span class="kw">in</span> <span class="bu">sorted</span>(pm4py.get_variants(registro).items(), key<span class="op">=</span><span class="kw">lambda</span> v: <span class="op">-</span>v[<span class="dv">1</span>]):</span>
+<span id="cb2-24"><a aria-hidden="true" href="#cb2-24" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>cantidad<span class="sc">}</span><span class="ss"> caso(s): </span><span class="sc">{</span><span class="st">' &gt; '</span><span class="sc">.</span>join(variante)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-25"><a aria-hidden="true" href="#cb2-25" tabindex="-1"></a></span>
+<span id="cb2-26"><a aria-hidden="true" href="#cb2-26" tabindex="-1"></a>duracion <span class="op">=</span> pd.Series(pm4py.get_all_case_durations(registro)) <span class="op">/</span> <span class="dv">86400</span></span>
+<span id="cb2-27"><a aria-hidden="true" href="#cb2-27" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"DURACIÓN  promedio </span><span class="sc">{</span>duracion<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss"> días, mediana </span><span class="sc">{</span>duracion<span class="sc">.</span>median()<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb2-28"><a aria-hidden="true" href="#cb2-28" tabindex="-1"></a></span>
+<span id="cb2-29"><a aria-hidden="true" href="#cb2-29" tabindex="-1"></a><span class="co"># Conformidad: el modelo oficial se aprende solo de los casos correctos</span></span>
+<span id="cb2-30"><a aria-hidden="true" href="#cb2-30" tabindex="-1"></a>buenos <span class="op">=</span> registro[registro[<span class="st">"caso"</span>].isin([<span class="st">"P-01"</span>, <span class="st">"P-02"</span>, <span class="st">"P-05"</span>])]</span>
+<span id="cb2-31"><a aria-hidden="true" href="#cb2-31" tabindex="-1"></a>red <span class="op">=</span> pm4py.discover_petri_net_inductive(buenos)</span>
+<span id="cb2-32"><a aria-hidden="true" href="#cb2-32" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"CONFORMIDAD"</span>)</span>
+<span id="cb2-33"><a aria-hidden="true" href="#cb2-33" tabindex="-1"></a><span class="cf">for</span> caso, r <span class="kw">in</span> <span class="bu">zip</span>(CASOS, pm4py.conformance_diagnostics_alignments(registro, <span class="op">*</span>red)):</span>
+<span id="cb2-34"><a aria-hidden="true" href="#cb2-34" tabindex="-1"></a>    desvios <span class="op">=</span> [paso <span class="cf">for</span> paso <span class="kw">in</span> r[<span class="st">"alignment"</span>] <span class="cf">if</span> <span class="st">"&gt;&gt;"</span> <span class="kw">in</span> paso <span class="kw">and</span> paso[<span class="dv">1</span>] <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>]</span>
+<span id="cb2-35"><a aria-hidden="true" href="#cb2-35" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>caso<span class="sc">}</span><span class="ss">: aptitud </span><span class="sc">{</span>r[<span class="st">'fitness'</span>]<span class="sc">:.2f}</span><span class="ss">  desvíos </span><span class="sc">{</span>desvios<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-36"><a aria-hidden="true" href="#cb2-36" tabindex="-1"></a></span>
+<span id="cb2-37"><a aria-hidden="true" href="#cb2-37" tabindex="-1"></a>pm4py.write_bpmn(pm4py.discover_bpmn_inductive(registro), <span class="st">"descubierto.bpmn"</span>)</span>
+<span id="cb2-38"><a aria-hidden="true" href="#cb2-38" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Modelo guardado en descubierto.bpmn"</span>)</span></code></pre></div><button type="button">Copiar</button></div>
+<p>Al ejecutar <code>python variantes.py</code> debe ver:</p>
+<div class="codigo"><pre class="text" tabindex="0"><code>VARIANTES
+  3 caso(s): Solicitar &gt; Aprobar &gt; Ordenar &gt; Recibir &gt; Pagar
+  1 caso(s): Solicitar &gt; Ordenar &gt; Aprobar &gt; Recibir &gt; Pagar
+  1 caso(s): Solicitar &gt; Devolver &gt; Corregir &gt; Aprobar &gt; Ordenar &gt; Recibir &gt; Pagar
+DURACIÓN  promedio 11.4 días, mediana 10.0
+CONFORMIDAD
+  P-01: aptitud 1.00  desvíos []
+  P-02: aptitud 1.00  desvíos []
+  P-03: aptitud 0.80  desvíos [('&gt;&gt;', 'Aprobar'), ('Aprobar', '&gt;&gt;')]
+  P-04: aptitud 0.83  desvíos [('Devolver', '&gt;&gt;'), ('Corregir', '&gt;&gt;')]
+  P-05: aptitud 1.00  desvíos []
+Modelo guardado en descubierto.bpmn</code></pre></div>
+<p><strong>Cómo leer los desvíos.</strong> <code>('&gt;&gt;', 'Aprobar')</code> significa que el modelo esperaba una aprobación y no ocurrió en ese momento. <code>('Aprobar', '&gt;&gt;')</code> significa que ocurrió cuando el modelo ya no la esperaba. Juntos cuentan la historia de P-03: el permiso llegó tarde.</p>
+<p>Abra <code>descubierto.bpmn</code> en un modelador. La herramienta dibujó el proceso real, con atajos y devoluciones incluidos.</p>
+</section><section class="lab"><h2 id="laboratorio-72-encontrar-el-cuello-de-botella">Laboratorio 7.2. Encontrar el cuello de botella</h2>
+<p><strong>Objetivo:</strong> ubicar la espera más larga en 300 compras simuladas y descubrir a quién afecta. <strong>Tiempo:</strong> unos 30 minutos.</p>
+<p>Guarde esto como <code>cuello.py</code>:</p>
+<div class="codigo con"><div class="sourceCode" id="cb4"><pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="co">"""Laboratorio 7.2: encontrar la espera más larga en 300 compras simuladas."""</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a><span class="im">import</span> pm4py</span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a></span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a>random.seed(<span class="dv">2026</span>)</span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a><span class="co"># Espera típica en horas antes de cada actividad (datos inventados)</span></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a>ESPERA <span class="op">=</span> {<span class="st">"Aprobar"</span>: <span class="dv">40</span>, <span class="st">"Ordenar"</span>: <span class="dv">6</span>, <span class="st">"Recibir"</span>: <span class="dv">72</span>, <span class="st">"Pagar"</span>: <span class="dv">30</span>}</span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a>filas <span class="op">=</span> []</span>
+<span id="cb4-10"><a aria-hidden="true" href="#cb4-10" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">300</span>):</span>
+<span id="cb4-11"><a aria-hidden="true" href="#cb4-11" tabindex="-1"></a>    monto <span class="op">=</span> random.choice([<span class="dv">200</span>, <span class="dv">900</span>, <span class="dv">3000</span>, <span class="dv">8000</span>])</span>
+<span id="cb4-12"><a aria-hidden="true" href="#cb4-12" tabindex="-1"></a>    hora <span class="op">=</span> pd.Timestamp(<span class="st">"2026-07-01 08:00"</span>, tz<span class="op">=</span><span class="st">"UTC"</span>) <span class="op">+</span> pd.Timedelta(hours<span class="op">=</span>random.uniform(<span class="dv">0</span>, <span class="dv">2000</span>))</span>
+<span id="cb4-13"><a aria-hidden="true" href="#cb4-13" tabindex="-1"></a>    filas.append((<span class="ss">f"C</span><span class="sc">{</span>n<span class="sc">:03}</span><span class="ss">"</span>, <span class="st">"Solicitar"</span>, hora, monto))</span>
+<span id="cb4-14"><a aria-hidden="true" href="#cb4-14" tabindex="-1"></a>    <span class="cf">for</span> paso, tipica <span class="kw">in</span> ESPERA.items():</span>
+<span id="cb4-15"><a aria-hidden="true" href="#cb4-15" tabindex="-1"></a>        <span class="cf">if</span> paso <span class="op">==</span> <span class="st">"Aprobar"</span> <span class="kw">and</span> monto <span class="op">==</span> <span class="dv">8000</span>:</span>
+<span id="cb4-16"><a aria-hidden="true" href="#cb4-16" tabindex="-1"></a>            tipica <span class="op">=</span> <span class="dv">130</span>                      <span class="co"># la gerencia aprueba una vez por semana</span></span>
+<span id="cb4-17"><a aria-hidden="true" href="#cb4-17" tabindex="-1"></a>        hora <span class="op">+=</span> pd.Timedelta(hours<span class="op">=</span>random.expovariate(<span class="dv">1</span> <span class="op">/</span> tipica))</span>
+<span id="cb4-18"><a aria-hidden="true" href="#cb4-18" tabindex="-1"></a>        filas.append((<span class="ss">f"C</span><span class="sc">{</span>n<span class="sc">:03}</span><span class="ss">"</span>, paso, hora, monto))</span>
+<span id="cb4-19"><a aria-hidden="true" href="#cb4-19" tabindex="-1"></a>        <span class="cf">if</span> paso <span class="op">==</span> <span class="st">"Aprobar"</span> <span class="kw">and</span> random.random() <span class="op">&lt;</span> <span class="fl">0.15</span>:</span>
+<span id="cb4-20"><a aria-hidden="true" href="#cb4-20" tabindex="-1"></a>            hora <span class="op">+=</span> pd.Timedelta(hours<span class="op">=</span>random.expovariate(<span class="dv">1</span> <span class="op">/</span> <span class="dv">24</span>))</span>
+<span id="cb4-21"><a aria-hidden="true" href="#cb4-21" tabindex="-1"></a>            filas.append((<span class="ss">f"C</span><span class="sc">{</span>n<span class="sc">:03}</span><span class="ss">"</span>, <span class="st">"Corregir"</span>, hora, monto))</span>
+<span id="cb4-22"><a aria-hidden="true" href="#cb4-22" tabindex="-1"></a>tabla <span class="op">=</span> pd.DataFrame(filas, columns<span class="op">=</span>[<span class="st">"caso"</span>, <span class="st">"actividad"</span>, <span class="st">"hora"</span>, <span class="st">"monto"</span>])</span>
+<span id="cb4-23"><a aria-hidden="true" href="#cb4-23" tabindex="-1"></a>tabla.to_csv(<span class="st">"eventos.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb4-24"><a aria-hidden="true" href="#cb4-24" tabindex="-1"></a></span>
+<span id="cb4-25"><a aria-hidden="true" href="#cb4-25" tabindex="-1"></a>registro <span class="op">=</span> pm4py.format_dataframe(tabla, case_id<span class="op">=</span><span class="st">"caso"</span>, activity_key<span class="op">=</span><span class="st">"actividad"</span>,</span>
+<span id="cb4-26"><a aria-hidden="true" href="#cb4-26" tabindex="-1"></a>                                  timestamp_key<span class="op">=</span><span class="st">"hora"</span>)</span>
+<span id="cb4-27"><a aria-hidden="true" href="#cb4-27" tabindex="-1"></a>registro <span class="op">=</span> registro.sort_values([<span class="st">"caso"</span>, <span class="st">"hora"</span>])</span>
+<span id="cb4-28"><a aria-hidden="true" href="#cb4-28" tabindex="-1"></a>registro[<span class="st">"espera_h"</span>] <span class="op">=</span> registro.groupby(<span class="st">"caso"</span>)[<span class="st">"hora"</span>].diff().dt.total_seconds() <span class="op">/</span> <span class="dv">3600</span></span>
+<span id="cb4-29"><a aria-hidden="true" href="#cb4-29" tabindex="-1"></a>registro[<span class="st">"desde"</span>] <span class="op">=</span> registro.groupby(<span class="st">"caso"</span>)[<span class="st">"actividad"</span>].shift()</span>
+<span id="cb4-30"><a aria-hidden="true" href="#cb4-30" tabindex="-1"></a></span>
+<span id="cb4-31"><a aria-hidden="true" href="#cb4-31" tabindex="-1"></a>tramos <span class="op">=</span> registro.dropna().groupby([<span class="st">"desde"</span>, <span class="st">"actividad"</span>])[<span class="st">"espera_h"</span>]</span>
+<span id="cb4-32"><a aria-hidden="true" href="#cb4-32" tabindex="-1"></a><span class="bu">print</span>(tramos.agg(casos<span class="op">=</span><span class="st">"count"</span>, mediana<span class="op">=</span><span class="st">"median"</span>, p90<span class="op">=</span><span class="kw">lambda</span> s: s.quantile(<span class="fl">.9</span>))</span>
+<span id="cb4-33"><a aria-hidden="true" href="#cb4-33" tabindex="-1"></a>      .<span class="bu">round</span>(<span class="dv">1</span>).sort_values(<span class="st">"mediana"</span>, ascending<span class="op">=</span><span class="va">False</span>).to_string())</span>
+<span id="cb4-34"><a aria-hidden="true" href="#cb4-34" tabindex="-1"></a></span>
+<span id="cb4-35"><a aria-hidden="true" href="#cb4-35" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Espera por aprobación según el monto (mediana, horas)"</span>)</span>
+<span id="cb4-36"><a aria-hidden="true" href="#cb4-36" tabindex="-1"></a>aprobar <span class="op">=</span> registro[registro[<span class="st">"actividad"</span>] <span class="op">==</span> <span class="st">"Aprobar"</span>]</span>
+<span id="cb4-37"><a aria-hidden="true" href="#cb4-37" tabindex="-1"></a><span class="bu">print</span>(aprobar.groupby(<span class="st">"monto"</span>)[<span class="st">"espera_h"</span>].median().<span class="bu">round</span>(<span class="dv">1</span>).to_string())</span>
+<span id="cb4-38"><a aria-hidden="true" href="#cb4-38" tabindex="-1"></a></span>
+<span id="cb4-39"><a aria-hidden="true" href="#cb4-39" tabindex="-1"></a>mapa <span class="op">=</span> pm4py.discover_performance_dfg(registro)</span>
+<span id="cb4-40"><a aria-hidden="true" href="#cb4-40" tabindex="-1"></a>pm4py.save_vis_performance_dfg(<span class="op">*</span>mapa, <span class="st">"mapa.svg"</span>, aggregation_measure<span class="op">=</span><span class="st">"median"</span>)</span></code></pre></div><button type="button">Copiar</button></div>
+<p>El programa imprime estos tiempos, en horas:</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Desde</th>
+<th scope="col">Hasta</th>
+<th scope="col">Casos</th>
+<th scope="col">Mediana</th>
+<th scope="col">Percentil 90</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ordenar</td>
+<td>Recibir</td>
+<td>300</td>
+<td>48,5</td>
+<td>190,9</td>
+</tr>
+<tr class="even">
+<td>Solicitar</td>
+<td>Aprobar</td>
+<td>300</td>
+<td>38,0</td>
+<td>141,2</td>
+</tr>
+<tr class="odd">
+<td>Recibir</td>
+<td>Pagar</td>
+<td>300</td>
+<td>20,1</td>
+<td>64,2</td>
+</tr>
+<tr class="even">
+<td>Aprobar</td>
+<td>Corregir</td>
+<td>41</td>
+<td>15,1</td>
+<td>58,4</td>
+</tr>
+<tr class="odd">
+<td>Corregir</td>
+<td>Ordenar</td>
+<td>41</td>
+<td>6,2</td>
+<td>12,5</td>
+</tr>
+<tr class="even">
+<td>Aprobar</td>
+<td>Ordenar</td>
+<td>259</td>
+<td>3,6</td>
+<td>14,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>El tramo más lento es la entrega del proveedor, que la empresa controla solo en parte. El segundo es la aprobación, que depende por completo de ella. El corte por monto muestra dónde está el problema: la mediana va de 25 a 36 horas en las compras de hasta 3.000 USD y sube a 101 en las de 8.000.</p>
+<p>Pedir a todos los jefes que aprueben más rápido sería injusto e inútil. La demora está en un solo grupo. En su empresa habría que preguntar por qué antes de proponer una solución.</p>
+<p><strong>Reto:</strong> calcule cuánto baja la mediana total del proceso si la gerencia aprueba como los demás.</p>
+</section><section class="lab"><h2 id="laboratorio-73-los-eventos-de-su-propio-odoo-20">Laboratorio 7.3. Los eventos de su propio Odoo 20</h2>
+<p><strong>Objetivo:</strong> construir un registro de eventos con las compras de una base real. <strong>Tiempo:</strong> unos 30 minutos. <em>Probado con Odoo 20.0 Community y datos de demostración.</em></p>
+<p>Necesita una clave de API de un usuario que pueda leer compras y facturas. El laboratorio 8.1 explica cómo crearla. Aquí basta una clave de solo lectura.</p>
+<div class="codigo con"><div class="sourceCode" id="cb5"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="bu">export</span> <span class="va">ODOO_URL</span><span class="op">=</span>http://localhost:8069</span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a><span class="bu">export</span> <span class="va">ODOO_DB</span><span class="op">=</span>mi_base_de_prueba</span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="bu">export</span> <span class="va">ODOO_API_KEY</span><span class="op">=</span>su_clave</span></code></pre></div><button type="button">Copiar</button></div>
+<p>Guarde esto como <code>desde_odoo.py</code>:</p>
+<div class="codigo con"><div class="sourceCode" id="cb6"><pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="co">"""Laboratorio 7.3: arma un registro de eventos con las compras de Odoo 20."""</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a><span class="im">import</span> pm4py</span>
+<span id="cb6-5"><a aria-hidden="true" href="#cb6-5" tabindex="-1"></a><span class="im">import</span> requests</span>
+<span id="cb6-6"><a aria-hidden="true" href="#cb6-6" tabindex="-1"></a></span>
+<span id="cb6-7"><a aria-hidden="true" href="#cb6-7" tabindex="-1"></a></span>
+<span id="cb6-8"><a aria-hidden="true" href="#cb6-8" tabindex="-1"></a><span class="kw">def</span> buscar(modelo, dominio, campos):</span>
+<span id="cb6-9"><a aria-hidden="true" href="#cb6-9" tabindex="-1"></a>    r <span class="op">=</span> requests.post(</span>
+<span id="cb6-10"><a aria-hidden="true" href="#cb6-10" tabindex="-1"></a>        <span class="ss">f"</span><span class="sc">{</span>os<span class="sc">.</span>environ[<span class="st">'ODOO_URL'</span>]<span class="sc">}</span><span class="ss">/json/2/</span><span class="sc">{</span>modelo<span class="sc">}</span><span class="ss">/search_read"</span>,</span>
+<span id="cb6-11"><a aria-hidden="true" href="#cb6-11" tabindex="-1"></a>        headers<span class="op">=</span>{<span class="st">"Authorization"</span>: <span class="ss">f"bearer </span><span class="sc">{</span>os<span class="sc">.</span>environ[<span class="st">'ODOO_API_KEY'</span>]<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb6-12"><a aria-hidden="true" href="#cb6-12" tabindex="-1"></a>                 <span class="st">"X-Odoo-Database"</span>: os.environ[<span class="st">"ODOO_DB"</span>]},</span>
+<span id="cb6-13"><a aria-hidden="true" href="#cb6-13" tabindex="-1"></a>        json<span class="op">=</span>{<span class="st">"domain"</span>: dominio, <span class="st">"fields"</span>: campos, <span class="st">"limit"</span>: <span class="dv">5000</span>, <span class="st">"order"</span>: <span class="st">"id desc"</span>},</span>
+<span id="cb6-14"><a aria-hidden="true" href="#cb6-14" tabindex="-1"></a>        timeout<span class="op">=</span><span class="dv">60</span>)</span>
+<span id="cb6-15"><a aria-hidden="true" href="#cb6-15" tabindex="-1"></a>    r.raise_for_status()</span>
+<span id="cb6-16"><a aria-hidden="true" href="#cb6-16" tabindex="-1"></a>    <span class="cf">return</span> r.json()</span>
+<span id="cb6-17"><a aria-hidden="true" href="#cb6-17" tabindex="-1"></a></span>
+<span id="cb6-18"><a aria-hidden="true" href="#cb6-18" tabindex="-1"></a></span>
+<span id="cb6-19"><a aria-hidden="true" href="#cb6-19" tabindex="-1"></a>ordenes <span class="op">=</span> buscar(<span class="st">"purchase.order"</span>, [[<span class="st">"state"</span>, <span class="st">"!="</span>, <span class="st">"cancel"</span>]],</span>
+<span id="cb6-20"><a aria-hidden="true" href="#cb6-20" tabindex="-1"></a>                 [<span class="st">"name"</span>, <span class="st">"create_date"</span>, <span class="st">"date_approve"</span>])</span>
+<span id="cb6-21"><a aria-hidden="true" href="#cb6-21" tabindex="-1"></a>facturas <span class="op">=</span> buscar(<span class="st">"account.move"</span>, [[<span class="st">"move_type"</span>, <span class="st">"="</span>, <span class="st">"in_invoice"</span>],</span>
+<span id="cb6-22"><a aria-hidden="true" href="#cb6-22" tabindex="-1"></a>                                   [<span class="st">"invoice_origin"</span>, <span class="st">"!="</span>, <span class="va">False</span>]],</span>
+<span id="cb6-23"><a aria-hidden="true" href="#cb6-23" tabindex="-1"></a>                  [<span class="st">"invoice_origin"</span>, <span class="st">"create_date"</span>])</span>
+<span id="cb6-24"><a aria-hidden="true" href="#cb6-24" tabindex="-1"></a>filas <span class="op">=</span> []</span>
+<span id="cb6-25"><a aria-hidden="true" href="#cb6-25" tabindex="-1"></a><span class="cf">for</span> o <span class="kw">in</span> ordenes:</span>
+<span id="cb6-26"><a aria-hidden="true" href="#cb6-26" tabindex="-1"></a>    filas.append((o[<span class="st">"name"</span>], <span class="st">"Crear orden"</span>, o[<span class="st">"create_date"</span>]))</span>
+<span id="cb6-27"><a aria-hidden="true" href="#cb6-27" tabindex="-1"></a>    <span class="cf">if</span> o[<span class="st">"date_approve"</span>]:</span>
+<span id="cb6-28"><a aria-hidden="true" href="#cb6-28" tabindex="-1"></a>        filas.append((o[<span class="st">"name"</span>], <span class="st">"Aprobar orden"</span>, o[<span class="st">"date_approve"</span>]))</span>
+<span id="cb6-29"><a aria-hidden="true" href="#cb6-29" tabindex="-1"></a>numeros <span class="op">=</span> {o[<span class="st">"name"</span>] <span class="cf">for</span> o <span class="kw">in</span> ordenes}</span>
+<span id="cb6-30"><a aria-hidden="true" href="#cb6-30" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> facturas:</span>
+<span id="cb6-31"><a aria-hidden="true" href="#cb6-31" tabindex="-1"></a>    <span class="cf">for</span> origen <span class="kw">in</span> f[<span class="st">"invoice_origin"</span>].split(<span class="st">", "</span>):</span>
+<span id="cb6-32"><a aria-hidden="true" href="#cb6-32" tabindex="-1"></a>        <span class="cf">if</span> origen <span class="kw">in</span> numeros:</span>
+<span id="cb6-33"><a aria-hidden="true" href="#cb6-33" tabindex="-1"></a>            filas.append((origen, <span class="st">"Registrar factura"</span>, f[<span class="st">"create_date"</span>]))</span>
+<span id="cb6-34"><a aria-hidden="true" href="#cb6-34" tabindex="-1"></a></span>
+<span id="cb6-35"><a aria-hidden="true" href="#cb6-35" tabindex="-1"></a>tabla <span class="op">=</span> pd.DataFrame(filas, columns<span class="op">=</span>[<span class="st">"caso"</span>, <span class="st">"actividad"</span>, <span class="st">"hora"</span>])</span>
+<span id="cb6-36"><a aria-hidden="true" href="#cb6-36" tabindex="-1"></a>tabla[<span class="st">"hora"</span>] <span class="op">=</span> pd.to_datetime(tabla[<span class="st">"hora"</span>], utc<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-37"><a aria-hidden="true" href="#cb6-37" tabindex="-1"></a>tabla.to_csv(<span class="st">"eventos_odoo.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb6-38"><a aria-hidden="true" href="#cb6-38" tabindex="-1"></a>registro <span class="op">=</span> pm4py.format_dataframe(tabla, case_id<span class="op">=</span><span class="st">"caso"</span>, activity_key<span class="op">=</span><span class="st">"actividad"</span>,</span>
+<span id="cb6-39"><a aria-hidden="true" href="#cb6-39" tabindex="-1"></a>                                  timestamp_key<span class="op">=</span><span class="st">"hora"</span>)</span>
+<span id="cb6-40"><a aria-hidden="true" href="#cb6-40" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(ordenes)<span class="sc">}</span><span class="ss"> órdenes, </span><span class="sc">{</span><span class="bu">len</span>(tabla)<span class="sc">}</span><span class="ss"> eventos"</span>)</span>
+<span id="cb6-41"><a aria-hidden="true" href="#cb6-41" tabindex="-1"></a><span class="cf">for</span> variante, cantidad <span class="kw">in</span> <span class="bu">sorted</span>(pm4py.get_variants(registro).items(), key<span class="op">=</span><span class="kw">lambda</span> v: <span class="op">-</span>v[<span class="dv">1</span>]):</span>
+<span id="cb6-42"><a aria-hidden="true" href="#cb6-42" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>cantidad<span class="sc">:4}</span><span class="ss">  </span><span class="sc">{</span><span class="st">' &gt; '</span><span class="sc">.</span>join(variante)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button type="button">Copiar</button></div>
+<p>En la base de demostración usada para la prueba, el resultado fue este. El suyo será distinto:</p>
+<div class="codigo"><pre class="text" tabindex="0"><code>16 órdenes, 25 eventos
+     9  Crear orden
+     5  Crear orden &gt; Aprobar orden
+     2  Crear orden &gt; Aprobar orden &gt; Registrar factura</code></pre></div>
+<p>Busque una variante en particular: «Registrar factura» antes de «Aprobar orden». Es la compra que se regularizó cuando la factura ya había llegado, el mismo hallazgo de La Ría en el capítulo 13.</p>
+<p><strong>Límite del ejercicio.</strong> El programa usa fechas guardadas en cada documento, que solo muestran la última aprobación. Una orden aprobada, devuelta y aprobada otra vez parecerá limpia. Para verla completa hace falta un registro de cada cambio, como el que lleva el motor del laboratorio 8.1.</p>
+</section><h2 id="para-llevar-a-su-empresa">Para llevar a su empresa</h2>
+<ul class="tareas">
+<li><label><input type="checkbox"/>Exporte cien casos con las tres columnas básicas.</label></li>
+<li><label><input type="checkbox"/>Cuente las variantes. Si pasan de diez, revise primero la calidad del dato.</label></li>
+<li><label><input type="checkbox"/>Busque el equivalente a P-03: el caso rápido que se saltó un control.</label></li>
+</ul>
+<nav class="paso" aria-label="Capítulo anterior y siguiente"><a class="ant" href="06-ejecutar.html"><small>Anterior</small>Capítulo 6. Ejecutar: motores, poco código, robots e integración</a><a class="sig" href="08-el-erp-como-plataforma-de-procesos.html"><small>Siguiente</small>Capítulo 8. El ERP como plataforma de procesos</a></nav></article></main>
+<footer class="pie oscuro">
+<p>© 2026 Manuel Vega Ulloa. Todos los derechos reservados. <a href="../libro/19-fuentes.html">Fuentes</a>.</p>
+<p>Importadora La Ría y sus cifras son inventadas. Lo legal es orientación general, no asesoría. <a href="https://mangrovex.github.io/">Más proyectos de mangrovex</a>.</p>
+</footer>
+</body>
+</html>

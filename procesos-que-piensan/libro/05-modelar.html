@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capítulo 5. Modelar: el idioma común entre negocio y tecnología | Procesos que piensan</title>
+<meta name="description" content="BPMN con diez símbolos y las reglas fuera del diagrama.">
+<meta name="author" content="Manuel Vega Ulloa">
+<meta name="theme-color" content="#0e2240">
+<link rel="canonical" href="https://mangrovex.github.io/procesos-que-piensan/libro/05-modelar.html">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Capítulo 5. Modelar: el idioma común entre negocio y tecnología | Procesos que piensan">
+<meta property="og:description" content="BPMN con diez símbolos y las reglas fuera del diagrama.">
+<meta property="og:url" content="https://mangrovex.github.io/procesos-que-piensan/libro/05-modelar.html">
+<meta property="og:image" content="https://mangrovex.github.io/procesos-que-piensan/compartir.png">
+<meta property="og:image:alt" content="Portada del libro Procesos que piensan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fuentes/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css?v=578baae7">
+<script src="../sitio.js?v=578baae7" defer></script>
+</head>
+<body data-cap="05">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra oscuro">
+<a class="marca" href="../">Procesos que piensan</a>
+<a href="../#capitulos">Capítulos</a>
+<a href="../#laboratorios">Laboratorios</a>
+<a class="opc" href="../procesos-que-piensan.pdf">PDF</a>
+<a class="opc" href="https://github.com/mangrovex/mangrovex.github.io/tree/main/procesos-que-piensan/fuente">GitHub</a>
+</header>
+<main class="lectura" id="contenido"><nav class="indice" aria-label="En esta página"><p>En esta página</p><ol><li><a href="#bpmn-con-diez-símbolos">BPMN con diez símbolos</a></li><li><a href="#dmn-sacar-las-reglas-del-diagrama">DMN: sacar las reglas del diagrama</a></li><li><a href="#cmmn-cuando-no-hay-una-secuencia">CMMN: cuando no hay una secuencia</a></li><li><a href="#dibujar-sin-pagar-licencia">Dibujar sin pagar licencia</a></li><li><a href="#el-modelo-asistido-por-ia">El modelo asistido por IA</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></nav><article class="capitulo"><h1 id="capítulo-5-modelar-el-idioma-común-entre-negocio-y-tecnología"><span>Capítulo 5</span>Modelar: el idioma común entre negocio y tecnología</h1><details class="indice"><summary>En esta página</summary><ol><li><a href="#bpmn-con-diez-símbolos">BPMN con diez símbolos</a></li><li><a href="#dmn-sacar-las-reglas-del-diagrama">DMN: sacar las reglas del diagrama</a></li><li><a href="#cmmn-cuando-no-hay-una-secuencia">CMMN: cuando no hay una secuencia</a></li><li><a href="#dibujar-sin-pagar-licencia">Dibujar sin pagar licencia</a></li><li><a href="#el-modelo-asistido-por-ia">El modelo asistido por IA</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></details>
+<p>Un modelo sirve si dos personas que no se conocen lo leen y entienden lo mismo. Para eso existen notaciones estándar. Tres de ellas, publicadas por el Object Management Group (OMG), cubren casi todo lo que una empresa necesita.</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Notación</th>
+<th scope="col">Para qué</th>
+<th scope="col">Versión publicada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.omg.org/spec/BPMN/">BPMN</a></td>
+<td>El flujo: pasos, responsables, eventos</td>
+<td>2.0.2, enero de 2014</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.omg.org/spec/category/business-modeling/">DMN</a></td>
+<td>La decisión: reglas y datos que la alimentan</td>
+<td><a href="https://www.omg.org/spec/company/pna-group/">1.5, agosto de 2024</a>; ya circulan la 1.6 y una beta de la 1.7</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.omg.org/spec/category/business-modeling/">CMMN</a></td>
+<td>El caso: trabajo sin secuencia fija</td>
+<td>1.1, diciembre de 2016</td>
+</tr>
+</tbody>
+</table></div>
+<p>BPMN 2.0.2 también se publicó como norma internacional <a href="https://www.omg.org/intro/Business_Process_Modeling.pdf">ISO/IEC 19510:2013</a>. Que lleve más de una década estable es una virtud: lo que modele hoy se podrá leer mañana.</p>
+<h2 id="bpmn-con-diez-símbolos">BPMN con diez símbolos</h2>
+<p>La especificación completa es extensa. Para conversar con el negocio basta un subconjunto pequeño.</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Elemento</th>
+<th scope="col">Se dibuja como</th>
+<th scope="col">Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Evento de inicio</td>
+<td>Círculo de línea fina</td>
+<td>Algo dispara el proceso</td>
+</tr>
+<tr class="even">
+<td>Evento de fin</td>
+<td>Círculo de línea gruesa</td>
+<td>El caso terminó, bien o mal</td>
+</tr>
+<tr class="odd">
+<td>Evento de tiempo</td>
+<td>Círculo con reloj</td>
+<td>Hay que esperar o venció un plazo</td>
+</tr>
+<tr class="even">
+<td>Evento de mensaje</td>
+<td>Círculo con sobre</td>
+<td>Llegó o salió una comunicación</td>
+</tr>
+<tr class="odd">
+<td>Tarea de usuario</td>
+<td>Rectángulo con figura de persona</td>
+<td>La hace una persona en el sistema</td>
+</tr>
+<tr class="even">
+<td>Tarea de servicio</td>
+<td>Rectángulo con engranajes</td>
+<td>La hace un sistema</td>
+</tr>
+<tr class="odd">
+<td>Tarea de regla</td>
+<td>Rectángulo con tabla</td>
+<td>Se consulta una decisión</td>
+</tr>
+<tr class="even">
+<td>Compuerta exclusiva</td>
+<td>Rombo con X</td>
+<td>Se toma un solo camino</td>
+</tr>
+<tr class="odd">
+<td>Compuerta paralela</td>
+<td>Rombo con +</td>
+<td>Se toman todos los caminos</td>
+</tr>
+<tr class="even">
+<td>Carril</td>
+<td>Banda horizontal</td>
+<td>Quién es responsable</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tres hábitos hacen legible cualquier diagrama. Nombre las tareas con verbo y objeto («Validar factura»). Escriba las compuertas como pregunta («¿Monto mayor a 5.000?»). Dibuje primero el resultado normal y luego, con el mismo cuidado, qué pasa cuando no se cumple.</p>
+<h2 id="dmn-sacar-las-reglas-del-diagrama">DMN: sacar las reglas del diagrama</h2>
+<p>Un diagrama con ocho rombos seguidos esconde una tabla. DMN la saca a la luz. El flujo pregunta «¿quién aprueba?» y la tabla responde. Cuando cambia la política, se edita la tabla y el proceso no se toca.</p>
+<p>Este ejemplo decide el nivel de aprobación de una compra. Se lee de arriba hacia abajo y gana la primera fila que coincide:</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">#</th>
+<th scope="col">Monto (USD)</th>
+<th scope="col">¿Proveedor calificado?</th>
+<th scope="col">¿Está en presupuesto?</th>
+<th scope="col">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Cualquiera</td>
+<td>No</td>
+<td>Cualquiera</td>
+<td>Calificar al proveedor primero</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Hasta 500</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Aprobación automática</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Hasta 5.000</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Jefe de área</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Más de 5.000</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Gerencia</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Cualquiera</td>
+<td>Sí</td>
+<td>No</td>
+<td>Gerencia y Finanzas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Haga la prueba del hueco: busque una combinación que no caiga en ninguna fila. Aquí todas caen. Una compra de 500 dólares exactos entra en la fila 2, porque «hasta» incluye el límite. Estas precisiones parecen menores hasta que alguien audita.</p>
+<h2 id="cmmn-cuando-no-hay-una-secuencia">CMMN: cuando no hay una secuencia</h2>
+<p>Un reclamo complejo, un siniestro o una investigación interna no siguen un camino fijo. El responsable decide qué hacer según lo que va encontrando. CMMN modela qué actividades son posibles y qué hitos deben cumplirse, sin imponer el orden.</p>
+<p>La notación se usa mucho menos que BPMN y pocas herramientas la soportan bien. La idea, en cambio, vale oro para diseñar agentes: definir el objetivo, las acciones permitidas y los hitos obligatorios, en lugar de dictar cada paso.</p>
+<h2 id="dibujar-sin-pagar-licencia">Dibujar sin pagar licencia</h2>
+<p><a href="https://bpmn.io/license/">bpmn.io</a> ofrece editores web de BPMN y DMN que también se pueden integrar en una aplicación propia. Su licencia permite usar, modificar y vender el software, con una condición: la marca de agua de bpmn.io debe quedar visible. Los motores que ejecutan esos diagramas se comparan en el capítulo 6.</p>
+<h2 id="el-modelo-asistido-por-ia">El modelo asistido por IA</h2>
+<p>Hoy un asistente puede redactar un primer borrador de diagrama a partir de una entrevista transcrita. Es una buena ayuda con una trampa: el resultado se ve terminado. Trate ese borrador como el de un practicante entusiasta. Revíselo con quienes hacen el trabajo y pregunte por lo que falta, sobre todo por las excepciones que nadie mencionó en la entrevista.</p>
+<h2 id="para-llevar-a-su-empresa">Para llevar a su empresa</h2>
+<ul class="tareas">
+<li><label><input type="checkbox"/>Dibuje su proceso con no más de diez símbolos y quince tareas.</label></li>
+<li><label><input type="checkbox"/>Extraiga una decisión y conviértala en tabla.</label></li>
+<li><label><input type="checkbox"/>Pida a alguien ajeno al área que le cuente el proceso con solo mirar el dibujo.</label></li>
+</ul>
+<nav class="paso" aria-label="Capítulo anterior y siguiente"><a class="ant" href="04-el-mapa.html"><small>Anterior</small>Capítulo 4. El mapa: siete capas y una sola responsabilidad</a><a class="sig" href="06-ejecutar.html"><small>Siguiente</small>Capítulo 6. Ejecutar: motores, poco código, robots e integración</a></nav></article></main>
+<footer class="pie oscuro">
+<p>© 2026 Manuel Vega Ulloa. Todos los derechos reservados. <a href="../libro/19-fuentes.html">Fuentes</a>.</p>
+<p>Importadora La Ría y sus cifras son inventadas. Lo legal es orientación general, no asesoría. <a href="https://mangrovex.github.io/">Más proyectos de mangrovex</a>.</p>
+</footer>
+</body>
+</html>

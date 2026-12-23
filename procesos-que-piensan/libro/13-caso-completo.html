@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capítulo 13. Caso completo: las facturas de Importadora La Ría | Procesos que piensan</title>
+<meta name="description" content="1.200 facturas al mes, con números y con el escenario incómodo.">
+<meta name="author" content="Manuel Vega Ulloa">
+<meta name="theme-color" content="#0e2240">
+<link rel="canonical" href="https://mangrovex.github.io/procesos-que-piensan/libro/13-caso-completo.html">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Capítulo 13. Caso completo: las facturas de Importadora La Ría | Procesos que piensan">
+<meta property="og:description" content="1.200 facturas al mes, con números y con el escenario incómodo.">
+<meta property="og:url" content="https://mangrovex.github.io/procesos-que-piensan/libro/13-caso-completo.html">
+<meta property="og:image" content="https://mangrovex.github.io/procesos-que-piensan/compartir.png">
+<meta property="og:image:alt" content="Portada del libro Procesos que piensan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fuentes/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css?v=578baae7">
+<script src="../sitio.js?v=578baae7" defer></script>
+</head>
+<body data-cap="13">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra oscuro">
+<a class="marca" href="../">Procesos que piensan</a>
+<a href="../#capitulos">Capítulos</a>
+<a href="../#laboratorios">Laboratorios</a>
+<a class="opc" href="../procesos-que-piensan.pdf">PDF</a>
+<a class="opc" href="https://github.com/mangrovex/mangrovex.github.io/tree/main/procesos-que-piensan/fuente">GitHub</a>
+</header>
+<main class="lectura" id="contenido"><nav class="indice" aria-label="En esta página"><p>En esta página</p><ol><li><a href="#lo-que-encontró-el-equipo">Lo que encontró el equipo</a></li><li><a href="#el-rediseño-en-orden">El rediseño, en orden</a></li><li><a href="#la-cuenta">La cuenta</a></li><li><a href="#y-si-sale-peor">¿Y si sale peor?</a></li><li><a href="#la-gente">La gente</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></nav><article class="capitulo"><h1 id="capítulo-13-caso-completo-las-facturas-de-importadora-la-ría"><span>Capítulo 13</span>Caso completo: las facturas de Importadora La Ría</h1><details class="indice"><summary>En esta página</summary><ol><li><a href="#lo-que-encontró-el-equipo">Lo que encontró el equipo</a></li><li><a href="#el-rediseño-en-orden">El rediseño, en orden</a></li><li><a href="#la-cuenta">La cuenta</a></li><li><a href="#y-si-sale-peor">¿Y si sale peor?</a></li><li><a href="#la-gente">La gente</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></details>
+<p><em>Empresa y cifras inventadas con fines didácticos.</em></p>
+<p>Importadora La Ría recibe 1.200 facturas de proveedores al mes. Llegan por correo, algunas en papel. Una persona digita, otra compara con la orden de compra y una tercera persigue aprobaciones por chat. Cada factura consume en promedio 18 minutos de trabajo.</p>
+<h2 id="lo-que-encontró-el-equipo">Lo que encontró el equipo</h2>
+<p>El pedido inicial de la gerencia fue «un agente que registre facturas». Antes de comprar nada, el equipo revisó tres meses de datos y conversó con quienes hacen el trabajo. Encontró tres cosas:</p>
+<ul>
+<li>La digitación era molesta, pero lo que más demoraba era <strong>la espera por aprobaciones que ya se habían dado</strong> en la orden de compra.</li>
+<li>Muchas diferencias nacían de <strong>órdenes de compra creadas después</strong> de recibir la factura.</li>
+<li>Los proveedores preguntaban por sus pagos y esas llamadas interrumpían a la misma persona que digitaba.</li>
+</ul>
+<h2 id="el-rediseño-en-orden">El rediseño, en orden</h2>
+<p><strong>Eliminar.</strong> Si la factura coincide con una orden aprobada y con lo recibido, no se aprueba de nuevo.</p>
+<p><strong>Simplificar.</strong> Un solo buzón de recepción para todos los proveedores.</p>
+<p><strong>Estandarizar.</strong> Sin orden de compra no hay recepción en bodega, salvo una lista corta de servicios.</p>
+<p><strong>Automatizar.</strong> Recién entonces entran las tecnologías, cada una en su paso.</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Paso</th>
+<th scope="col">Quién lo hace</th>
+<th scope="col">Tecnología</th>
+<th scope="col">Control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recibir</td>
+<td>Sistema</td>
+<td>Buzón conectado al ERP</td>
+<td>Acuse automático al proveedor</td>
+</tr>
+<tr class="even">
+<td>Leer</td>
+<td>IA</td>
+<td>Extracción de campos</td>
+<td>Comprobaciones de forma y suma</td>
+</tr>
+<tr class="odd">
+<td>Comparar</td>
+<td>Sistema</td>
+<td>Regla de tres vías</td>
+<td>Tolerancia del 2 % o 10 USD, la menor</td>
+</tr>
+<tr class="even">
+<td>Decidir</td>
+<td>Sistema</td>
+<td>Tabla de decisión</td>
+<td>Lo que no calza va a una persona</td>
+</tr>
+<tr class="odd">
+<td>Resolver excepción</td>
+<td>Persona</td>
+<td>Actividad en el ERP con evidencia</td>
+<td>Motivo obligatorio</td>
+</tr>
+<tr class="even">
+<td>Programar pago</td>
+<td>Persona</td>
+<td>ERP</td>
+<td>Doble firma si la cuenta es nueva</td>
+</tr>
+</tbody>
+</table></div>
+<figure><div aria-label="La IA lee, la regla decide y la persona paga" class="diagrama" role="group" tabindex="0"><img alt="La IA lee, la regla decide y la persona paga" height="596" loading="lazy" src="img/facturas.png" width="1344"/></div><figcaption>Flujo rediseñado de facturas de proveedores</figcaption></figure>
+
+<p>La inteligencia artificial participa en un solo paso, la lectura. Las decisiones las toma una tabla. El pago lo autoriza una persona.</p>
+<h2 id="la-cuenta">La cuenta</h2>
+<p>El equipo proyectó tres grupos de facturas y agregó una auditoría por muestreo.</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Concepto</th>
+<th scope="col">Facturas</th>
+<th scope="col">Minutos c/u</th>
+<th scope="col">Horas al mes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Antes: todas a mano</strong></td>
+<td>1.200</td>
+<td>18</td>
+<td><strong>360,0</strong></td>
+</tr>
+<tr class="even">
+<td>Sin intervención (70 %)</td>
+<td>840</td>
+<td>0</td>
+<td>0,0</td>
+</tr>
+<tr class="odd">
+<td>Con validación (25 %)</td>
+<td>300</td>
+<td>6</td>
+<td>30,0</td>
+</tr>
+<tr class="even">
+<td>Excepciones (5 %)</td>
+<td>60</td>
+<td>25</td>
+<td>25,0</td>
+</tr>
+<tr class="odd">
+<td>Muestra del 5 % de las automáticas</td>
+<td>42</td>
+<td>5</td>
+<td>3,5</td>
+</tr>
+<tr class="even">
+<td><strong>Después: total</strong></td>
+<td></td>
+<td></td>
+<td><strong>58,5</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Se liberan 301,5 horas al mes. Con un costo laboral supuesto de 7 USD por hora, equivalen a 2.110,50 USD. Se restan 1.100 USD mensuales de plataforma, consumo y soporte, y quedan 1.010,50 USD. Con una inversión inicial de 15.000 USD, la recuperación toma unos 15 meses.</p>
+<h2 id="y-si-sale-peor">¿Y si sale peor?</h2>
+<p>Un caso de negocio serio muestra también el escenario incómodo.</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Escenario</th>
+<th scope="col">Horas liberadas</th>
+<th scope="col">Ahorro neto mensual (USD)</th>
+<th scope="col">Recuperación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base: 70 % sin intervención, 7 USD/h</td>
+<td>301,5</td>
+<td>1.010,50</td>
+<td>15 meses</td>
+</tr>
+<tr class="even">
+<td>Solo 50 % sin intervención, 7 USD/h</td>
+<td>278,5</td>
+<td>849,50</td>
+<td>18 meses</td>
+</tr>
+<tr class="odd">
+<td>70 % sin intervención, 5 USD/h</td>
+<td>301,5</td>
+<td>407,50</td>
+<td>37 meses</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>En el segundo escenario, 45 % pasa por validación y 5 % son excepciones.</em></p>
+<p>La tabla enseña algo contraintuitivo. Que la IA acierte menos retrasa la recuperación tres meses. Que el costo laboral sea menor la retrasa casi dos años. <strong>En economías con salarios bajos, el ahorro de horas rara vez justifica por sí solo una automatización.</strong> El valor suele estar en otra parte: descuentos por pronto pago, pagos duplicados que se evitan, cierres contables a tiempo y proveedores que confían. Mídalos también.</p>
+<h2 id="la-gente">La gente</h2>
+<p>Las tres personas supieron desde el primer día qué se buscaba. La que digitaba conocía mejor que nadie las mañas de cada proveedor y terminó como responsable de las excepciones y del conjunto de prueba. Sin su conocimiento, el sistema habría aprendido de un manual que nadie seguía.</p>
+<h2 id="para-llevar-a-su-empresa">Para llevar a su empresa</h2>
+<ul class="tareas">
+<li><label><input type="checkbox"/>Repita la tabla de horas con sus propios números.</label></li>
+<li><label><input type="checkbox"/>Agregue el escenario incómodo antes de que lo pida Finanzas.</label></li>
+<li><label><input type="checkbox"/>Escriba qué hará cada persona con el tiempo liberado.</label></li>
+</ul>
+<nav class="paso" aria-label="Capítulo anterior y siguiente"><a class="ant" href="12-elegir-plataforma-sin-enamorarse-de-la-demostracion.html"><small>Anterior</small>Capítulo 12. Elegir plataforma sin enamorarse de la demostración</a><a class="sig" href="14-hoja-de-ruta-de-180-dias.html"><small>Siguiente</small>Capítulo 14. Hoja de ruta de 180 días</a></nav></article></main>
+<footer class="pie oscuro">
+<p>© 2026 Manuel Vega Ulloa. Todos los derechos reservados. <a href="../libro/19-fuentes.html">Fuentes</a>.</p>
+<p>Importadora La Ría y sus cifras son inventadas. Lo legal es orientación general, no asesoría. <a href="https://mangrovex.github.io/">Más proyectos de mangrovex</a>.</p>
+</footer>
+</body>
+</html>

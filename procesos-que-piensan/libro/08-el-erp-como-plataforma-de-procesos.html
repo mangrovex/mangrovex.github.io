@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capítulo 8. El ERP como plataforma de procesos | Procesos que piensan</title>
+<meta name="description" content="Qué resuelve el ERP y un laboratorio que une Odoo 20 con un proceso BPMN.">
+<meta name="author" content="Manuel Vega Ulloa">
+<meta name="theme-color" content="#0e2240">
+<link rel="canonical" href="https://mangrovex.github.io/procesos-que-piensan/libro/08-el-erp-como-plataforma-de-procesos.html">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Capítulo 8. El ERP como plataforma de procesos | Procesos que piensan">
+<meta property="og:description" content="Qué resuelve el ERP y un laboratorio que une Odoo 20 con un proceso BPMN.">
+<meta property="og:url" content="https://mangrovex.github.io/procesos-que-piensan/libro/08-el-erp-como-plataforma-de-procesos.html">
+<meta property="og:image" content="https://mangrovex.github.io/procesos-que-piensan/compartir.png">
+<meta property="og:image:alt" content="Portada del libro Procesos que piensan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fuentes/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css?v=578baae7">
+<script src="../sitio.js?v=578baae7" defer></script>
+</head>
+<body data-cap="08">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra oscuro">
+<a class="marca" href="../">Procesos que piensan</a>
+<a href="../#capitulos">Capítulos</a>
+<a href="../#laboratorios">Laboratorios</a>
+<a class="opc" href="../procesos-que-piensan.pdf">PDF</a>
+<a class="opc" href="https://github.com/mangrovex/mangrovex.github.io/tree/main/procesos-que-piensan/fuente">GitHub</a>
+</header>
+<main class="lectura" id="contenido"><nav class="indice" aria-label="En esta página"><p>En esta página</p><ol><li><a href="#qué-resuelve-bien-y-qué-no">Qué resuelve bien y qué no</a></li><li><a href="#el-ejemplo-de-odoo-20">El ejemplo de Odoo 20</a></li><li><a href="#configurar-antes-que-programar">Configurar antes que programar</a></li><li><a href="#laboratorio-81-integrar-odoo-20-con-un-proceso-bpmn">Laboratorio 8.1. Integrar Odoo 20 con un proceso BPMN</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></nav><article class="capitulo"><h1 id="capítulo-8-el-erp-como-plataforma-de-procesos"><span>Capítulo 8</span>El ERP como plataforma de procesos</h1><details class="indice"><summary>En esta página</summary><ol><li><a href="#qué-resuelve-bien-y-qué-no">Qué resuelve bien y qué no</a></li><li><a href="#el-ejemplo-de-odoo-20">El ejemplo de Odoo 20</a></li><li><a href="#configurar-antes-que-programar">Configurar antes que programar</a></li><li><a href="#laboratorio-81-integrar-odoo-20-con-un-proceso-bpmn">Laboratorio 8.1. Integrar Odoo 20 con un proceso BPMN</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></details>
+<p>Para la mayoría de empresas medianas, el mejor punto de partida ya está instalado. El ERP conoce a los clientes, los productos, los precios y los permisos. Antes de sumar otra plataforma conviene agotar lo que esa puede hacer.</p>
+<h2 id="qué-resuelve-bien-y-qué-no">Qué resuelve bien y qué no</h2>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Necesidad</th>
+<th scope="col">¿El ERP alcanza?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aprobaciones por monto y rol</td>
+<td>Casi siempre</td>
+</tr>
+<tr class="even">
+<td>Actividades, alertas y vencimientos</td>
+<td>Sí</td>
+</tr>
+<tr class="odd">
+<td>Trazabilidad de cambios en documentos</td>
+<td>Sí, si se activa y se revisa</td>
+</tr>
+<tr class="even">
+<td>Procesos con muchos sistemas externos</td>
+<td>Con ayuda de una capa de integración</td>
+</tr>
+<tr class="odd">
+<td>Casos de meses con reglas cambiantes</td>
+<td>Evalúe un motor de procesos aparte</td>
+</tr>
+<tr class="even">
+<td>Análisis de variantes</td>
+<td>Exporte los datos a una herramienta de minería</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="el-ejemplo-de-odoo-20">El ejemplo de Odoo 20</h2>
+<p>Odoo sirve para ver hacia dónde van los ERP. La versión 20 salió en <a href="https://www.cybrosys.com/odoo/odoo-20-features/">septiembre de 2026</a>. Según los resúmenes técnicos consultados, estos cambios importan para la gestión de procesos:</p>
+<ul>
+<li><strong>Agentes que actúan.</strong> Pueden <a href="https://ecosire.com/es/blog/whats-new-in-odoo-20">crear y actualizar registros</a>, también a partir de un archivo como un PDF.</li>
+<li><strong>Disparadores.</strong> Una acción automática o programada puede convocar a un agente, y queda una conversación para revisar qué hizo.</li>
+<li><strong>Habilidades.</strong> Las <a href="https://www.cybrosys.com/blog/whats-new-in-odoo-20-ai-key-features-and-updates">«skills»</a> reúnen instrucciones y herramientas. Un agente sin habilidades informa, pero no modifica registros.</li>
+<li><strong>Conexión externa.</strong> Un servidor basado en el protocolo MCP permite que clientes de IA externos trabajen con la base, dentro de los permisos del usuario.</li>
+<li><strong>Costo variable.</strong> Las funciones de IA consumen créditos y corresponden a la edición Enterprise.</li>
+</ul>
+<p>Dos detalles merecen atención antes de activar algo. Primero, la misma fuente advierte que marcar una herramienta como «solo lectura» informa al cliente externo, pero no impide el cambio. El límite real está en los permisos del usuario. Segundo, la versión 20 <a href="https://ecosire.com/es/blog/whats-new-in-odoo-20">reemplaza las reglas de registro</a> por dominios en los derechos de acceso. Todo módulo propio debe revisar y volver a probar su seguridad.</p>
+<h2 id="configurar-antes-que-programar">Configurar antes que programar</h2>
+<p>Un proceso a la medida se paga dos veces: al construirlo y en cada actualización. La secuencia razonable es usar el estándar, configurar, extender con un módulo pequeño y, solo si hay una ventaja competitiva clara, desarrollar algo propio. Cuando un usuario pide «que haga lo mismo que el sistema anterior», conviene preguntar qué problema resolvía aquello. A veces el problema ya no existe.</p>
+<section class="lab"><h2 id="laboratorio-81-integrar-odoo-20-con-un-proceso-bpmn">Laboratorio 8.1. Integrar Odoo 20 con un proceso BPMN</h2>
+<p><strong>Objetivo:</strong> que una orden de compra de Odoo inicie un proceso BPMN, espere a la persona correcta y vuelva a Odoo con la decisión. <strong>Tiempo:</strong> unas 2 horas. <em>Probado de principio a fin con Odoo 20.0 Community y SpiffWorkflow 3.2.0.</em></p>
+<figure><div aria-label="Odoo avisa, el motor coordina y Odoo conserva el resultado" class="diagrama" role="group" tabindex="0"><img alt="Odoo avisa, el motor coordina y Odoo conserva el resultado" height="614" loading="lazy" src="img/odoo-bpmn.png" width="1344"/></div><figcaption>Laboratorio 8.1 · quién hace qué</figcaption></figure>
+
+<p><strong>¿Hace falta un motor para esto?</strong> Si basta un solo nivel de aprobación, no: Odoo ya lo trae. El laboratorio agrega lo que ese control no cubre, dos aprobadores según el monto y un registro de cada paso. Con esa base puede sumar plazos, otras áreas u otros sistemas.</p>
+<p><strong>Paso 1. Prepare Odoo.</strong> Use una base de prueba, nunca la de producción. En Odoo Online, revise antes que su plan <a href="https://www.odoo.com/documentation/20.0/es_419/developer/reference/external_api.html">incluya la API externa</a>.</p>
+<ol type="1">
+<li>Instale Compras (<code>purchase</code>) y Reglas de automatización (<code>base_automation</code>).</li>
+<li>En los ajustes de Compras, active la aprobación de órdenes con un monto mínimo de 500.</li>
+<li>Cree el usuario «Robot de compras», con permiso de administrador solo en Compras.</li>
+<li>Entre como ese usuario y, en sus preferencias, cree una clave de API. Póngale vencimiento y guárdela fuera del código.</li>
+</ol>
+<p>Dos detalles del paso 2 sorprenden. Una orden de 500 exactos <strong>sí</strong> pide aprobación, porque Odoo solo deja pasar las menores al límite. Y las órdenes que confirma un administrador de Compras no se detienen nunca. Pruebe con un comprador común.</p>
+<p><strong>Paso 2. Cree el aviso.</strong> Con el modo desarrollador activo, vaya a Ajustes, Técnico, Automatización y cree una regla:</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Campo</th>
+<th scope="col">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modelo</td>
+<td>Orden de compra</td>
+</tr>
+<tr class="even">
+<td>Disparador</td>
+<td>El estado cambia a «Por aprobar»</td>
+</tr>
+<tr class="odd">
+<td>Acción</td>
+<td>Enviar notificación por webhook</td>
+</tr>
+<tr class="even">
+<td>URL</td>
+<td><code>http://localhost:8090/compras/</code> seguido de su secreto</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los nombres pueden variar según el idioma. El webhook no necesita campos adicionales, porque Odoo siempre envía el modelo y el identificador del registro. El motor leerá lo demás por la API, así que un aviso falso no puede inventar un monto.</p>
+<p><strong>Paso 3. Dibuje el proceso</strong> <code>compra_odoo.bpmn</code>, o use el archivo que acompaña al libro. Respete los identificadores:</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Elemento</th>
+<th scope="col">Identificador</th>
+<th scope="col">Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Proceso</td>
+<td><code>compra_odoo</code></td>
+<td>Marcado como ejecutable</td>
+</tr>
+<tr class="even">
+<td>Tarea de script</td>
+<td><code>leer</code></td>
+<td><code>compra = leer_orden(orden)</code></td>
+</tr>
+<tr class="odd">
+<td>Compuerta «¿Más de 5.000?»</td>
+<td><code>g_monto</code></td>
+<td>Salida a gerencia: <code>compra["monto"] &gt; 5000</code>; por defecto, jefe</td>
+</tr>
+<tr class="even">
+<td>Tareas de usuario</td>
+<td><code>jefe</code> y <code>gerencia</code></td>
+<td>«Decide el jefe de área» y «Decide la gerencia»</td>
+</tr>
+<tr class="odd">
+<td>Compuerta «¿Aprobada?»</td>
+<td><code>g_decision</code></td>
+<td>Salida sí: <code>aprobado</code>; por defecto, no</td>
+</tr>
+<tr class="even">
+<td>Tarea de script</td>
+<td><code>aprobar</code></td>
+<td><code>estado = aprobar_orden(orden, quien)</code></td>
+</tr>
+<tr class="odd">
+<td>Tarea de script</td>
+<td><code>cancelar</code></td>
+<td><code>estado = cancelar_orden(orden, quien)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Las dos tareas de usuario llegan a <code>g_decision</code>. Cada tarea final termina en su propio evento de fin.</p>
+<p><strong>Paso 4. Conecte con Odoo.</strong> La versión 20 usa la API JSON-2: una petición a <code>/json/2/modelo/método</code> con la clave en la cabecera. Las vías antiguas, XML-RPC y JSON-RPC, están marcadas para retiro en Odoo 22. Guarde esto como <code>odoo20.py</code>:</p>
+<div class="codigo con"><div class="sourceCode" id="cb1"><pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co">"""Cliente mínimo de la API JSON-2 de Odoo 20 y las tres acciones del proceso."""</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a><span class="im">import</span> requests</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a></span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a>URL <span class="op">=</span> os.environ[<span class="st">"ODOO_URL"</span>]            <span class="co"># http://localhost:8069</span></span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a>CABECERAS <span class="op">=</span> {</span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a>    <span class="st">"Authorization"</span>: <span class="ss">f"bearer </span><span class="sc">{</span>os<span class="sc">.</span>environ[<span class="st">'ODOO_API_KEY'</span>]<span class="sc">}</span><span class="ss">"</span>,</span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a>    <span class="st">"X-Odoo-Database"</span>: os.environ[<span class="st">"ODOO_DB"</span>],</span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a>}</span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a></span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a></span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a><span class="kw">def</span> llamar(modelo, metodo, <span class="op">**</span>parametros):</span>
+<span id="cb1-13"><a aria-hidden="true" href="#cb1-13" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb1-14"><a aria-hidden="true" href="#cb1-14" tabindex="-1"></a>        r <span class="op">=</span> requests.post(<span class="ss">f"</span><span class="sc">{</span>URL<span class="sc">}</span><span class="ss">/json/2/</span><span class="sc">{</span>modelo<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>metodo<span class="sc">}</span><span class="ss">"</span>, headers<span class="op">=</span>CABECERAS,</span>
+<span id="cb1-15"><a aria-hidden="true" href="#cb1-15" tabindex="-1"></a>                          json<span class="op">=</span>parametros, timeout<span class="op">=</span><span class="dv">15</span>)</span>
+<span id="cb1-16"><a aria-hidden="true" href="#cb1-16" tabindex="-1"></a>    <span class="cf">except</span> requests.RequestException <span class="im">as</span> error:</span>
+<span id="cb1-17"><a aria-hidden="true" href="#cb1-17" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"Odoo no responde (</span><span class="sc">{</span><span class="bu">type</span>(error)<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">)"</span>) <span class="im">from</span> error</span>
+<span id="cb1-18"><a aria-hidden="true" href="#cb1-18" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> r.ok:</span>
+<span id="cb1-19"><a aria-hidden="true" href="#cb1-19" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"Odoo </span><span class="sc">{</span>r<span class="sc">.</span>status_code<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>r<span class="sc">.</span>json()<span class="sc">.</span>get(<span class="st">'message'</span>, r.text[:<span class="dv">200</span>])<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-20"><a aria-hidden="true" href="#cb1-20" tabindex="-1"></a>    <span class="cf">return</span> r.json()</span>
+<span id="cb1-21"><a aria-hidden="true" href="#cb1-21" tabindex="-1"></a></span>
+<span id="cb1-22"><a aria-hidden="true" href="#cb1-22" tabindex="-1"></a></span>
+<span id="cb1-23"><a aria-hidden="true" href="#cb1-23" tabindex="-1"></a><span class="kw">def</span> leer_orden(orden):</span>
+<span id="cb1-24"><a aria-hidden="true" href="#cb1-24" tabindex="-1"></a>    datos <span class="op">=</span> llamar(<span class="st">"purchase.order"</span>, <span class="st">"read"</span>, ids<span class="op">=</span>[orden],</span>
+<span id="cb1-25"><a aria-hidden="true" href="#cb1-25" tabindex="-1"></a>                   fields<span class="op">=</span>[<span class="st">"name"</span>, <span class="st">"state"</span>, <span class="st">"amount_total"</span>, <span class="st">"partner_id"</span>], load<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb1-26"><a aria-hidden="true" href="#cb1-26" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> datos:</span>
+<span id="cb1-27"><a aria-hidden="true" href="#cb1-27" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"La orden </span><span class="sc">{</span>orden<span class="sc">}</span><span class="ss"> no existe"</span>)</span>
+<span id="cb1-28"><a aria-hidden="true" href="#cb1-28" tabindex="-1"></a>    o <span class="op">=</span> datos[<span class="dv">0</span>]</span>
+<span id="cb1-29"><a aria-hidden="true" href="#cb1-29" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">"numero"</span>: o[<span class="st">"name"</span>], <span class="st">"monto"</span>: o[<span class="st">"amount_total"</span>], <span class="st">"estado"</span>: o[<span class="st">"state"</span>],</span>
+<span id="cb1-30"><a aria-hidden="true" href="#cb1-30" tabindex="-1"></a>            <span class="st">"proveedor"</span>: o[<span class="st">"partner_id"</span>]}</span>
+<span id="cb1-31"><a aria-hidden="true" href="#cb1-31" tabindex="-1"></a></span>
+<span id="cb1-32"><a aria-hidden="true" href="#cb1-32" tabindex="-1"></a></span>
+<span id="cb1-33"><a aria-hidden="true" href="#cb1-33" tabindex="-1"></a><span class="kw">def</span> aprobar_orden(orden, quien):</span>
+<span id="cb1-34"><a aria-hidden="true" href="#cb1-34" tabindex="-1"></a>    <span class="cf">if</span> leer_orden(orden)[<span class="st">"estado"</span>] <span class="op">==</span> <span class="st">"to approve"</span>:</span>
+<span id="cb1-35"><a aria-hidden="true" href="#cb1-35" tabindex="-1"></a>        llamar(<span class="st">"purchase.order"</span>, <span class="st">"button_approve"</span>, ids<span class="op">=</span>[orden])</span>
+<span id="cb1-36"><a aria-hidden="true" href="#cb1-36" tabindex="-1"></a>        anotar(orden, <span class="ss">f"Aprobada por </span><span class="sc">{</span>quien<span class="sc">}</span><span class="ss"> en el proceso de compras."</span>)</span>
+<span id="cb1-37"><a aria-hidden="true" href="#cb1-37" tabindex="-1"></a>    <span class="cf">return</span> exigir(orden, <span class="st">"purchase"</span>)</span>
+<span id="cb1-38"><a aria-hidden="true" href="#cb1-38" tabindex="-1"></a></span>
+<span id="cb1-39"><a aria-hidden="true" href="#cb1-39" tabindex="-1"></a></span>
+<span id="cb1-40"><a aria-hidden="true" href="#cb1-40" tabindex="-1"></a><span class="kw">def</span> cancelar_orden(orden, quien):</span>
+<span id="cb1-41"><a aria-hidden="true" href="#cb1-41" tabindex="-1"></a>    <span class="cf">if</span> leer_orden(orden)[<span class="st">"estado"</span>] <span class="op">==</span> <span class="st">"to approve"</span>:</span>
+<span id="cb1-42"><a aria-hidden="true" href="#cb1-42" tabindex="-1"></a>        llamar(<span class="st">"purchase.order"</span>, <span class="st">"button_cancel"</span>, ids<span class="op">=</span>[orden])</span>
+<span id="cb1-43"><a aria-hidden="true" href="#cb1-43" tabindex="-1"></a>        anotar(orden, <span class="ss">f"Rechazada por </span><span class="sc">{</span>quien<span class="sc">}</span><span class="ss"> en el proceso de compras."</span>)</span>
+<span id="cb1-44"><a aria-hidden="true" href="#cb1-44" tabindex="-1"></a>    <span class="cf">return</span> exigir(orden, <span class="st">"cancel"</span>)</span>
+<span id="cb1-45"><a aria-hidden="true" href="#cb1-45" tabindex="-1"></a></span>
+<span id="cb1-46"><a aria-hidden="true" href="#cb1-46" tabindex="-1"></a></span>
+<span id="cb1-47"><a aria-hidden="true" href="#cb1-47" tabindex="-1"></a><span class="kw">def</span> exigir(orden, esperado):</span>
+<span id="cb1-48"><a aria-hidden="true" href="#cb1-48" tabindex="-1"></a>    <span class="co"># Odoo ignora en silencio una aprobación sin permiso: siempre se comprueba</span></span>
+<span id="cb1-49"><a aria-hidden="true" href="#cb1-49" tabindex="-1"></a>    estado <span class="op">=</span> leer_orden(orden)[<span class="st">"estado"</span>]</span>
+<span id="cb1-50"><a aria-hidden="true" href="#cb1-50" tabindex="-1"></a>    <span class="cf">if</span> estado <span class="op">!=</span> esperado:</span>
+<span id="cb1-51"><a aria-hidden="true" href="#cb1-51" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"La orden </span><span class="sc">{</span>orden<span class="sc">}</span><span class="ss"> quedó en «</span><span class="sc">{</span>estado<span class="sc">}</span><span class="ss">», se esperaba «</span><span class="sc">{</span>esperado<span class="sc">}</span><span class="ss">»"</span>)</span>
+<span id="cb1-52"><a aria-hidden="true" href="#cb1-52" tabindex="-1"></a>    <span class="cf">return</span> estado</span>
+<span id="cb1-53"><a aria-hidden="true" href="#cb1-53" tabindex="-1"></a></span>
+<span id="cb1-54"><a aria-hidden="true" href="#cb1-54" tabindex="-1"></a></span>
+<span id="cb1-55"><a aria-hidden="true" href="#cb1-55" tabindex="-1"></a><span class="kw">def</span> anotar(orden, texto):</span>
+<span id="cb1-56"><a aria-hidden="true" href="#cb1-56" tabindex="-1"></a>    llamar(<span class="st">"purchase.order"</span>, <span class="st">"message_post"</span>, ids<span class="op">=</span>[orden], body<span class="op">=</span>texto)</span></code></pre></div><button type="button">Copiar</button></div>
+<p>La función <code>exigir</code> nació de una prueba. Cuando el usuario no tiene permiso, Odoo responde sin error y la orden sigue igual. Quien no comprueba el resultado cree que aprobó.</p>
+<p><strong>Paso 5. Construya el motor.</strong> Guarde esto como <code>motor.py</code>, en la misma carpeta:</p>
+<div class="codigo con"><div class="sourceCode" id="cb2"><pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="co">"""Motor de compras: recibe avisos de Odoo, ejecuta el BPMN y responde a Odoo."""</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a><span class="im">import</span> hmac</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a><span class="im">import</span> sqlite3</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb2-7"><a aria-hidden="true" href="#cb2-7" tabindex="-1"></a><span class="im">import</span> threading</span>
+<span id="cb2-8"><a aria-hidden="true" href="#cb2-8" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb2-9"><a aria-hidden="true" href="#cb2-9" tabindex="-1"></a><span class="im">from</span> http.server <span class="im">import</span> BaseHTTPRequestHandler, HTTPServer</span>
+<span id="cb2-10"><a aria-hidden="true" href="#cb2-10" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow <span class="im">import</span> TaskState</span>
+<span id="cb2-11"><a aria-hidden="true" href="#cb2-11" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow.bpmn.parser <span class="im">import</span> BpmnParser</span>
+<span id="cb2-12"><a aria-hidden="true" href="#cb2-12" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow.bpmn.script_engine <span class="im">import</span> PythonScriptEngine, TaskDataEnvironment</span>
+<span id="cb2-13"><a aria-hidden="true" href="#cb2-13" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow.bpmn.serializer <span class="im">import</span> BpmnWorkflowSerializer</span>
+<span id="cb2-14"><a aria-hidden="true" href="#cb2-14" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow.bpmn.workflow <span class="im">import</span> BpmnWorkflow</span>
+<span id="cb2-15"><a aria-hidden="true" href="#cb2-15" tabindex="-1"></a><span class="im">import</span> odoo20</span>
+<span id="cb2-16"><a aria-hidden="true" href="#cb2-16" tabindex="-1"></a></span>
+<span id="cb2-17"><a aria-hidden="true" href="#cb2-17" tabindex="-1"></a>RUTA <span class="op">=</span> <span class="st">"/compras/"</span> <span class="op">+</span> os.environ[<span class="st">"MOTOR_SECRETO"</span>]</span>
+<span id="cb2-18"><a aria-hidden="true" href="#cb2-18" tabindex="-1"></a>MAX_INTENTOS <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb2-19"><a aria-hidden="true" href="#cb2-19" tabindex="-1"></a>scripts <span class="op">=</span> PythonScriptEngine(TaskDataEnvironment({</span>
+<span id="cb2-20"><a aria-hidden="true" href="#cb2-20" tabindex="-1"></a>    <span class="st">"leer_orden"</span>: odoo20.leer_orden,</span>
+<span id="cb2-21"><a aria-hidden="true" href="#cb2-21" tabindex="-1"></a>    <span class="st">"aprobar_orden"</span>: odoo20.aprobar_orden,</span>
+<span id="cb2-22"><a aria-hidden="true" href="#cb2-22" tabindex="-1"></a>    <span class="st">"cancelar_orden"</span>: odoo20.cancelar_orden,</span>
+<span id="cb2-23"><a aria-hidden="true" href="#cb2-23" tabindex="-1"></a>}))</span>
+<span id="cb2-24"><a aria-hidden="true" href="#cb2-24" tabindex="-1"></a>serializador <span class="op">=</span> BpmnWorkflowSerializer(BpmnWorkflowSerializer.configure())</span>
+<span id="cb2-25"><a aria-hidden="true" href="#cb2-25" tabindex="-1"></a></span>
+<span id="cb2-26"><a aria-hidden="true" href="#cb2-26" tabindex="-1"></a></span>
+<span id="cb2-27"><a aria-hidden="true" href="#cb2-27" tabindex="-1"></a><span class="kw">def</span> base():</span>
+<span id="cb2-28"><a aria-hidden="true" href="#cb2-28" tabindex="-1"></a>    db <span class="op">=</span> sqlite3.<span class="ex">connect</span>(<span class="st">"motor.db"</span>, timeout<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb2-29"><a aria-hidden="true" href="#cb2-29" tabindex="-1"></a>    db.row_factory <span class="op">=</span> sqlite3.Row</span>
+<span id="cb2-30"><a aria-hidden="true" href="#cb2-30" tabindex="-1"></a>    db.executescript(<span class="st">"""</span></span>
+<span id="cb2-31"><a aria-hidden="true" href="#cb2-31" tabindex="-1"></a><span class="st">        CREATE TABLE IF NOT EXISTS casos (</span></span>
+<span id="cb2-32"><a aria-hidden="true" href="#cb2-32" tabindex="-1"></a><span class="st">            id INTEGER PRIMARY KEY, orden INTEGER NOT NULL, abierto INTEGER DEFAULT 1,</span></span>
+<span id="cb2-33"><a aria-hidden="true" href="#cb2-33" tabindex="-1"></a><span class="st">            flujo TEXT, espera TEXT, decision INTEGER, quien TEXT,</span></span>
+<span id="cb2-34"><a aria-hidden="true" href="#cb2-34" tabindex="-1"></a><span class="st">            intentos INTEGER DEFAULT 0, error TEXT);</span></span>
+<span id="cb2-35"><a aria-hidden="true" href="#cb2-35" tabindex="-1"></a><span class="st">        CREATE UNIQUE INDEX IF NOT EXISTS un_caso_abierto ON casos(orden) WHERE abierto;</span></span>
+<span id="cb2-36"><a aria-hidden="true" href="#cb2-36" tabindex="-1"></a><span class="st">        CREATE TABLE IF NOT EXISTS eventos (</span></span>
+<span id="cb2-37"><a aria-hidden="true" href="#cb2-37" tabindex="-1"></a><span class="st">            caso INTEGER, orden INTEGER, actividad TEXT, hora TEXT DEFAULT CURRENT_TIMESTAMP);</span></span>
+<span id="cb2-38"><a aria-hidden="true" href="#cb2-38" tabindex="-1"></a><span class="st">    """</span>)</span>
+<span id="cb2-39"><a aria-hidden="true" href="#cb2-39" tabindex="-1"></a>    <span class="cf">return</span> db</span>
+<span id="cb2-40"><a aria-hidden="true" href="#cb2-40" tabindex="-1"></a></span>
+<span id="cb2-41"><a aria-hidden="true" href="#cb2-41" tabindex="-1"></a></span>
+<span id="cb2-42"><a aria-hidden="true" href="#cb2-42" tabindex="-1"></a><span class="kw">class</span> Aviso(BaseHTTPRequestHandler):</span>
+<span id="cb2-43"><a aria-hidden="true" href="#cb2-43" tabindex="-1"></a>    <span class="co">"""Guarda el aviso y contesta enseguida: Odoo solo espera un segundo."""</span></span>
+<span id="cb2-44"><a aria-hidden="true" href="#cb2-44" tabindex="-1"></a>    <span class="kw">def</span> do_POST(<span class="va">self</span>):</span>
+<span id="cb2-45"><a aria-hidden="true" href="#cb2-45" tabindex="-1"></a>        cuerpo <span class="op">=</span> <span class="va">self</span>.rfile.read(<span class="bu">int</span>(<span class="va">self</span>.headers.get(<span class="st">"Content-Length"</span>, <span class="dv">0</span>)))</span>
+<span id="cb2-46"><a aria-hidden="true" href="#cb2-46" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> hmac.compare_digest(<span class="va">self</span>.path, RUTA):</span>
+<span id="cb2-47"><a aria-hidden="true" href="#cb2-47" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">self</span>.responder(<span class="dv">404</span>)</span>
+<span id="cb2-48"><a aria-hidden="true" href="#cb2-48" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb2-49"><a aria-hidden="true" href="#cb2-49" tabindex="-1"></a>            orden <span class="op">=</span> <span class="bu">int</span>(json.loads(cuerpo)[<span class="st">"_id"</span>])</span>
+<span id="cb2-50"><a aria-hidden="true" href="#cb2-50" tabindex="-1"></a>        <span class="cf">except</span> (<span class="pp">ValueError</span>, <span class="pp">KeyError</span>, <span class="pp">TypeError</span>):</span>
+<span id="cb2-51"><a aria-hidden="true" href="#cb2-51" tabindex="-1"></a>            <span class="cf">return</span> <span class="va">self</span>.responder(<span class="dv">400</span>)</span>
+<span id="cb2-52"><a aria-hidden="true" href="#cb2-52" tabindex="-1"></a>        <span class="cf">with</span> base() <span class="im">as</span> db:</span>
+<span id="cb2-53"><a aria-hidden="true" href="#cb2-53" tabindex="-1"></a>            <span class="co"># El índice único descarta el aviso repetido de un caso abierto</span></span>
+<span id="cb2-54"><a aria-hidden="true" href="#cb2-54" tabindex="-1"></a>            db.execute(<span class="st">"INSERT OR IGNORE INTO casos (orden) VALUES (?)"</span>, (orden,))</span>
+<span id="cb2-55"><a aria-hidden="true" href="#cb2-55" tabindex="-1"></a>        <span class="va">self</span>.responder(<span class="dv">202</span>)</span>
+<span id="cb2-56"><a aria-hidden="true" href="#cb2-56" tabindex="-1"></a></span>
+<span id="cb2-57"><a aria-hidden="true" href="#cb2-57" tabindex="-1"></a>    <span class="kw">def</span> responder(<span class="va">self</span>, codigo):</span>
+<span id="cb2-58"><a aria-hidden="true" href="#cb2-58" tabindex="-1"></a>        <span class="va">self</span>.send_response(codigo)</span>
+<span id="cb2-59"><a aria-hidden="true" href="#cb2-59" tabindex="-1"></a>        <span class="va">self</span>.end_headers()</span>
+<span id="cb2-60"><a aria-hidden="true" href="#cb2-60" tabindex="-1"></a></span>
+<span id="cb2-61"><a aria-hidden="true" href="#cb2-61" tabindex="-1"></a>    <span class="kw">def</span> log_message(<span class="va">self</span>, <span class="op">*</span>_):</span>
+<span id="cb2-62"><a aria-hidden="true" href="#cb2-62" tabindex="-1"></a>        <span class="cf">pass</span>                                     <span class="co"># la ruta lleva el secreto: no se registra</span></span>
+<span id="cb2-63"><a aria-hidden="true" href="#cb2-63" tabindex="-1"></a></span>
+<span id="cb2-64"><a aria-hidden="true" href="#cb2-64" tabindex="-1"></a></span>
+<span id="cb2-65"><a aria-hidden="true" href="#cb2-65" tabindex="-1"></a><span class="kw">def</span> avanzar(db, caso):</span>
+<span id="cb2-66"><a aria-hidden="true" href="#cb2-66" tabindex="-1"></a>    <span class="cf">if</span> caso[<span class="st">"flujo"</span>] <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb2-67"><a aria-hidden="true" href="#cb2-67" tabindex="-1"></a>        lector <span class="op">=</span> BpmnParser()</span>
+<span id="cb2-68"><a aria-hidden="true" href="#cb2-68" tabindex="-1"></a>        lector.add_bpmn_file(<span class="st">"compra_odoo.bpmn"</span>)</span>
+<span id="cb2-69"><a aria-hidden="true" href="#cb2-69" tabindex="-1"></a>        flujo <span class="op">=</span> BpmnWorkflow(lector.get_spec(<span class="st">"compra_odoo"</span>), script_engine<span class="op">=</span>scripts)</span>
+<span id="cb2-70"><a aria-hidden="true" href="#cb2-70" tabindex="-1"></a>        flujo.get_next_task(state<span class="op">=</span>TaskState.READY).data[<span class="st">"orden"</span>] <span class="op">=</span> caso[<span class="st">"orden"</span>]</span>
+<span id="cb2-71"><a aria-hidden="true" href="#cb2-71" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-72"><a aria-hidden="true" href="#cb2-72" tabindex="-1"></a>        flujo <span class="op">=</span> serializador.deserialize_json(caso[<span class="st">"flujo"</span>])</span>
+<span id="cb2-73"><a aria-hidden="true" href="#cb2-73" tabindex="-1"></a>        flujo.script_engine <span class="op">=</span> scripts</span>
+<span id="cb2-74"><a aria-hidden="true" href="#cb2-74" tabindex="-1"></a>        tarea <span class="op">=</span> flujo.get_next_task(state<span class="op">=</span>TaskState.READY, manual<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-75"><a aria-hidden="true" href="#cb2-75" tabindex="-1"></a>        tarea.data.update(aprobado<span class="op">=</span><span class="bu">bool</span>(caso[<span class="st">"decision"</span>]), quien<span class="op">=</span>caso[<span class="st">"quien"</span>])</span>
+<span id="cb2-76"><a aria-hidden="true" href="#cb2-76" tabindex="-1"></a>        tarea.run()</span>
+<span id="cb2-77"><a aria-hidden="true" href="#cb2-77" tabindex="-1"></a>        anotar(db, caso, tarea.task_spec.bpmn_name)</span>
+<span id="cb2-78"><a aria-hidden="true" href="#cb2-78" tabindex="-1"></a></span>
+<span id="cb2-79"><a aria-hidden="true" href="#cb2-79" tabindex="-1"></a>    flujo.do_engine_steps(did_complete_task<span class="op">=</span><span class="kw">lambda</span> t: (</span>
+<span id="cb2-80"><a aria-hidden="true" href="#cb2-80" tabindex="-1"></a>        anotar(db, caso, t.task_spec.bpmn_name)</span>
+<span id="cb2-81"><a aria-hidden="true" href="#cb2-81" tabindex="-1"></a>        <span class="cf">if</span> t.task_spec.bpmn_id <span class="kw">in</span> (<span class="st">"leer"</span>, <span class="st">"aprobar"</span>, <span class="st">"cancelar"</span>) <span class="cf">else</span> <span class="va">None</span>))</span>
+<span id="cb2-82"><a aria-hidden="true" href="#cb2-82" tabindex="-1"></a>    pendiente <span class="op">=</span> flujo.get_next_task(state<span class="op">=</span>TaskState.READY, manual<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-83"><a aria-hidden="true" href="#cb2-83" tabindex="-1"></a>    db.execute(<span class="st">"""UPDATE casos SET flujo=?, espera=?, abierto=?, decision=NULL,</span></span>
+<span id="cb2-84"><a aria-hidden="true" href="#cb2-84" tabindex="-1"></a><span class="st">                  intentos=0, error=NULL WHERE id=?"""</span>,</span>
+<span id="cb2-85"><a aria-hidden="true" href="#cb2-85" tabindex="-1"></a>               (serializador.serialize_json(flujo),</span>
+<span id="cb2-86"><a aria-hidden="true" href="#cb2-86" tabindex="-1"></a>                pendiente.task_spec.bpmn_name <span class="cf">if</span> pendiente <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb2-87"><a aria-hidden="true" href="#cb2-87" tabindex="-1"></a>                <span class="bu">int</span>(<span class="kw">not</span> flujo.completed), caso[<span class="st">"id"</span>]))</span>
+<span id="cb2-88"><a aria-hidden="true" href="#cb2-88" tabindex="-1"></a></span>
+<span id="cb2-89"><a aria-hidden="true" href="#cb2-89" tabindex="-1"></a></span>
+<span id="cb2-90"><a aria-hidden="true" href="#cb2-90" tabindex="-1"></a><span class="kw">def</span> anotar(db, caso, actividad):</span>
+<span id="cb2-91"><a aria-hidden="true" href="#cb2-91" tabindex="-1"></a>    db.execute(<span class="st">"INSERT INTO eventos (caso, orden, actividad) VALUES (?,?,?)"</span>,</span>
+<span id="cb2-92"><a aria-hidden="true" href="#cb2-92" tabindex="-1"></a>               (caso[<span class="st">"id"</span>], caso[<span class="st">"orden"</span>], actividad))</span>
+<span id="cb2-93"><a aria-hidden="true" href="#cb2-93" tabindex="-1"></a></span>
+<span id="cb2-94"><a aria-hidden="true" href="#cb2-94" tabindex="-1"></a></span>
+<span id="cb2-95"><a aria-hidden="true" href="#cb2-95" tabindex="-1"></a><span class="kw">def</span> trabajar():</span>
+<span id="cb2-96"><a aria-hidden="true" href="#cb2-96" tabindex="-1"></a>    db <span class="op">=</span> base()</span>
+<span id="cb2-97"><a aria-hidden="true" href="#cb2-97" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb2-98"><a aria-hidden="true" href="#cb2-98" tabindex="-1"></a>        listos <span class="op">=</span> db.execute(<span class="st">"""SELECT * FROM casos WHERE abierto AND intentos &lt; ?</span></span>
+<span id="cb2-99"><a aria-hidden="true" href="#cb2-99" tabindex="-1"></a><span class="st">                               AND (flujo IS NULL OR decision IS NOT NULL)"""</span>,</span>
+<span id="cb2-100"><a aria-hidden="true" href="#cb2-100" tabindex="-1"></a>                            (MAX_INTENTOS,)).fetchall()</span>
+<span id="cb2-101"><a aria-hidden="true" href="#cb2-101" tabindex="-1"></a>        <span class="cf">for</span> caso <span class="kw">in</span> listos:</span>
+<span id="cb2-102"><a aria-hidden="true" href="#cb2-102" tabindex="-1"></a>            <span class="cf">try</span>:</span>
+<span id="cb2-103"><a aria-hidden="true" href="#cb2-103" tabindex="-1"></a>                <span class="cf">with</span> db:                         <span class="co"># todo o nada: si falla, no se guarda</span></span>
+<span id="cb2-104"><a aria-hidden="true" href="#cb2-104" tabindex="-1"></a>                    avanzar(db, caso)</span>
+<span id="cb2-105"><a aria-hidden="true" href="#cb2-105" tabindex="-1"></a>                <span class="bu">print</span>(<span class="ss">f"caso </span><span class="sc">{</span>caso[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss"> (orden </span><span class="sc">{</span>caso[<span class="st">'orden'</span>]<span class="sc">}</span><span class="ss">): avanzó"</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-106"><a aria-hidden="true" href="#cb2-106" tabindex="-1"></a>            <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> error:</span>
+<span id="cb2-107"><a aria-hidden="true" href="#cb2-107" tabindex="-1"></a>                <span class="cf">with</span> db:</span>
+<span id="cb2-108"><a aria-hidden="true" href="#cb2-108" tabindex="-1"></a>                    db.execute(<span class="st">"UPDATE casos SET intentos=intentos+1, error=? WHERE id=?"</span>,</span>
+<span id="cb2-109"><a aria-hidden="true" href="#cb2-109" tabindex="-1"></a>                               (<span class="bu">str</span>(error)[:<span class="dv">300</span>], caso[<span class="st">"id"</span>]))</span>
+<span id="cb2-110"><a aria-hidden="true" href="#cb2-110" tabindex="-1"></a>                <span class="bu">print</span>(<span class="ss">f"caso </span><span class="sc">{</span>caso[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">"</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-111"><a aria-hidden="true" href="#cb2-111" tabindex="-1"></a>        time.sleep(<span class="dv">2</span>)</span>
+<span id="cb2-112"><a aria-hidden="true" href="#cb2-112" tabindex="-1"></a></span>
+<span id="cb2-113"><a aria-hidden="true" href="#cb2-113" tabindex="-1"></a></span>
+<span id="cb2-114"><a aria-hidden="true" href="#cb2-114" tabindex="-1"></a><span class="kw">def</span> listar():</span>
+<span id="cb2-115"><a aria-hidden="true" href="#cb2-115" tabindex="-1"></a>    <span class="cf">for</span> c <span class="kw">in</span> base().execute(<span class="st">"SELECT * FROM casos ORDER BY id"</span>):</span>
+<span id="cb2-116"><a aria-hidden="true" href="#cb2-116" tabindex="-1"></a>        situacion <span class="op">=</span> <span class="st">"terminado"</span> <span class="cf">if</span> <span class="kw">not</span> c[<span class="st">"abierto"</span>] <span class="cf">else</span> c[<span class="st">"espera"</span>] <span class="kw">or</span> <span class="st">"por iniciar"</span></span>
+<span id="cb2-117"><a aria-hidden="true" href="#cb2-117" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"caso </span><span class="sc">{</span>c[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss">  orden </span><span class="sc">{</span>c[<span class="st">'orden'</span>]<span class="sc">}</span><span class="ss">  </span><span class="sc">{</span>situacion<span class="sc">}</span><span class="ss">  </span><span class="sc">{</span>c[<span class="st">'error'</span>] <span class="kw">or</span> <span class="st">''</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-118"><a aria-hidden="true" href="#cb2-118" tabindex="-1"></a></span>
+<span id="cb2-119"><a aria-hidden="true" href="#cb2-119" tabindex="-1"></a></span>
+<span id="cb2-120"><a aria-hidden="true" href="#cb2-120" tabindex="-1"></a><span class="kw">def</span> decidir(caso, respuesta, quien):</span>
+<span id="cb2-121"><a aria-hidden="true" href="#cb2-121" tabindex="-1"></a>    <span class="cf">with</span> base() <span class="im">as</span> db:</span>
+<span id="cb2-122"><a aria-hidden="true" href="#cb2-122" tabindex="-1"></a>        n <span class="op">=</span> db.execute(<span class="st">"""UPDATE casos SET decision=?, quien=?, intentos=0</span></span>
+<span id="cb2-123"><a aria-hidden="true" href="#cb2-123" tabindex="-1"></a><span class="st">                          WHERE id=? AND abierto AND espera IS NOT NULL AND decision IS NULL"""</span>,</span>
+<span id="cb2-124"><a aria-hidden="true" href="#cb2-124" tabindex="-1"></a>                       (respuesta <span class="op">==</span> <span class="st">"si"</span>, quien, caso)).rowcount</span>
+<span id="cb2-125"><a aria-hidden="true" href="#cb2-125" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Decisión guardada"</span> <span class="cf">if</span> n <span class="cf">else</span> <span class="st">"Ese caso no espera una decisión"</span>)</span>
+<span id="cb2-126"><a aria-hidden="true" href="#cb2-126" tabindex="-1"></a></span>
+<span id="cb2-127"><a aria-hidden="true" href="#cb2-127" tabindex="-1"></a></span>
+<span id="cb2-128"><a aria-hidden="true" href="#cb2-128" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb2-129"><a aria-hidden="true" href="#cb2-129" tabindex="-1"></a>    <span class="cf">if</span> sys.argv[<span class="dv">1</span>] <span class="op">==</span> <span class="st">"servir"</span>:</span>
+<span id="cb2-130"><a aria-hidden="true" href="#cb2-130" tabindex="-1"></a>        threading.Thread(target<span class="op">=</span>trabajar, daemon<span class="op">=</span><span class="va">True</span>).start()</span>
+<span id="cb2-131"><a aria-hidden="true" href="#cb2-131" tabindex="-1"></a>        HTTPServer((<span class="st">"127.0.0.1"</span>, <span class="dv">8090</span>), Aviso).serve_forever()</span>
+<span id="cb2-132"><a aria-hidden="true" href="#cb2-132" tabindex="-1"></a>    <span class="cf">elif</span> sys.argv[<span class="dv">1</span>] <span class="op">==</span> <span class="st">"listar"</span>:</span>
+<span id="cb2-133"><a aria-hidden="true" href="#cb2-133" tabindex="-1"></a>        listar()</span>
+<span id="cb2-134"><a aria-hidden="true" href="#cb2-134" tabindex="-1"></a>    <span class="cf">elif</span> sys.argv[<span class="dv">1</span>] <span class="op">==</span> <span class="st">"decidir"</span>:</span>
+<span id="cb2-135"><a aria-hidden="true" href="#cb2-135" tabindex="-1"></a>        decidir(<span class="bu">int</span>(sys.argv[<span class="dv">2</span>]), sys.argv[<span class="dv">3</span>], sys.argv[<span class="dv">4</span>])</span></code></pre></div><button type="button">Copiar</button></div>
+<p>Este motor escucha solo en la misma máquina. Si su Odoo corre en Docker, <code>localhost</code> es el contenedor y no su computadora: tendrá que ajustar la URL del webhook y la dirección en que escucha el motor.</p>
+<p><strong>Paso 6. Hágalo funcionar.</strong> En una terminal, con el entorno del laboratorio 6.2 activo:</p>
+<div class="codigo con"><div class="sourceCode" id="cb3"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="ex">pip</span> install requests</span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="bu">export</span> <span class="va">ODOO_URL</span><span class="op">=</span>http://localhost:8069</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a><span class="bu">export</span> <span class="va">ODOO_DB</span><span class="op">=</span>mi_base_de_prueba</span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a><span class="bu">export</span> <span class="va">ODOO_API_KEY</span><span class="op">=</span>la_clave_del_robot</span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a><span class="bu">export</span> <span class="va">MOTOR_SECRETO</span><span class="op">=</span>una_cadena_larga_al_azar</span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a><span class="ex">python</span> motor.py servir</span></code></pre></div><button type="button">Copiar</button></div>
+<p>Entre a Odoo como comprador y confirme tres órdenes: una de 320, una de 1.800 y una de 9.000. La primera se aprueba sola en Odoo. Las otras dos llegan al motor. En una segunda terminal, con las mismas variables, vea los casos y decida:</p>
+<div class="codigo con"><div class="sourceCode" id="cb4"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="ex">python</span> motor.py listar</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="ex">python</span> motor.py decidir 1 si <span class="st">"Ana Jefa"</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="ex">python</span> motor.py decidir 2 no <span class="st">"Luis Gerente"</span></span></code></pre></div><button type="button">Copiar</button></div>
+<p>La lista muestra a cada orden con su responsable:</p>
+<div class="codigo"><pre class="text" tabindex="0"><code>caso 1  orden 19  Decide el jefe de área  
+caso 2  orden 20  Decide la gerencia  </code></pre></div>
+<p>Unos segundos después, la orden de 1.800 queda aprobada en Odoo, la de 9.000 cancelada y ambas llevan una nota con el nombre de quien decidió.</p>
+<p><strong>Paso 7. Rómpalo a propósito.</strong> Aquí se aprende lo que una demostración no enseña.</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Prueba</th>
+<th scope="col">Resultado esperado</th>
+<th scope="col">Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Envíe dos veces el mismo aviso</td>
+<td>Un solo caso abierto</td>
+<td>El índice único da idempotencia</td>
+</tr>
+<tr class="even">
+<td>Use una URL con el secreto equivocado</td>
+<td>Respuesta 404 y ningún caso</td>
+<td>El motor no confía en desconocidos</td>
+</tr>
+<tr class="odd">
+<td>Apague Odoo, decida y vuelva a encenderlo</td>
+<td>El caso se completa solo</td>
+<td>La decisión se guarda y se reintenta hasta cinco veces</td>
+</tr>
+<tr class="even">
+<td>Quite al robot el permiso de administrador</td>
+<td>Error visible en <code>listar</code></td>
+<td><code>exigir</code> comprueba el estado real</td>
+</tr>
+<tr class="odd">
+<td>Reinicie el motor con un caso abierto</td>
+<td>El caso sigue en su lugar</td>
+<td>El estado vive en SQLite</td>
+</tr>
+</tbody>
+</table></div>
+<p>Después de cinco fallas seguidas, unos diez segundos, el motor deja de insistir y conserva el error. Para reintentar habrá que atender la causa y poner en cero la columna <code>intentos</code>.</p>
+<p><strong>Paso 8. Cierre el ciclo.</strong> La tabla <code>eventos</code> ya tiene caso, actividad y hora. Expórtela y analícela como en el laboratorio 7.1:</p>
+<div class="codigo con"><div class="sourceCode" id="cb6"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"import sqlite3, pandas; pandas.read_sql('SELECT * FROM eventos', sqlite3.connect('motor.db')).to_csv('eventos.csv', index=False)"</span></span></code></pre></div><button type="button">Copiar</button></div>
+<p>Ese comando necesita <code>pandas</code>, que se instala junto con PM4Py. El proceso ahora se ejecuta y deja la evidencia para mejorarlo.</p>
+<p><strong>Antes de llevarlo a producción.</strong> El laboratorio deja fuera, a propósito, varias piezas:</p>
+<ul>
+<li><strong>Identidad.</strong> Cualquiera con acceso a la terminal puede firmar como «Ana Jefa». Hace falta un inicio de sesión real.</li>
+<li><strong>Separación.</strong> Un administrador de Compras todavía puede aprobar en Odoo sin pasar por el proceso. Limite ese grupo.</li>
+<li><strong>Transporte.</strong> Use HTTPS y restrinja la red. Odoo escribe la URL completa del webhook en su bitácora, con el secreto incluido.</li>
+<li><strong>Avisos perdidos.</strong> Odoo envía el webhook una sola vez. Agregue una revisión diaria que busque órdenes por aprobar sin caso abierto.</li>
+<li><strong>Moneda.</strong> El límite de 5.000 supone una sola moneda.</li>
+</ul>
+<p><strong>¿Y con Operaton?</strong> El módulo <code>odoo20.py</code> sirve igual. Cambie las tareas de script por tareas externas, como en el laboratorio 6.1, y llame a <code>aprobar_orden</code> desde el trabajador. La base de casos, los reintentos y las pantallas los aporta el motor, y <code>motor.py</code> se reduce a recibir el webhook e iniciar el proceso.</p>
+</section><h2 id="para-llevar-a-su-empresa">Para llevar a su empresa</h2>
+<ul class="tareas">
+<li><label><input type="checkbox"/>Liste cinco funciones de su ERP que paga y no usa.</label></li>
+<li><label><input type="checkbox"/>Revise quién tiene permisos de administrador y por qué.</label></li>
+<li><label><input type="checkbox"/>Cree un usuario propio y limitado para cada automatización. Nunca use el de una persona.</label></li>
+</ul>
+<nav class="paso" aria-label="Capítulo anterior y siguiente"><a class="ant" href="07-observar.html"><small>Anterior</small>Capítulo 7. Observar: la minería de procesos</a><a class="sig" href="09-la-inteligencia-artificial-dentro-del-proceso.html"><small>Siguiente</small>Capítulo 9. La inteligencia artificial dentro del proceso</a></nav></article></main>
+<footer class="pie oscuro">
+<p>© 2026 Manuel Vega Ulloa. Todos los derechos reservados. <a href="../libro/19-fuentes.html">Fuentes</a>.</p>
+<p>Importadora La Ría y sus cifras son inventadas. Lo legal es orientación general, no asesoría. <a href="https://mangrovex.github.io/">Más proyectos de mangrovex</a>.</p>
+</footer>
+</body>
+</html>

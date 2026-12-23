@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capítulo 6. Ejecutar: motores, poco código, robots e integración | Procesos que piensan</title>
+<meta name="description" content="Motores de código abierto y dos laboratorios: Operaton y SpiffWorkflow.">
+<meta name="author" content="Manuel Vega Ulloa">
+<meta name="theme-color" content="#0e2240">
+<link rel="canonical" href="https://mangrovex.github.io/procesos-que-piensan/libro/06-ejecutar.html">
+<link rel="icon" href="../icono.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Capítulo 6. Ejecutar: motores, poco código, robots e integración | Procesos que piensan">
+<meta property="og:description" content="Motores de código abierto y dos laboratorios: Operaton y SpiffWorkflow.">
+<meta property="og:url" content="https://mangrovex.github.io/procesos-que-piensan/libro/06-ejecutar.html">
+<meta property="og:image" content="https://mangrovex.github.io/procesos-que-piensan/compartir.png">
+<meta property="og:image:alt" content="Portada del libro Procesos que piensan">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fuentes/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css?v=578baae7">
+<script src="../sitio.js?v=578baae7" defer></script>
+</head>
+<body data-cap="06">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra oscuro">
+<a class="marca" href="../">Procesos que piensan</a>
+<a href="../#capitulos">Capítulos</a>
+<a href="../#laboratorios">Laboratorios</a>
+<a class="opc" href="../procesos-que-piensan.pdf">PDF</a>
+<a class="opc" href="https://github.com/mangrovex/mangrovex.github.io/tree/main/procesos-que-piensan/fuente">GitHub</a>
+</header>
+<main class="lectura" id="contenido"><nav class="indice" aria-label="En esta página"><p>En esta página</p><ol><li><a href="#el-orden-de-preferencia">El orden de preferencia</a></li><li><a href="#cuatro-propiedades-que-separan-un-piloto-de-una-operación">Cuatro propiedades que separan un piloto de una operación</a></li><li><a href="#motores-bpmn-de-código-abierto">Motores BPMN de código abierto</a></li><li><a href="#poco-código-no-es-poca-responsabilidad">Poco código no es poca responsabilidad</a></li><li><a href="#laboratorio-61-aprobar-una-compra-con-operaton">Laboratorio 6.1. Aprobar una compra con Operaton</a></li><li><a href="#laboratorio-62-el-mismo-proceso-dentro-de-python-con-spiffworkflow">Laboratorio 6.2. El mismo proceso dentro de Python, con SpiffWorkflow</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></nav><article class="capitulo"><h1 id="capítulo-6-ejecutar-motores-poco-código-robots-e-integración"><span>Capítulo 6</span>Ejecutar: motores, poco código, robots e integración</h1><details class="indice"><summary>En esta página</summary><ol><li><a href="#el-orden-de-preferencia">El orden de preferencia</a></li><li><a href="#cuatro-propiedades-que-separan-un-piloto-de-una-operación">Cuatro propiedades que separan un piloto de una operación</a></li><li><a href="#motores-bpmn-de-código-abierto">Motores BPMN de código abierto</a></li><li><a href="#poco-código-no-es-poca-responsabilidad">Poco código no es poca responsabilidad</a></li><li><a href="#laboratorio-61-aprobar-una-compra-con-operaton">Laboratorio 6.1. Aprobar una compra con Operaton</a></li><li><a href="#laboratorio-62-el-mismo-proceso-dentro-de-python-con-spiffworkflow">Laboratorio 6.2. El mismo proceso dentro de Python, con SpiffWorkflow</a></li><li><a href="#para-llevar-a-su-empresa">Para llevar a su empresa</a></li></ol></details>
+<p>Ejecutar un proceso es lograr que cada caso avance sin que alguien tenga que perseguirlo. Hay varias formas de hacerlo y la mejor depende de dónde viven los datos y cuánto cambia la regla.</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Tecnología</th>
+<th scope="col">Conviene cuando</th>
+<th scope="col">Evítela cuando</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Flujo dentro del ERP</td>
+<td>Los datos y usuarios ya están ahí</td>
+<td>El proceso cruza muchos sistemas externos</td>
+</tr>
+<tr class="even">
+<td>Motor de procesos (BPMN)</td>
+<td>Casos largos, varias áreas y sistemas</td>
+<td>El flujo tiene tres pasos</td>
+</tr>
+<tr class="odd">
+<td>Plataforma de poco código</td>
+<td>Formularios y aprobaciones que cambian seguido</td>
+<td>Hay lógica pesada o alto volumen</td>
+</tr>
+<tr class="even">
+<td>Integración (API, eventos)</td>
+<td>Ambos sistemas ofrecen conexión</td>
+<td>Un sistema antiguo no la tiene</td>
+</tr>
+<tr class="odd">
+<td>Robot de software (RPA)</td>
+<td>No existe otra forma de conectarse</td>
+<td>La pantalla cambia con frecuencia</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="el-orden-de-preferencia">El orden de preferencia</h2>
+<p>Para conectar dos sistemas, recorra esta lista y deténgase en la primera opción viable:</p>
+<ol type="1">
+<li><strong>Una función nativa</strong> que ya existe y nadie había activado.</li>
+<li><strong>Una API</strong>, con autenticación, reintentos y registro de errores.</li>
+<li><strong>Un evento o webhook</strong>, para que un sistema avise a otro cuando algo ocurre.</li>
+<li><strong>Un intercambio de archivos</strong> programado, simple y vigilado.</li>
+<li><strong>Un robot</strong> que imita a la persona en la pantalla.</li>
+</ol>
+<p>El robot va al final porque hereda la fragilidad de la pantalla. Es un puente muy útil hacia sistemas cerrados, y como todo puente provisional, debe tener fecha de revisión.</p>
+<h2 id="cuatro-propiedades-que-separan-un-piloto-de-una-operación">Cuatro propiedades que separan un piloto de una operación</h2>
+<p><strong>Estado persistente.</strong> Si el servidor se reinicia, el caso sigue donde estaba.</p>
+<p><strong>Idempotencia.</strong> Procesar dos veces el mismo mensaje produce un solo pago. En la práctica significa que cada operación lleva un identificador único y el sistema reconoce los repetidos.</p>
+<p><strong>Compensación.</strong> Cuando falla el paso cuatro, el proceso sabe deshacer los tres anteriores o avisar a quien puede hacerlo.</p>
+<p><strong>Observabilidad.</strong> Alguien puede responder en un minuto dónde está el caso 4.812 y por qué no avanza.</p>
+<p>Estas propiedades no lucen en una demostración. Pregunte por ellas de todos modos, porque son las que sostienen la operación el día que algo sale mal.</p>
+<h2 id="motores-bpmn-de-código-abierto">Motores BPMN de código abierto</h2>
+<p>Una empresa puede ejecutar BPMN sin pagar licencia de software. Estas son opciones representativas, con datos consultados en diciembre de 2026:</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">Proyecto</th>
+<th scope="col">Estándares</th>
+<th scope="col">Lenguaje</th>
+<th scope="col">Licencia</th>
+<th scope="col">Conviene cuando</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.flowable.com/open-source">Flowable</a></td>
+<td>BPMN, CMMN, DMN</td>
+<td>Java</td>
+<td>Apache 2.0</td>
+<td>Hay procesos y también casos sin secuencia fija</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/operaton/operaton">Operaton</a></td>
+<td>BPMN, DMN</td>
+<td>Java</td>
+<td>Apache 2.0</td>
+<td>Se viene de Camunda 7 y se busca un proyecto sin edición comercial</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/cibseven/cibseven">CIB seven</a></td>
+<td>BPMN, DMN</td>
+<td>Java</td>
+<td>Apache 2.0</td>
+<td>Se viene de Camunda 7 y se quiere soporte pagado de un fabricante</td>
+</tr>
+<tr class="even">
+<td><a href="https://kie.apache.org/blog/kie_10_2_0_release">Apache KIE: jBPM y Kogito</a></td>
+<td>BPMN, DMN</td>
+<td>Java</td>
+<td>Apache 2.0</td>
+<td>Las reglas de negocio pesan tanto como el flujo</td>
+</tr>
+<tr class="odd">
+<td><a href="https://pypi.org/project/spiffworkflow">SpiffWorkflow</a></td>
+<td>BPMN, DMN</td>
+<td>Python</td>
+<td>LGPL</td>
+<td>El equipo trabaja en Python y quiere un motor embebido</td>
+</tr>
+</tbody>
+</table></div>
+<p>Apache KIE sigue en la incubadora de la Fundación Apache. Su versión 10.2.0, de abril de 2026, renovó el editor de BPMN.</p>
+<p><strong>El caso Camunda.</strong> Muchos tutoriales todavía recomiendan Camunda como opción libre, y conviene actualizar ese dato. La edición comunitaria de Camunda 7 <a href="https://dev.to/orqueio/camunda-7-eol-what-comes-next-2de9">terminó su ciclo en octubre de 2025</a>, con la versión 7.24. Operaton y CIB seven son bifurcaciones que continúan ese código. Camunda 8 publica su código fuente, pero <a href="https://docs.camunda.io/docs/reference/licenses/">exige una licencia de pago</a> para usarlo en producción. Código visible no equivale a código abierto.</p>
+<p><strong>Código abierto no es costo cero.</strong> Se ahorra la licencia y se asumen el alojamiento, las actualizaciones, la seguridad y el conocimiento interno. Antes de elegir, haga cuatro preguntas:</p>
+<ol type="1">
+<li>¿Cuándo fue la última versión y quién la publica?</li>
+<li>¿Qué funciones quedan solo en la edición de pago?</li>
+<li>¿Quién en su equipo puede leer un error del motor?</li>
+<li>¿La licencia permite el uso previsto, sobre todo si va a revender la solución?</li>
+</ol>
+<p><strong>Cómo convive con el ERP.</strong> El motor coordina el recorrido y el ERP conserva los datos. El motor pide por API que se cree una orden o se registre una factura, y el ERP avisa por webhook cuando algo cambió. Si todo el proceso vive dentro del ERP, un motor aparte agrega más mantenimiento que valor.</p>
+<h2 id="poco-código-no-es-poca-responsabilidad">Poco código no es poca responsabilidad</h2>
+<p>Las plataformas visuales permiten que un analista de negocio construya lo que antes esperaba meses en la cola de sistemas. También permiten que nazcan cien aplicaciones sin dueño. Un acuerdo mínimo lo previene: todo flujo tiene responsable, ambiente de prueba, control de versiones y una ficha que explica qué hace.</p>
+<section class="lab"><h2 id="laboratorio-61-aprobar-una-compra-con-operaton">Laboratorio 6.1. Aprobar una compra con Operaton</h2>
+<p><strong>Objetivo:</strong> ejecutar un diagrama BPMN en un motor con pantallas propias y conectarle un programa externo. <strong>Tiempo:</strong> unos 60 minutos.</p>
+<p><em>Estado de la prueba: el diagrama se validó contra el esquema BPMN de Operaton y el trabajador, contra un simulador de su API. Falta ejecutar el conjunto en un servidor Operaton real.</em></p>
+<p>El proceso es corto. Un programa valida al proveedor. Si la compra llega hasta 500 USD y el proveedor está calificado, se aprueba sola. Si no, decide una persona.</p>
+<p><strong>Paso 1. Encienda el motor.</strong> Operaton publica una <a href="https://awesome.ecosyste.ms/projects/github.com%2Foperaton%2Foperaton-docker">imagen de Docker</a> lista para practicar:</p>
+<div class="codigo con"><div class="sourceCode" id="cb1"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">--name</span> operaton <span class="at">-p</span> 127.0.0.1:8080:8080 operaton/operaton:latest</span></code></pre></div><button type="button">Copiar</button></div>
+<p>Abra <code>http://localhost:8080/operaton-welcome/index.html</code> y entre con usuario <code>demo</code> y clave <code>demo</code>. La API REST de esta imagen viene sin autenticación. Por eso el comando la publica solo en su propia máquina.</p>
+<p><strong>Paso 2. Guarde el proceso</strong> como <code>compra.bpmn</code>. El motor no necesita las coordenadas del dibujo. Si quiere verlo en un modelador, use el archivo que acompaña al libro.</p>
+<div class="codigo con"><div class="sourceCode" id="cb2"><pre class="sourceCode xml" tabindex="0"><code class="sourceCode xml"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="fu">&lt;?xml</span><span class="ot"> version=</span><span class="st">"1.0"</span><span class="ot"> encoding=</span><span class="st">"UTF-8"</span><span class="fu">?&gt;</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>&lt;<span class="kw">definitions</span><span class="ot"> xmlns=</span><span class="st">"http://www.omg.org/spec/BPMN/20100524/MODEL"</span></span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a><span class="ot">    xmlns:xsi=</span><span class="st">"http://www.w3.org/2001/XMLSchema-instance"</span></span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a><span class="ot">    xmlns:operaton=</span><span class="st">"http://operaton.org/schema/1.0/bpmn"</span></span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a><span class="ot">    id=</span><span class="st">"defs"</span><span class="ot"> targetNamespace=</span><span class="st">"http://laboratorio.bpm"</span>&gt;</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a>  &lt;<span class="kw">process</span><span class="ot"> id=</span><span class="st">"compra"</span><span class="ot"> name=</span><span class="st">"Aprobar compra"</span><span class="ot"> isExecutable=</span><span class="st">"true"</span><span class="ot"> operaton:historyTimeToLive=</span><span class="st">"P30D"</span>&gt;</span>
+<span id="cb2-7"><a aria-hidden="true" href="#cb2-7" tabindex="-1"></a>    &lt;<span class="kw">startEvent</span><span class="ot"> id=</span><span class="st">"inicio"</span><span class="ot"> name=</span><span class="st">"Solicitud recibida"</span>/&gt;</span>
+<span id="cb2-8"><a aria-hidden="true" href="#cb2-8" tabindex="-1"></a>    &lt;<span class="kw">serviceTask</span><span class="ot"> id=</span><span class="st">"validar"</span><span class="ot"> name=</span><span class="st">"Validar proveedor"</span></span>
+<span id="cb2-9"><a aria-hidden="true" href="#cb2-9" tabindex="-1"></a><span class="ot">        operaton:type=</span><span class="st">"external"</span><span class="ot"> operaton:topic=</span><span class="st">"validar-proveedor"</span>/&gt;</span>
+<span id="cb2-10"><a aria-hidden="true" href="#cb2-10" tabindex="-1"></a>    &lt;<span class="kw">exclusiveGateway</span><span class="ot"> id=</span><span class="st">"g_monto"</span><span class="ot"> name=</span><span class="st">"¿Hasta 500 y calificado?"</span><span class="ot"> default=</span><span class="st">"f_revisar"</span>/&gt;</span>
+<span id="cb2-11"><a aria-hidden="true" href="#cb2-11" tabindex="-1"></a>    &lt;<span class="kw">userTask</span><span class="ot"> id=</span><span class="st">"aprobar"</span><span class="ot"> name=</span><span class="st">"Aprobar compra"</span><span class="ot"> operaton:assignee=</span><span class="st">"demo"</span>/&gt;</span>
+<span id="cb2-12"><a aria-hidden="true" href="#cb2-12" tabindex="-1"></a>    &lt;<span class="kw">exclusiveGateway</span><span class="ot"> id=</span><span class="st">"g_decision"</span><span class="ot"> name=</span><span class="st">"¿Aprobada?"</span><span class="ot"> default=</span><span class="st">"f_no"</span>/&gt;</span>
+<span id="cb2-13"><a aria-hidden="true" href="#cb2-13" tabindex="-1"></a>    &lt;<span class="kw">endEvent</span><span class="ot"> id=</span><span class="st">"aprobada"</span><span class="ot"> name=</span><span class="st">"Compra aprobada"</span>/&gt;</span>
+<span id="cb2-14"><a aria-hidden="true" href="#cb2-14" tabindex="-1"></a>    &lt;<span class="kw">endEvent</span><span class="ot"> id=</span><span class="st">"rechazada"</span><span class="ot"> name=</span><span class="st">"Compra rechazada"</span>/&gt;</span>
+<span id="cb2-15"><a aria-hidden="true" href="#cb2-15" tabindex="-1"></a>    &lt;<span class="kw">sequenceFlow</span><span class="ot"> id=</span><span class="st">"f1"</span><span class="ot"> sourceRef=</span><span class="st">"inicio"</span><span class="ot"> targetRef=</span><span class="st">"validar"</span>/&gt;</span>
+<span id="cb2-16"><a aria-hidden="true" href="#cb2-16" tabindex="-1"></a>    &lt;<span class="kw">sequenceFlow</span><span class="ot"> id=</span><span class="st">"f2"</span><span class="ot"> sourceRef=</span><span class="st">"validar"</span><span class="ot"> targetRef=</span><span class="st">"g_monto"</span>/&gt;</span>
+<span id="cb2-17"><a aria-hidden="true" href="#cb2-17" tabindex="-1"></a>    &lt;<span class="kw">sequenceFlow</span><span class="ot"> id=</span><span class="st">"f_auto"</span><span class="ot"> sourceRef=</span><span class="st">"g_monto"</span><span class="ot"> targetRef=</span><span class="st">"aprobada"</span>&gt;</span>
+<span id="cb2-18"><a aria-hidden="true" href="#cb2-18" tabindex="-1"></a>      &lt;<span class="kw">conditionExpression</span><span class="ot"> xsi:type=</span><span class="st">"tFormalExpression"</span>&gt;${monto <span class="dv">&amp;lt;</span>= 500 <span class="dv">&amp;amp;&amp;amp;</span> calificado}&lt;/<span class="kw">conditionExpression</span>&gt;</span>
+<span id="cb2-19"><a aria-hidden="true" href="#cb2-19" tabindex="-1"></a>    &lt;/<span class="kw">sequenceFlow</span>&gt;</span>
+<span id="cb2-20"><a aria-hidden="true" href="#cb2-20" tabindex="-1"></a>    &lt;<span class="kw">sequenceFlow</span><span class="ot"> id=</span><span class="st">"f_revisar"</span><span class="ot"> sourceRef=</span><span class="st">"g_monto"</span><span class="ot"> targetRef=</span><span class="st">"aprobar"</span>/&gt;</span>
+<span id="cb2-21"><a aria-hidden="true" href="#cb2-21" tabindex="-1"></a>    &lt;<span class="kw">sequenceFlow</span><span class="ot"> id=</span><span class="st">"f3"</span><span class="ot"> sourceRef=</span><span class="st">"aprobar"</span><span class="ot"> targetRef=</span><span class="st">"g_decision"</span>/&gt;</span>
+<span id="cb2-22"><a aria-hidden="true" href="#cb2-22" tabindex="-1"></a>    &lt;<span class="kw">sequenceFlow</span><span class="ot"> id=</span><span class="st">"f_si"</span><span class="ot"> sourceRef=</span><span class="st">"g_decision"</span><span class="ot"> targetRef=</span><span class="st">"aprobada"</span>&gt;</span>
+<span id="cb2-23"><a aria-hidden="true" href="#cb2-23" tabindex="-1"></a>      &lt;<span class="kw">conditionExpression</span><span class="ot"> xsi:type=</span><span class="st">"tFormalExpression"</span>&gt;${aprobado}&lt;/<span class="kw">conditionExpression</span>&gt;</span>
+<span id="cb2-24"><a aria-hidden="true" href="#cb2-24" tabindex="-1"></a>    &lt;/<span class="kw">sequenceFlow</span>&gt;</span>
+<span id="cb2-25"><a aria-hidden="true" href="#cb2-25" tabindex="-1"></a>    &lt;<span class="kw">sequenceFlow</span><span class="ot"> id=</span><span class="st">"f_no"</span><span class="ot"> sourceRef=</span><span class="st">"g_decision"</span><span class="ot"> targetRef=</span><span class="st">"rechazada"</span>/&gt;</span>
+<span id="cb2-26"><a aria-hidden="true" href="#cb2-26" tabindex="-1"></a>  &lt;/<span class="kw">process</span>&gt;</span>
+<span id="cb2-27"><a aria-hidden="true" href="#cb2-27" tabindex="-1"></a>&lt;/<span class="kw">definitions</span>&gt;</span></code></pre></div><button type="button">Copiar</button></div>
+<p><strong>Paso 3. Despliegue e inicie un caso</strong> de 1.800 USD:</p>
+<div class="codigo con"><div class="sourceCode" id="cb3"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-F</span> <span class="st">"deployment-name=compras"</span> <span class="at">-F</span> <span class="st">"compra.bpmn=@compra.bpmn"</span> <span class="dt">\</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a>  http://localhost:8080/engine-rest/deployment/create</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a></span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-H</span> <span class="st">"Content-Type: application/json"</span> <span class="at">-d</span> <span class="st">'{</span></span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a><span class="st">  "businessKey": "C-02",</span></span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a><span class="st">  "variables": {</span></span>
+<span id="cb3-7"><a aria-hidden="true" href="#cb3-7" tabindex="-1"></a><span class="st">    "proveedor": {"value": "Tecno Puerto", "type": "String"},</span></span>
+<span id="cb3-8"><a aria-hidden="true" href="#cb3-8" tabindex="-1"></a><span class="st">    "monto": {"value": 1800, "type": "Double"}}}'</span> <span class="dt">\</span></span>
+<span id="cb3-9"><a aria-hidden="true" href="#cb3-9" tabindex="-1"></a>  http://localhost:8080/engine-rest/process-definition/key/compra/start</span></code></pre></div><button type="button">Copiar</button></div>
+<p>En Cockpit verá el caso detenido en «Validar proveedor». El motor espera a que alguien tome esa tarea.</p>
+<p><strong>Paso 4. Ejecute el trabajador.</strong> Guárdelo como <code>trabajador.py</code>, instale <code>requests</code> y córralo:</p>
+<div class="codigo con"><div class="sourceCode" id="cb4"><pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="co">"""Trabajador externo: Operaton publica la tarea y este programa la resuelve."""</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="im">import</span> requests</span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a>MOTOR <span class="op">=</span> <span class="st">"http://localhost:8080/engine-rest"</span></span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a>YO <span class="op">=</span> <span class="st">"trabajador-1"</span></span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a>CALIFICADOS <span class="op">=</span> {<span class="st">"Papelera Andina"</span>, <span class="st">"Tecno Puerto"</span>}</span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a><span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb4-9"><a aria-hidden="true" href="#cb4-9" tabindex="-1"></a>    tareas <span class="op">=</span> requests.post(<span class="ss">f"</span><span class="sc">{</span>MOTOR<span class="sc">}</span><span class="ss">/external-task/fetchAndLock"</span>, json<span class="op">=</span>{</span>
+<span id="cb4-10"><a aria-hidden="true" href="#cb4-10" tabindex="-1"></a>        <span class="st">"workerId"</span>: YO, <span class="st">"maxTasks"</span>: <span class="dv">5</span>, <span class="st">"asyncResponseTimeout"</span>: <span class="dv">20000</span>,</span>
+<span id="cb4-11"><a aria-hidden="true" href="#cb4-11" tabindex="-1"></a>        <span class="st">"topics"</span>: [{<span class="st">"topicName"</span>: <span class="st">"validar-proveedor"</span>, <span class="st">"lockDuration"</span>: <span class="dv">30000</span>}],</span>
+<span id="cb4-12"><a aria-hidden="true" href="#cb4-12" tabindex="-1"></a>    }, timeout<span class="op">=</span><span class="dv">30</span>).json()</span>
+<span id="cb4-13"><a aria-hidden="true" href="#cb4-13" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> tareas:</span>
+<span id="cb4-14"><a aria-hidden="true" href="#cb4-14" tabindex="-1"></a>        proveedor <span class="op">=</span> t[<span class="st">"variables"</span>][<span class="st">"proveedor"</span>][<span class="st">"value"</span>]</span>
+<span id="cb4-15"><a aria-hidden="true" href="#cb4-15" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb4-16"><a aria-hidden="true" href="#cb4-16" tabindex="-1"></a>            ok <span class="op">=</span> proveedor <span class="kw">in</span> CALIFICADOS</span>
+<span id="cb4-17"><a aria-hidden="true" href="#cb4-17" tabindex="-1"></a>            requests.post(<span class="ss">f"</span><span class="sc">{</span>MOTOR<span class="sc">}</span><span class="ss">/external-task/</span><span class="sc">{</span>t[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss">/complete"</span>, json<span class="op">=</span>{</span>
+<span id="cb4-18"><a aria-hidden="true" href="#cb4-18" tabindex="-1"></a>                <span class="st">"workerId"</span>: YO,</span>
+<span id="cb4-19"><a aria-hidden="true" href="#cb4-19" tabindex="-1"></a>                <span class="st">"variables"</span>: {<span class="st">"calificado"</span>: {<span class="st">"value"</span>: ok, <span class="st">"type"</span>: <span class="st">"Boolean"</span>}},</span>
+<span id="cb4-20"><a aria-hidden="true" href="#cb4-20" tabindex="-1"></a>            }, timeout<span class="op">=</span><span class="dv">30</span>).raise_for_status()</span>
+<span id="cb4-21"><a aria-hidden="true" href="#cb4-21" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>t[<span class="st">'businessKey'</span>]<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>proveedor<span class="sc">}</span><span class="ss"> calificado=</span><span class="sc">{</span>ok<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-22"><a aria-hidden="true" href="#cb4-22" tabindex="-1"></a>        <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> error:</span>
+<span id="cb4-23"><a aria-hidden="true" href="#cb4-23" tabindex="-1"></a>            quedan <span class="op">=</span> (t[<span class="st">"retries"</span>] <span class="kw">or</span> <span class="dv">3</span>) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb4-24"><a aria-hidden="true" href="#cb4-24" tabindex="-1"></a>            requests.post(<span class="ss">f"</span><span class="sc">{</span>MOTOR<span class="sc">}</span><span class="ss">/external-task/</span><span class="sc">{</span>t[<span class="st">'id'</span>]<span class="sc">}</span><span class="ss">/failure"</span>, json<span class="op">=</span>{</span>
+<span id="cb4-25"><a aria-hidden="true" href="#cb4-25" tabindex="-1"></a>                <span class="st">"workerId"</span>: YO, <span class="st">"errorMessage"</span>: <span class="bu">str</span>(error)[:<span class="dv">200</span>],</span>
+<span id="cb4-26"><a aria-hidden="true" href="#cb4-26" tabindex="-1"></a>                <span class="st">"retries"</span>: quedan, <span class="st">"retryTimeout"</span>: <span class="dv">10000</span>,</span>
+<span id="cb4-27"><a aria-hidden="true" href="#cb4-27" tabindex="-1"></a>            }, timeout<span class="op">=</span><span class="dv">30</span>)</span></code></pre></div><button type="button">Copiar</button></div>
+<p>El trabajador pide tareas y las reserva por 30 segundos. Si se cae a mitad de camino, la reserva vence y otro puede tomarlas. Es el patrón más útil del laboratorio: el motor no necesita conocer su código ni alcanzar su red.</p>
+<p><strong>Paso 5. Decida como persona.</strong> Busque la tarea y complétela, cambiando <code>ID_TAREA</code> por el <code>id</code> que recibió:</p>
+<div class="codigo con"><div class="sourceCode" id="cb5"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="ex">curl</span> <span class="st">"http://localhost:8080/engine-rest/task?processInstanceBusinessKey=C-02"</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-H</span> <span class="st">"Content-Type: application/json"</span> <span class="dt">\</span></span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">'{"variables": {"aprobado": {"value": true, "type": "Boolean"}}}'</span> <span class="dt">\</span></span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a>  http://localhost:8080/engine-rest/task/ID_TAREA/complete</span></code></pre></div><button type="button">Copiar</button></div>
+<p>También aparece en Tasklist. Allí tendría que agregar la variable <code>aprobado</code> a mano, porque este proceso no trae formulario.</p>
+<p><strong>Compruebe:</strong></p>
+<ul class="tareas">
+<li><label><input type="checkbox"/>Una compra de 320 USD a «Papelera Andina» termina sin intervención.</label></li>
+<li><label><input type="checkbox"/>Una de 90 USD a «Proveedor Nuevo» espera a una persona.</label></li>
+<li><label><input type="checkbox"/>Con el trabajador apagado, el caso espera y no se pierde.</label></li>
+</ul>
+<p><strong>Reto:</strong> cree un formulario para la decisión y mueva el límite de 500 a una tabla DMN.</p>
+</section><section class="lab"><h2 id="laboratorio-62-el-mismo-proceso-dentro-de-python-con-spiffworkflow">Laboratorio 6.2. El mismo proceso dentro de Python, con SpiffWorkflow</h2>
+<p><strong>Objetivo:</strong> ejecutar BPMN sin servidor, como una biblioteca dentro de su propio programa. <strong>Tiempo:</strong> unos 40 minutos. <em>Probado con SpiffWorkflow 3.2.0.</em></p>
+<p><strong>Paso 1. Prepare el entorno:</strong></p>
+<div class="codigo con"><div class="sourceCode" id="cb6"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a><span class="ex">pip</span> install SpiffWorkflow==3.2.0</span></code></pre></div><button type="button">Copiar</button></div>
+<p><strong>Paso 2. Adapte el diagrama.</strong> Copie <code>compra.bpmn</code> a otra carpeta y cambie tres cosas:</p>
+<div class="tabla"><table>
+<thead>
+<tr class="header">
+<th scope="col">En Operaton</th>
+<th scope="col">En SpiffWorkflow</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;serviceTask id="validar" … operaton:topic="validar-proveedor"/&gt;</code></td>
+<td><code>&lt;scriptTask id="validar" name="Validar proveedor"&gt;&lt;script&gt;calificado = validar_proveedor(proveedor)&lt;/script&gt;&lt;/scriptTask&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>${monto &amp;lt;= 500 &amp;amp;&amp;amp; calificado}</code></td>
+<td><code>monto &amp;lt;= 500 and calificado</code></td>
+</tr>
+<tr class="odd">
+<td><code>${aprobado}</code></td>
+<td><code>aprobado</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>La tabla deja una lección sobre portabilidad. El dibujo pasa intacto de un motor a otro. Las expresiones y la forma de llamar al código, no.</p>
+<p><strong>Paso 3. Guarde el programa</strong> como <code>compra.py</code>:</p>
+<div class="codigo con"><div class="sourceCode" id="cb7"><pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="co">"""Ejecuta compra.bpmn dentro de un programa Python y conserva el estado en disco."""</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow <span class="im">import</span> TaskState</span>
+<span id="cb7-5"><a aria-hidden="true" href="#cb7-5" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow.bpmn.parser <span class="im">import</span> BpmnParser</span>
+<span id="cb7-6"><a aria-hidden="true" href="#cb7-6" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow.bpmn.script_engine <span class="im">import</span> PythonScriptEngine, TaskDataEnvironment</span>
+<span id="cb7-7"><a aria-hidden="true" href="#cb7-7" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow.bpmn.serializer <span class="im">import</span> BpmnWorkflowSerializer</span>
+<span id="cb7-8"><a aria-hidden="true" href="#cb7-8" tabindex="-1"></a><span class="im">from</span> SpiffWorkflow.bpmn.workflow <span class="im">import</span> BpmnWorkflow</span>
+<span id="cb7-9"><a aria-hidden="true" href="#cb7-9" tabindex="-1"></a></span>
+<span id="cb7-10"><a aria-hidden="true" href="#cb7-10" tabindex="-1"></a>CALIFICADOS <span class="op">=</span> {<span class="st">"Papelera Andina"</span>, <span class="st">"Tecno Puerto"</span>}</span>
+<span id="cb7-11"><a aria-hidden="true" href="#cb7-11" tabindex="-1"></a>motor <span class="op">=</span> PythonScriptEngine(TaskDataEnvironment({</span>
+<span id="cb7-12"><a aria-hidden="true" href="#cb7-12" tabindex="-1"></a>    <span class="st">"validar_proveedor"</span>: <span class="kw">lambda</span> nombre: nombre <span class="kw">in</span> CALIFICADOS,</span>
+<span id="cb7-13"><a aria-hidden="true" href="#cb7-13" tabindex="-1"></a>}))</span>
+<span id="cb7-14"><a aria-hidden="true" href="#cb7-14" tabindex="-1"></a>serializador <span class="op">=</span> BpmnWorkflowSerializer(BpmnWorkflowSerializer.configure())</span>
+<span id="cb7-15"><a aria-hidden="true" href="#cb7-15" tabindex="-1"></a></span>
+<span id="cb7-16"><a aria-hidden="true" href="#cb7-16" tabindex="-1"></a></span>
+<span id="cb7-17"><a aria-hidden="true" href="#cb7-17" tabindex="-1"></a><span class="kw">def</span> iniciar(caso, proveedor, monto):</span>
+<span id="cb7-18"><a aria-hidden="true" href="#cb7-18" tabindex="-1"></a>    lector <span class="op">=</span> BpmnParser()</span>
+<span id="cb7-19"><a aria-hidden="true" href="#cb7-19" tabindex="-1"></a>    lector.add_bpmn_file(<span class="st">"compra.bpmn"</span>)</span>
+<span id="cb7-20"><a aria-hidden="true" href="#cb7-20" tabindex="-1"></a>    flujo <span class="op">=</span> BpmnWorkflow(lector.get_spec(<span class="st">"compra"</span>), script_engine<span class="op">=</span>motor)</span>
+<span id="cb7-21"><a aria-hidden="true" href="#cb7-21" tabindex="-1"></a>    flujo.get_next_task(state<span class="op">=</span>TaskState.READY).data.update(proveedor<span class="op">=</span>proveedor, monto<span class="op">=</span>monto)</span>
+<span id="cb7-22"><a aria-hidden="true" href="#cb7-22" tabindex="-1"></a>    avanzar(caso, flujo)</span>
+<span id="cb7-23"><a aria-hidden="true" href="#cb7-23" tabindex="-1"></a></span>
+<span id="cb7-24"><a aria-hidden="true" href="#cb7-24" tabindex="-1"></a></span>
+<span id="cb7-25"><a aria-hidden="true" href="#cb7-25" tabindex="-1"></a><span class="kw">def</span> decidir(caso, aprobado):</span>
+<span id="cb7-26"><a aria-hidden="true" href="#cb7-26" tabindex="-1"></a>    flujo <span class="op">=</span> serializador.deserialize_json(Path(<span class="ss">f"</span><span class="sc">{</span>caso<span class="sc">}</span><span class="ss">.json"</span>).read_text())</span>
+<span id="cb7-27"><a aria-hidden="true" href="#cb7-27" tabindex="-1"></a>    flujo.script_engine <span class="op">=</span> motor</span>
+<span id="cb7-28"><a aria-hidden="true" href="#cb7-28" tabindex="-1"></a>    tarea <span class="op">=</span> flujo.get_next_task(state<span class="op">=</span>TaskState.READY, manual<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-29"><a aria-hidden="true" href="#cb7-29" tabindex="-1"></a>    <span class="cf">if</span> tarea <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb7-30"><a aria-hidden="true" href="#cb7-30" tabindex="-1"></a>        sys.exit(<span class="ss">f"</span><span class="sc">{</span>caso<span class="sc">}</span><span class="ss">: no hay nada pendiente"</span>)</span>
+<span id="cb7-31"><a aria-hidden="true" href="#cb7-31" tabindex="-1"></a>    tarea.data[<span class="st">"aprobado"</span>] <span class="op">=</span> aprobado</span>
+<span id="cb7-32"><a aria-hidden="true" href="#cb7-32" tabindex="-1"></a>    tarea.run()</span>
+<span id="cb7-33"><a aria-hidden="true" href="#cb7-33" tabindex="-1"></a>    avanzar(caso, flujo)</span>
+<span id="cb7-34"><a aria-hidden="true" href="#cb7-34" tabindex="-1"></a></span>
+<span id="cb7-35"><a aria-hidden="true" href="#cb7-35" tabindex="-1"></a></span>
+<span id="cb7-36"><a aria-hidden="true" href="#cb7-36" tabindex="-1"></a><span class="kw">def</span> avanzar(caso, flujo):</span>
+<span id="cb7-37"><a aria-hidden="true" href="#cb7-37" tabindex="-1"></a>    flujo.do_engine_steps()</span>
+<span id="cb7-38"><a aria-hidden="true" href="#cb7-38" tabindex="-1"></a>    Path(<span class="ss">f"</span><span class="sc">{</span>caso<span class="sc">}</span><span class="ss">.json"</span>).write_text(serializador.serialize_json(flujo))</span>
+<span id="cb7-39"><a aria-hidden="true" href="#cb7-39" tabindex="-1"></a>    pendiente <span class="op">=</span> flujo.get_next_task(state<span class="op">=</span>TaskState.READY, manual<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-40"><a aria-hidden="true" href="#cb7-40" tabindex="-1"></a>    <span class="cf">if</span> pendiente:</span>
+<span id="cb7-41"><a aria-hidden="true" href="#cb7-41" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>caso<span class="sc">}</span><span class="ss">: espera a una persona en «</span><span class="sc">{</span>pendiente<span class="sc">.</span>task_spec<span class="sc">.</span>bpmn_name<span class="sc">}</span><span class="ss">»"</span>)</span>
+<span id="cb7-42"><a aria-hidden="true" href="#cb7-42" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb7-43"><a aria-hidden="true" href="#cb7-43" tabindex="-1"></a>        finales <span class="op">=</span> [t.task_spec.bpmn_name <span class="cf">for</span> t <span class="kw">in</span> flujo.get_tasks(state<span class="op">=</span>TaskState.COMPLETED)</span>
+<span id="cb7-44"><a aria-hidden="true" href="#cb7-44" tabindex="-1"></a>                   <span class="cf">if</span> t.task_spec.bpmn_id <span class="kw">in</span> (<span class="st">"aprobada"</span>, <span class="st">"rechazada"</span>)]</span>
+<span id="cb7-45"><a aria-hidden="true" href="#cb7-45" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>caso<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>finales[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb7-46"><a aria-hidden="true" href="#cb7-46" tabindex="-1"></a></span>
+<span id="cb7-47"><a aria-hidden="true" href="#cb7-47" tabindex="-1"></a></span>
+<span id="cb7-48"><a aria-hidden="true" href="#cb7-48" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb7-49"><a aria-hidden="true" href="#cb7-49" tabindex="-1"></a>    accion, caso, <span class="op">*</span>resto <span class="op">=</span> sys.argv[<span class="dv">1</span>:]</span>
+<span id="cb7-50"><a aria-hidden="true" href="#cb7-50" tabindex="-1"></a>    <span class="cf">if</span> accion <span class="op">==</span> <span class="st">"iniciar"</span>:</span>
+<span id="cb7-51"><a aria-hidden="true" href="#cb7-51" tabindex="-1"></a>        iniciar(caso, resto[<span class="dv">0</span>], <span class="bu">float</span>(resto[<span class="dv">1</span>]))</span>
+<span id="cb7-52"><a aria-hidden="true" href="#cb7-52" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb7-53"><a aria-hidden="true" href="#cb7-53" tabindex="-1"></a>        decidir(caso, resto[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"si"</span>)</span></code></pre></div><button type="button">Copiar</button></div>
+<p><strong>Paso 4. Pruebe tres casos:</strong></p>
+<div class="codigo con"><div class="sourceCode" id="cb8"><pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a><span class="ex">python</span> compra.py iniciar C-01 <span class="st">"Papelera Andina"</span> 320</span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a><span class="ex">python</span> compra.py iniciar C-02 <span class="st">"Tecno Puerto"</span> 1800</span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a><span class="ex">python</span> compra.py iniciar C-03 <span class="st">"Proveedor Nuevo"</span> 90</span>
+<span id="cb8-4"><a aria-hidden="true" href="#cb8-4" tabindex="-1"></a><span class="ex">python</span> compra.py decidir C-02 si</span>
+<span id="cb8-5"><a aria-hidden="true" href="#cb8-5" tabindex="-1"></a><span class="ex">python</span> compra.py decidir C-03 no</span></code></pre></div><button type="button">Copiar</button></div>
+<p>El resultado debe ser este:</p>
+<div class="codigo"><pre class="text" tabindex="0"><code>C-01: Compra aprobada
+C-02: espera a una persona en «Aprobar compra»
+C-03: espera a una persona en «Aprobar compra»
+C-02: Compra aprobada
+C-03: Compra rechazada</code></pre></div>
+<p>Entre un comando y otro el programa se cierra. El caso sobrevive en <code>C-02.json</code>: eso es el estado persistente del que habla este capítulo.</p>
+<p><strong>Precaución:</strong> el diagrama contiene código Python que se ejecuta de verdad. Cargue solo archivos BPMN escritos o revisados por su equipo.</p>
+<p><strong>¿Cuál elegir?</strong> Operaton entrega pantallas, historial, reintentos y varios trabajadores a cambio de administrar un servidor Java. SpiffWorkflow cabe dentro de su aplicación, pero las pantallas, la base de datos y la vigilancia las construye usted.</p>
+</section><h2 id="para-llevar-a-su-empresa">Para llevar a su empresa</h2>
+<ul class="tareas">
+<li><label><input type="checkbox"/>Liste las integraciones de su proceso y clasifíquelas del 1 al 5.</label></li>
+<li><label><input type="checkbox"/>Pregunte qué pasa si el mismo mensaje llega dos veces.</label></li>
+<li><label><input type="checkbox"/>Cuente las automatizaciones que no tienen dueño conocido.</label></li>
+</ul>
+<nav class="paso" aria-label="Capítulo anterior y siguiente"><a class="ant" href="05-modelar.html"><small>Anterior</small>Capítulo 5. Modelar: el idioma común entre negocio y tecnología</a><a class="sig" href="07-observar.html"><small>Siguiente</small>Capítulo 7. Observar: la minería de procesos</a></nav></article></main>
+<footer class="pie oscuro">
+<p>© 2026 Manuel Vega Ulloa. Todos los derechos reservados. <a href="../libro/19-fuentes.html">Fuentes</a>.</p>
+<p>Importadora La Ría y sus cifras son inventadas. Lo legal es orientación general, no asesoría. <a href="https://mangrovex.github.io/">Más proyectos de mangrovex</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:operaton="http://operaton.org/schema/1.0/bpmn"
+    xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+    xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+    xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+    id="defs" targetNamespace="http://laboratorio.bpm">
+  <process id="compra" name="Aprobar compra" isExecutable="true" operaton:historyTimeToLive="P30D">
+    <startEvent id="inicio" name="Solicitud recibida"/>
+    <serviceTask id="validar" name="Validar proveedor"
+        operaton:type="external" operaton:topic="validar-proveedor"/>
+    <exclusiveGateway id="g_monto" name="¿Hasta 500 y calificado?" default="f_revisar"/>
+    <userTask id="aprobar" name="Aprobar compra" operaton:assignee="demo"/>
+    <exclusiveGateway id="g_decision" name="¿Aprobada?" default="f_no"/>
+    <endEvent id="aprobada" name="Compra aprobada"/>
+    <endEvent id="rechazada" name="Compra rechazada"/>
+    <sequenceFlow id="f1" sourceRef="inicio" targetRef="validar"/>
+    <sequenceFlow id="f2" sourceRef="validar" targetRef="g_monto"/>
+    <sequenceFlow id="f_auto" sourceRef="g_monto" targetRef="aprobada">
+      <conditionExpression xsi:type="tFormalExpression">${monto &lt;= 500 &amp;&amp; calificado}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f_revisar" sourceRef="g_monto" targetRef="aprobar"/>
+    <sequenceFlow id="f3" sourceRef="aprobar" targetRef="g_decision"/>
+    <sequenceFlow id="f_si" sourceRef="g_decision" targetRef="aprobada">
+      <conditionExpression xsi:type="tFormalExpression">${aprobado}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="f_no" sourceRef="g_decision" targetRef="rechazada"/>
+  </process>
+  <bpmndi:BPMNDiagram id="diagrama">
+    <bpmndi:BPMNPlane id="plano" bpmnElement="compra">
+      <bpmndi:BPMNShape id="di_inicio" bpmnElement="inicio">
+        <dc:Bounds x="102" y="202" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="70" y="244" width="100" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_validar" bpmnElement="validar">
+        <dc:Bounds x="200" y="180" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_g_monto" bpmnElement="g_monto" isMarkerVisible="true">
+        <dc:Bounds x="375" y="195" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="350" y="251" width="100" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_aprobar" bpmnElement="aprobar">
+        <dc:Bounds x="490" y="180" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_g_decision" bpmnElement="g_decision" isMarkerVisible="true">
+        <dc:Bounds x="665" y="195" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="640" y="251" width="100" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_aprobada" bpmnElement="aprobada">
+        <dc:Bounds x="842" y="82" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="810" y="124" width="100" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="di_rechazada" bpmnElement="rechazada">
+        <dc:Bounds x="842" y="202" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="810" y="244" width="100" height="27"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="di_f1" bpmnElement="f1">
+        <di:waypoint x="138" y="220"/>
+        <di:waypoint x="200" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f2" bpmnElement="f2">
+        <di:waypoint x="320" y="220"/>
+        <di:waypoint x="375" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f_auto" bpmnElement="f_auto">
+        <di:waypoint x="400" y="195"/>
+        <di:waypoint x="400" y="100"/>
+        <di:waypoint x="842" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f_revisar" bpmnElement="f_revisar">
+        <di:waypoint x="425" y="220"/>
+        <di:waypoint x="490" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f3" bpmnElement="f3">
+        <di:waypoint x="610" y="220"/>
+        <di:waypoint x="665" y="220"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f_si" bpmnElement="f_si">
+        <di:waypoint x="690" y="195"/>
+        <di:waypoint x="690" y="100"/>
+        <di:waypoint x="842" y="100"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="di_f_no" bpmnElement="f_no">
+        <di:waypoint x="715" y="220"/>
+        <di:waypoint x="842" y="220"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
