@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T20:57:17+00:00",
+  "generated_at": "2026-12-23T01:08:56+00:00",
   "source": "api-privada",
   "projects": [
     {
@@ -136,6 +136,29 @@
       ],
       "pushed_at": "2024-06-04T20:18:00Z",
       "stars": 1
+    },
+    {
+      "name": "bingoware-plus",
+      "code": "mangrovex/bingoware-plus",
+      "vis": "public",
+      "repo_name": "bingoware-plus",
+      "desc": "Bingo de 75 bolas: tablas, bolillero virtual y verificación de ganadoras. Tauri 2 y Rust.",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [
+        "Rust"
+      ],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/bingoware-plus"
+        }
+      ],
+      "pushed_at": "2026-12-23T00:07:07Z",
+      "stars": 0
     },
     {
       "name": "cablecaribe",
@@ -574,7 +597,7 @@
           "url": "https://github.com/mangrovex/mangrovex"
         }
       ],
-      "pushed_at": "2026-12-22T14:23:11Z",
+      "pushed_at": "2026-12-22T23:20:32Z",
       "stars": 0
     },
     {
@@ -620,7 +643,7 @@
           "url": "https://github.com/mangrovex/mangrovex.github.io"
         }
       ],
-      "pushed_at": "2026-12-22T15:18:02Z",
+      "pushed_at": "2026-12-22T20:57:18Z",
       "stars": 0
     },
     {
@@ -758,6 +781,27 @@
         }
       ],
       "pushed_at": "2026-11-29T01:06:00Z",
+      "stars": 0
+    },
+    {
+      "name": "odoo-functional-dev",
+      "code": "mangrovex/odoo-functional-dev",
+      "vis": "public",
+      "repo_name": "odoo-functional-dev",
+      "desc": "Odoo 20 Engineering Handbook - Traducción al español",
+      "icon_url": "",
+      "st": "repo",
+      "cat": [],
+      "featured": false,
+      "bullets": [],
+      "tags": [],
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/mangrovex/odoo-functional-dev"
+        }
+      ],
+      "pushed_at": "2026-12-14T20:46:47Z",
       "stars": 0
     },
     {
@@ -954,8 +998,8 @@
     }
   ],
   "counts": {
-    "active": 61,
-    "public": 31,
+    "active": 63,
+    "public": 33,
     "private": 30
   }
 }
