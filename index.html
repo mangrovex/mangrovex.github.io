@@ -117,6 +117,18 @@
     .links .meta{margin-left:auto;color:var(--muted);font:500 12px "JetBrains Mono"}
     .empty{display:none;text-align:center;color:var(--muted);padding:40px;border:1px dashed var(--line);border-radius:var(--radius)}
 
+    /* libros */
+    #libros{padding-top:64px;padding-bottom:64px;scroll-margin-top:40px}
+    .books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+    .book{display:flex;flex-direction:column}
+    .book-cover{display:block;border-radius:10px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}
+    a.book-cover:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(11,46,79,.45)}
+    .book-cover img{display:block;width:100%;height:auto;aspect-ratio:8/11;object-fit:cover}
+    .book h3{font-weight:600;font-size:20px;margin:20px 0 4px}
+    .book .topic{color:var(--teal-ink);font-size:14px;font-weight:500;margin:0 0 10px}
+    .book .about{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+    .book .links{margin-top:auto}
+
     /* archive list */
     .archive{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
     .arch-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;text-decoration:none;transition:.15s}
@@ -137,6 +149,11 @@
       .hero-art img{max-width:220px}
     }
     @media (max-width:760px){
+      .books{grid-template-columns:1fr;gap:28px}
+      .book{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:18px;align-content:start}
+      .book-cover{grid-row:1/span 4;align-self:start}
+      .book > :not(.book-cover){grid-column:2}
+      .book h3{margin-top:0}
       nav ul{display:none}
       .stats{grid-template-columns:repeat(2,1fr)}
       .search{margin-left:0;width:100%}
@@ -156,6 +173,7 @@
       <ul>
         <li><a href="#desarrollos">Desarrollos</a></li>
         <li><a href="#iniciativas">Iniciativas</a></li>
+        <li><a href="#libros">Libros</a></li>
         <li><a href="jinji/">Jinji</a></li>
         <li><a href="custodia/">Custodia</a></li>
         <li><a href="consultoria/">Consultoría Odoo</a></li>
@@ -176,6 +194,7 @@
         <a class="btn primary" href="#desarrollos">Ver desarrollos</a>
         <a class="btn" href="https://github.com/mangrovex"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Perfil en GitHub</a>
         <a class="btn" href="#iniciativas">Iniciativas</a>
+        <a class="btn" href="#libros">Libros</a>
         <a class="btn" href="jinji/">Jinji · RRHH y nómina</a>
         <a class="btn" href="custodia/">Custodia para Odoo 19</a>
         <a class="btn" href="consultoria/">Consultoría Odoo ERP</a>
@@ -242,17 +261,37 @@
         <p>Consultoría independiente: análisis de procesos, requerimientos, módulos, integraciones, migración de datos y hoja de ruta de implementación.</p>
         <div class="links" style="margin-top:auto"><a href="consultoria/">Ver consultoría →</a></div>
       </article>
-      <article class="card featured" id="iniciativa-libro-ux">
-        <div class="card-top"><div class="ico monogram" aria-hidden="true">UX</div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="libros" aria-labelledby="titulo-libros">
+    <div class="sec-head">
+      <div>
+        <h2 id="titulo-libros"><small>// libros</small>Libros</h2>
+        <p>Libros de Manuel Vega sobre experiencia de usuario, procesos e implementación de Odoo.</p>
+      </div>
+    </div>
+    <div class="books">
+      <article class="book" id="iniciativa-libro-ux">
+        <a class="book-cover" href="que-funcione-de-verdad/" tabindex="-1" aria-hidden="true"><img src="assets/libros/que-funcione-de-verdad.png" width="640" height="880" loading="lazy" alt=""></a>
         <h3>Que funcione de verdad</h3>
-        <p>Libro gratuito sobre experiencia de usuario, de la primera conversación a la mejora continua. Incluye diez laboratorios para practicar con ChatGPT y Codex.</p>
-        <div class="links" style="margin-top:auto"><a href="que-funcione-de-verdad/">Leer el libro →</a></div>
+        <p class="topic">Experiencia de usuario</p>
+        <p class="about">De la primera conversación a la mejora continua. Gratuito, con diez laboratorios para practicar con ChatGPT y Codex.</p>
+        <div class="links"><a href="que-funcione-de-verdad/">Leer el libro →</a><a href="que-funcione-de-verdad/que-funcione-de-verdad.pdf">Descargar PDF</a></div>
       </article>
-      <article class="card featured" id="iniciativa-libro-bpm">
-        <div class="card-top"><div class="ico monogram" aria-hidden="true">BP</div></div>
+      <article class="book" id="iniciativa-libro-bpm">
+        <a class="book-cover" href="procesos-que-piensan/" tabindex="-1" aria-hidden="true"><img src="assets/libros/procesos-que-piensan.png" width="640" height="880" loading="lazy" alt=""></a>
         <h3>Procesos que piensan</h3>
-        <p>Libro gratuito sobre BPM 5.0: procesos, reglas, IA y agentes con límites. Incluye seis laboratorios de BPMN, minería de procesos y Odoo 20.</p>
-        <div class="links" style="margin-top:auto"><a href="procesos-que-piensan/">Leer el libro →</a></div>
+        <p class="topic">BPM 5.0</p>
+        <p class="about">Procesos, reglas, IA y agentes con límites. Gratuito, con seis laboratorios de BPMN, minería de procesos y Odoo 20.</p>
+        <div class="links"><a href="procesos-que-piensan/">Leer el libro →</a><a href="procesos-que-piensan/procesos-que-piensan.pdf">Descargar PDF</a></div>
+      </article>
+      <article class="book" id="libro-odoo">
+        <div class="book-cover"><img src="assets/libros/que-arranque-a-tiempo.png" width="640" height="904" loading="lazy" alt="Portada de Que arranque a tiempo"></div>
+        <h3>Que arranque a tiempo</h3>
+        <p class="topic">Metodología de implementación de Odoo</p>
+        <p class="about">De la preventa a la posventa, con ADKAR para acompañar a las personas y TOGAF para encajar los sistemas.</p>
+        <div class="links"><span class="locked">Aún no disponible para lectura</span></div>
       </article>
     </div>
   </section>
