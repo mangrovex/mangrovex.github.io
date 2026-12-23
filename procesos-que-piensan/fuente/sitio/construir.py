@@ -15,6 +15,7 @@ SAL = Path(sys.argv[1]).resolve()
 URL = "https://mangrovex.github.io/procesos-que-piensan/"
 REPO = "https://github.com/mangrovex/mangrovex.github.io/tree/main/procesos-que-piensan/fuente"
 TIT = "Procesos que piensan"
+CC = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es"
 PDF = "procesos-que-piensan.pdf"
 PDF_ORIGEN = next(p for p in (RAIZ / PDF, RAIZ.parent / PDF) if p.exists())
 VER = hashlib.sha1(b"".join((RAIZ / "sitio" / f).read_bytes() for f in ("estilo.css", "sitio.js"))).hexdigest()[:8]
@@ -57,6 +58,7 @@ def pagina(titulo, desc, ruta, cuerpo, base, cap="", tipo="article"):
 <meta name="theme-color" content="#0e2240">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{base}icono.svg" type="image/svg+xml">
+<link rel="license" href="{CC}">
 <meta property="og:type" content="{tipo}">
 <meta property="og:locale" content="es_EC">
 <meta property="og:title" content="{escape(titulo)}">
@@ -80,7 +82,7 @@ def pagina(titulo, desc, ruta, cuerpo, base, cap="", tipo="article"):
 </header>
 {cuerpo}
 <footer class="pie oscuro">
-<p>© 2026 Manuel Vega Ulloa. Todos los derechos reservados. <a href="{base}libro/{FUENTES}.html">Fuentes</a>.</p>
+<p>© 2026 Manuel Vega Ulloa. Libro, ilustraciones y laboratorios bajo licencia <a href="{CC}">CC BY-NC-SA 4.0</a>: puede copiarlos y adaptarlos si cita al autor, no los vende y comparte con la misma licencia. <a href="{base}libro/{FUENTES}.html">Fuentes y licencia</a>.</p>
 <p>Importadora La Ría y sus cifras son inventadas. Lo legal es orientación general, no asesoría. <a href="https://mangrovex.github.io/">Más proyectos de mangrovex</a>.</p>
 </footer>
 </body>
@@ -96,6 +98,7 @@ shutil.copy(PDF_ORIGEN, SAL)
 with zipfile.ZipFile(SAL / "laboratorios.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted((RAIZ / "laboratorios").rglob("*")):
         if f.is_file(): z.write(f, "laboratorios/" + str(f.relative_to(RAIZ / "laboratorios")))
+    z.write(RAIZ / "LICENSE", "laboratorios/LICENSE")
 
 caps, enlaces = [], {}
 for md in sorted((RAIZ / "libro").glob("*.md")):

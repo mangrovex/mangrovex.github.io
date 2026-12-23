@@ -43,3 +43,9 @@ Este libro es una obra independiente. Tomó como punto de partida los objetivos 
 - Hammer, M. (1990). «Reengineering Work: Don’t Automate, Obliterate». *Harvard Business Review*.
 - Dumas, M., La Rosa, M., Mendling, J. y Reijers, H. *Fundamentals of Business Process Management*. Springer.
 - Van der Aalst, W. (2016). *Process Mining: Data Science in Action*. Springer.
+
+## Licencia
+
+© 2026 Manuel Vega Ulloa. El libro, sus ilustraciones y los laboratorios se publican bajo la licencia [Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) (CC BY-NC-SA 4.0). Puede copiarlos y adaptarlos si cita al autor, enlaza la licencia, indica los cambios, no los usa con fines comerciales y comparte su versión con la misma licencia.
+
+La licencia no cubre las obras citadas ni las marcas y los nombres de productos, que pertenecen a sus titulares.

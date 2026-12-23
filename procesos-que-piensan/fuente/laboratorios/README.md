@@ -18,3 +18,5 @@ de Operaton y el trabajador contra un simulador de su API REST. Falta
 ejecutarlo contra un servidor Operaton real.
 
 PM4Py usa la licencia AGPL-3.0. Son ejemplos didácticos, no código de producción.
+
+© 2026 Manuel Vega Ulloa. Licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
