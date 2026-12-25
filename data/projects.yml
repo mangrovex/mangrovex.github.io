@@ -29,6 +29,17 @@ project_icons:
   RESGASA: assets/projects/RESGASA.svg
   smart_home_animation: assets/projects/smart_home_animation.svg
 cards:
+- name: manex-bot 9369
+  repos:
+  - manex-bot
+  status: wip
+  categories: [odoo, integ]
+  featured: true
+  description: Bitácora del asistente robótico de escritorio de Manexware. Documenta el diseño mecánico y los planes de interacción por voz e integración con Odoo.
+  tags: [Robótica, IA, Odoo]
+  links:
+  - label: Ver bitácora
+    url: https://mangrovex.github.io/manex-bot/
 - name: Cognira Enterprise
   repos:
   - mangrovex.github.io
