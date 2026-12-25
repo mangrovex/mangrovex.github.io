@@ -199,7 +199,7 @@
         <a class="btn" href="jinji/">Jinji · RRHH y nómina</a>
         <a class="btn" href="custodia/">Custodia para Odoo 19</a>
         <a class="btn" href="consultoria/">Consultoría Odoo ERP</a>
-        <a class="btn" href="https://manexware.com" target="_blank" rel="noopener">Manexware S.A. ↗</a>
+        <a class="btn" href="https://www.manexware.com/" target="_blank" rel="noopener">Manexware S.A. ↗</a>
       </div>
       </div>
       <div class="hero-art"><img src="assets/mangrovex-icon.svg?v=20261126b" alt="Ícono de mangrovex: un manglar cuyas ramas son pistas de circuito, con raíces que terminan en conectores y líneas de integración"></div>
@@ -223,7 +223,7 @@
       <article class="card featured manex-bot" id="iniciativa-manex-bot">
         <div class="card-top"><div class="ico"><img src="assets/projects/manex-bot.webp" alt=""></div></div>
         <h3>manex-bot 9369</h3>
-        <p>Manexware diseña un asistente robótico de escritorio. La bitácora reúne las primeras formas del personaje, el prototipo geométrico y los planes para conectarlo con Odoo.</p>
+        <p><a href="https://www.manexware.com/">Manexware</a> diseña un asistente robótico de escritorio. La bitácora reúne las primeras formas del personaje, el prototipo geométrico y los planes para conectarlo con Odoo.</p>
         <div class="links" style="margin-top:auto"><a href="https://mangrovex.github.io/manex-bot/">Explorar <span class="robot-name">manex-bot 9369</span> →</a></div>
       </article>
       <article class="card featured" id="iniciativa-kintsugi">
@@ -235,7 +235,7 @@
       <article class="card featured" id="iniciativa-jinji">
         <div class="card-top"><div class="ico monogram" aria-hidden="true">人</div></div>
         <h3>Jinji</h3>
-        <p>RRHH y nómina ecuatoriana sobre Odoo Enterprise: nómina, asistencias, vacaciones, talento, clima laboral y seguridad y salud en el trabajo. Una solución de Manexware.</p>
+        <p>RRHH y nómina ecuatoriana sobre Odoo Enterprise: nómina, asistencias, vacaciones, talento, clima laboral y seguridad y salud en el trabajo. Una solución de <a href="https://www.manexware.com/">Manexware</a>.</p>
         <div class="links" style="margin-top:auto"><a href="jinji/">Conocer Jinji →</a></div>
       </article>
       <article class="card featured" id="iniciativa-employee-dashboard">
@@ -247,7 +247,7 @@
       <article class="card featured" id="iniciativa-nexblo">
         <div class="card-top"><div class="ico monogram" aria-hidden="true">Nx</div></div>
         <h3>Nexblo</h3>
-        <p>Blockchain empresarial para organizaciones que ya usan Odoo. Integra Odoo con Hyperledger Fabric para compartir la trazabilidad de lotes y verificar documentos. Iniciativa de MangroveX con el apoyo y soporte de Manexware.</p>
+        <p>Blockchain empresarial para organizaciones que ya usan Odoo. Integra Odoo con Hyperledger Fabric para compartir la trazabilidad de lotes y verificar documentos. Iniciativa de MangroveX con el apoyo y soporte de <a href="https://www.manexware.com/">Manexware</a>.</p>
         <div class="links" style="margin-top:auto"><a href="nexblo/">Explorar Nexblo →</a></div>
       </article>
       <article class="card featured">
@@ -370,6 +370,12 @@ function ago(iso){
   const y = Math.floor(d/365); return `hace ${y} ${y===1?"año":"años"}`;
 }
 
+function projectDescription(text) {
+  return esc(text || "Sin descripción disponible.").replace(
+    /(?<![@/])\bManexware\b(?!\.com)/gi, '<a href="https://www.manexware.com/">$&</a>'
+  );
+}
+
 function card(p){
   const icon = p.icon_url ? `<div class="ico"><img src="${esc(p.icon_url)}" alt="" loading="lazy"></div>`
     : `<div class="ico monogram" aria-hidden="true">${esc((p.name||"?").slice(0,2).toUpperCase())}</div>`;
@@ -379,7 +385,7 @@ function card(p){
   const meta = [p.pushed_at ? `⟳ ${ago(p.pushed_at)}` : "", p.stars ? `★ ${p.stars}` : ""].filter(Boolean).join(" · ");
   return `<article class="card${p.featured?" featured":""}${p.repo_name==="manex-bot"?" manex-bot":""}">
     <div class="card-top">${icon}<div class="badges"><span class="badge pub">Público</span><span class="badge st ${esc(p.st)}">${esc(ST[p.st]||p.st)}</span></div></div>
-    <h3>${esc(p.name)}</h3><div class="code">${esc(p.code)}</div><p>${esc(p.desc || "Sin descripción disponible.")}</p>${bullets}
+    <h3>${esc(p.name)}</h3><div class="code">${esc(p.code)}</div><p>${projectDescription(p.desc)}</p>${bullets}
     <div class="tags">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
     <div class="links">${links}${meta?`<span class="meta">${meta}</span>`:""}</div></article>`;
 }
