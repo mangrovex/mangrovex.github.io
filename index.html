@@ -247,7 +247,7 @@
       <article class="card featured" id="iniciativa-nexblo">
         <div class="card-top"><div class="ico monogram" aria-hidden="true">Nx</div></div>
         <h3>Nexblo</h3>
-        <p>Blockchain empresarial para organizaciones que ya usan Odoo. Integra Odoo con Hyperledger Fabric para compartir la trazabilidad de lotes y verificar documentos. Iniciativa de MangroveX con el apoyo y soporte de <a href="https://www.manexware.com/">Manexware</a>.</p>
+        <p>Blockchain empresarial para organizaciones que ya usan Odoo. Integra Odoo con Hyperledger Fabric para compartir la trazabilidad de lotes y verificar documentos. Iniciativa de <a href="https://mangrovex.github.io/">MangroveX</a> con el apoyo y soporte de <a href="https://www.manexware.com/">Manexware</a>.</p>
         <div class="links" style="margin-top:auto"><a href="nexblo/">Explorar Nexblo →</a></div>
       </article>
       <article class="card featured">
@@ -385,7 +385,7 @@ function card(p){
   const meta = [p.pushed_at ? `⟳ ${ago(p.pushed_at)}` : "", p.stars ? `★ ${p.stars}` : ""].filter(Boolean).join(" · ");
   return `<article class="card${p.featured?" featured":""}${p.repo_name==="manex-bot"?" manex-bot":""}">
     <div class="card-top">${icon}<div class="badges"><span class="badge pub">Público</span><span class="badge st ${esc(p.st)}">${esc(ST[p.st]||p.st)}</span></div></div>
-    <h3>${esc(p.name)}</h3><div class="code">${esc(p.code)}</div><p>${projectDescription(p.desc)}</p>${bullets}
+    <h3>${p.repo_name === "mangrovex" ? '<a href="https://mangrovex.github.io/">' + esc(p.name) + '</a>' : esc(p.name)}</h3><div class="code">${esc(p.code)}</div><p>${projectDescription(p.desc)}</p>${bullets}
     <div class="tags">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
     <div class="links">${links}${meta?`<span class="meta">${meta}</span>`:""}</div></article>`;
 }
