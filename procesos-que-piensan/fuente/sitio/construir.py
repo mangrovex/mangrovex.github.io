@@ -67,7 +67,6 @@ def pagina(titulo, desc, ruta, cuerpo, base, cap="", tipo="article"):
 <meta property="og:image" content="{URL}compartir.png">
 <meta property="og:image:alt" content="Portada del libro {TIT}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="{base}fuentes/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}estilo.css?v={VER}">
 <script src="{base}sitio.js?v={VER}" defer></script>
 </head>

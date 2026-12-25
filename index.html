@@ -9,8 +9,6 @@
   <meta property="og:title" content="Desarrollos · Manuel Vega">
   <meta property="og:description" content="Odoo · Integraciones · Fintech · DevOps — proyectos públicos y privados.">
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="assets/mangrovex-icon.svg?v=20261126b">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261126b">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261126b">
@@ -50,10 +48,10 @@
     .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
     .hero-art{display:flex;justify-content:center}
     .hero-art img{width:100%;max-width:310px;height:auto}
-    .kicker{display:inline-flex;align-items:center;gap:8px;font:500 13px "JetBrains Mono";color:var(--teal-ink);background:var(--teal-soft);border:1px solid rgba(20,169,184,.25);padding:6px 12px;border-radius:99px}
+    .kicker{display:inline-flex;align-items:center;gap:8px;font:500 13px Mangrovex;color:var(--teal-ink);background:var(--teal-soft);border:1px solid rgba(20,169,184,.25);padding:6px 12px;border-radius:99px}
     .kicker i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(30,138,90,.18);animation:pulse 2s infinite}
     @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(30,138,90,0)}}
-    h1{font-family:"Space Grotesk";font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 18px}
+    h1{font-family:Mangrovex;font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.02em;margin:22px 0 18px}
     h1 em{font-style:normal;color:var(--teal-ink)}
     .lead{font-size:18px;color:var(--muted);max-width:620px;margin:0}
     .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
@@ -65,24 +63,24 @@
 
     .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
     .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-    .stat b{display:block;font:700 34px "Space Grotesk";color:var(--text)}
+    .stat b{display:block;font:700 34px Mangrovex;color:var(--text)}
     .stat span{font-size:13px;color:var(--muted)}
 
     /* sections */
     section{padding:56px 0}
     .sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
-    h2{font-family:"Space Grotesk";font-size:32px;margin:0;letter-spacing:-.01em}
-    h2 small{display:block;font:500 13px "JetBrains Mono";color:var(--teal-ink);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+    h2{font-family:Mangrovex;font-size:32px;margin:0;letter-spacing:-.01em}
+    h2 small{display:block;font:500 13px Mangrovex;color:var(--teal-ink);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
     .sec-head p{margin:6px 0 0;color:var(--muted);max-width:620px}
 
     /* toolbar */
     .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
-    .chip{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:99px;font:500 13px Inter;transition:.15s}
+    .chip{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:99px;font:500 13px Mangrovex;transition:.15s}
     .chip:hover{color:var(--text);border-color:var(--teal)}
     .chip.on{background:var(--text);color:#fff;border-color:var(--text)}
-    .chip .n{opacity:.7;margin-left:4px;font-family:"JetBrains Mono";font-size:12px}
+    .chip .n{opacity:.7;margin-left:4px;font-family:Mangrovex;font-size:12px}
     .search{margin-left:auto;position:relative}
-    .search input{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 14px 10px 36px;font:14px Inter;width:240px;outline:none}
+    .search input{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:10px 14px 10px 36px;font:14px Mangrovex;width:240px;outline:none}
     .search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
     .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;color:var(--muted)}
 
@@ -94,17 +92,20 @@
     .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
     .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--soft);border:1px solid var(--line)}
     .ico img{width:100%;height:100%;object-fit:contain;padding:4px}
-    .ico.monogram{font:700 14px "Space Grotesk",sans-serif;color:var(--teal-ink)}
+    .card.manex-bot h3, .manex-bot .robot-name{font-family:Mangrovex,sans-serif;font-weight:800}
+    .manex-bot .ico{width:72px;height:80px;background:transparent;border:0;flex-shrink:0}
+    .manex-bot .ico img{padding:0;min-height:0}
+    .ico.monogram{font:700 14px Mangrovex,sans-serif;color:var(--teal-ink)}
     .badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-    .badge{font:500 11px "JetBrains Mono";padding:4px 8px;border-radius:7px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;background:#fff}
+    .badge{font:500 11px Mangrovex;padding:4px 8px;border-radius:7px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;background:#fff}
     .badge.pub{color:var(--ok);border-color:rgba(30,138,90,.3);background:rgba(30,138,90,.06)}
     .badge.new{color:#fff;background:var(--teal);border-color:var(--teal)}
     .badge.priv{color:#9A5412;border-color:rgba(154,84,18,.28);background:rgba(154,84,18,.06)}
     .st{display:inline-flex;align-items:center;gap:6px}
     .st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
     .st.prod{color:var(--ok)} .st.wip{color:var(--wip)} .st.plan{color:var(--plan)} .st.arch{color:var(--arch)}
-    .card h3{font:600 20px "Space Grotesk";margin:0 0 4px}
-    .card .code{font:12px "JetBrains Mono";color:var(--teal-ink);margin-bottom:10px;word-break:break-word}
+    .card h3{font:600 20px Mangrovex;margin:0 0 4px}
+    .card .code{font:12px Mangrovex;color:var(--teal-ink);margin-bottom:10px;word-break:break-word}
     .card p{color:var(--muted);font-size:14.5px;margin:0 0 14px}
     .card ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:13.5px}
     .card ul li{margin:3px 0}
@@ -114,7 +115,7 @@
     .links a{text-decoration:none;color:var(--teal-ink)}
     .links a:hover{text-decoration:underline}
     .links .locked{color:var(--muted);font-weight:500}
-    .links .meta{margin-left:auto;color:var(--muted);font:500 12px "JetBrains Mono"}
+    .links .meta{margin-left:auto;color:var(--muted);font:500 12px Mangrovex}
     .empty{display:none;text-align:center;color:var(--muted);padding:40px;border:1px dashed var(--line);border-radius:var(--radius)}
 
     /* libros */
@@ -133,7 +134,7 @@
     .archive{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
     .arch-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;text-decoration:none;transition:.15s}
     a.arch-item:hover{border-color:var(--teal);color:var(--teal-ink)}
-    .arch-item small{color:var(--muted);font:11px "JetBrains Mono"}
+    .arch-item small{color:var(--muted);font:11px Mangrovex}
 
     /* contact */
     .contact{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
@@ -219,11 +220,11 @@
       </div>
     </div>
     <div class="grid">
-      <article class="card featured" id="iniciativa-manex-bot">
-        <div class="card-top"><div class="ico monogram" aria-hidden="true">MB</div></div>
+      <article class="card featured manex-bot" id="iniciativa-manex-bot">
+        <div class="card-top"><div class="ico"><img src="assets/projects/manex-bot.webp" alt=""></div></div>
         <h3>manex-bot 9369</h3>
         <p>Manexware diseña un asistente robótico de escritorio. La bitácora reúne las primeras formas del personaje, el prototipo geométrico y los planes para conectarlo con Odoo.</p>
-        <div class="links" style="margin-top:auto"><a href="https://mangrovex.github.io/manex-bot/">Explorar manex-bot 9369 →</a></div>
+        <div class="links" style="margin-top:auto"><a href="https://mangrovex.github.io/manex-bot/">Explorar <span class="robot-name">manex-bot 9369</span> →</a></div>
       </article>
       <article class="card featured" id="iniciativa-kintsugi">
         <div class="card-top"><div class="ico monogram" aria-hidden="true">Kt</div></div>
@@ -376,7 +377,7 @@ function card(p){
   const bullets = p.bullets && p.bullets.length ? `<ul>${p.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>` : "";
   const links = (p.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
   const meta = [p.pushed_at ? `⟳ ${ago(p.pushed_at)}` : "", p.stars ? `★ ${p.stars}` : ""].filter(Boolean).join(" · ");
-  return `<article class="card${p.featured?" featured":""}">
+  return `<article class="card${p.featured?" featured":""}${p.repo_name==="manex-bot"?" manex-bot":""}">
     <div class="card-top">${icon}<div class="badges"><span class="badge pub">Público</span><span class="badge st ${esc(p.st)}">${esc(ST[p.st]||p.st)}</span></div></div>
     <h3>${esc(p.name)}</h3><div class="code">${esc(p.code)}</div><p>${esc(p.desc || "Sin descripción disponible.")}</p>${bullets}
     <div class="tags">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>

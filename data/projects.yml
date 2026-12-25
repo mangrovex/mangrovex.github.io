@@ -1,6 +1,7 @@
 # Presentación de proyectos públicos e iconos.
 # Los repositorios privados se generan solo con nombre y descripción.
 project_icons:
+  manex-bot: assets/projects/manex-bot.webp
   chaskidoo: assets/projects/chaskidoo.svg
   crm-lead-routing: assets/projects/crm-lead-routing.png
   HADWIN: assets/projects/HADWIN.png

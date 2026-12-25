@@ -583,7 +583,7 @@
       "vis": "public",
       "repo_name": "manex-bot",
       "desc": "Bitácora del asistente robótico de escritorio de Manexware. Documenta el diseño mecánico y los planes de interacción por voz e integración con Odoo.",
-      "icon_url": "",
+      "icon_url": "assets/projects/manex-bot.webp",
       "st": "wip",
       "cat": [
         "odoo",
