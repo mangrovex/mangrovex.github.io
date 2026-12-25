@@ -578,23 +578,32 @@
       "vis": "private"
     },
     {
-      "name": "manex-bot",
+      "name": "manex-bot 9369",
       "code": "mangrovex/manex-bot",
       "vis": "public",
       "repo_name": "manex-bot",
-      "desc": "",
+      "desc": "Bitácora del asistente robótico de escritorio de Manexware. Documenta el diseño mecánico y los planes de interacción por voz e integración con Odoo.",
       "icon_url": "",
-      "st": "repo",
-      "cat": [],
-      "featured": false,
+      "st": "wip",
+      "cat": [
+        "odoo",
+        "integ"
+      ],
+      "featured": true,
       "bullets": [],
       "tags": [
-        "MDX"
+        "Robótica",
+        "IA",
+        "Odoo"
       ],
       "links": [
         {
           "label": "Repositorio",
           "url": "https://github.com/mangrovex/manex-bot"
+        },
+        {
+          "label": "Ver bitácora",
+          "url": "https://mangrovex.github.io/manex-bot/"
         }
       ],
       "pushed_at": "2026-12-25T14:37:20Z",
