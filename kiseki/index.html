@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiseki · Seguimiento GPS con Traccar y Odoo 20 | Mangrovex</title>
-<meta name="description" content="Kiseki conecta Traccar con Flota de Odoo 20 Community. Consulta posiciones GPS, resúmenes de recorridos y alertas de velocidad por vehículo.">
+<meta name="description" content="Kiseki conecta Traccar con Flota de Odoo 20 Community. Reproduce recorridos y gestiona geocercas, alertas de velocidad, webhooks y odómetro automático en Odoo 20.">
 <meta name="theme-color" content="#f8f8f2">
 <link rel="canonical" href="https://mangrovex.github.io/kiseki/">
 <link rel="icon" href="icon.svg">
@@ -14,15 +14,15 @@
 <body>
 <header class="wrap">
   <a class="logo" href="#inicio"><img src="icon.svg" width="38" height="38" alt="">Kiseki</a>
-  <nav><a href="#integracion">Integración</a><a href="#capturas">Capturas</a><a href="#prueba">Prueba técnica</a><a class="back" href="/#iniciativas">Mangrovex ↗</a></nav>
+  <nav><a href="#integracion">Integración</a><a href="#novedades">Novedades</a><a href="#capturas">Capturas</a><a href="#prueba">Prueba técnica</a><a class="back" href="/#iniciativas">Mangrovex ↗</a></nav>
 </header>
 <main id="inicio">
   <section class="hero wrap">
     <div>
       <div class="label">Traccar &nbsp; × &nbsp; Odoo 20 Community</div>
       <h1>Tu flota,<br>punto por<br>punto<span>.</span></h1>
-      <p>Kiseki lleva las posiciones GPS de Traccar a Odoo. En Flota puedes consultar la última señal de cada vehículo, revisar recorridos y detectar excesos de velocidad.</p>
-      <a class="cta" href="#capturas">Ver capturas reales <span>↓</span></a>
+      <p>Kiseki lleva las posiciones GPS de Traccar a Odoo. Reproduce recorridos, consulta las entradas y salidas de cada zona y actualiza el odómetro desde Flota.</p>
+      <a class="cta" href="#novedades">Ver capturas reales <span>↓</span></a>
     </div>
     <figure>
       <div class="map">
@@ -74,9 +74,90 @@
       <h2>Del GPS al historial de Flota</h2>
       <div class="steps">
         <article><b>01</b><h3>Vincula el vehículo</h3><p>Configura una conexión HTTPS por compañía. Introduce el identificador del GPS en la ficha del vehículo y Kiseki busca o crea el dispositivo en Traccar.</p></article>
-        <article><b>02</b><h3>Sincroniza posiciones</h3><p>Importa un intervalo a mano o activa la tarea programada. Cada cuatro minutos consulta los últimos diez y omite las posiciones que ya guardó.</p></article>
+        <article><b>02</b><h3>Sincroniza posiciones</h3><p>Recibe posiciones por webhook, importa un intervalo o activa la consulta automática cada cuatro minutos. Los tres métodos comparten el mismo historial y evitan duplicados.</p></article>
         <article><b>03</b><h3>Consulta el recorrido</h3><p>Elige un vehículo y un período. Revisa la distancia reportada y la velocidad media y máxima. Abre un punto en OpenStreetMap o calcula una ruta entre los extremos en Google Maps.</p></article>
       </div>
+    </div>
+  </section>
+  <section class="wrap gallery" id="novedades" aria-labelledby="features-title">
+    <div class="label">Kiseki 20.0.1.2.0 · Odoo 20 Community</div>
+    <h2 id="features-title">Nueve señales, cuatro cruces</h2>
+    <p>Seguimos al vehículo de prueba KSK-020 por dos geocercas. Estas capturas reales de Odoo muestran cómo se registraron las posiciones simuladas y el kilometraje.</p>
+    <div class="choices" role="group" aria-label="Capturas de las nuevas funciones" hidden>
+      <button type="button" aria-controls="route" aria-pressed="true">Reproducción</button>
+      <button type="button" aria-controls="zones" aria-pressed="false">Geocercas</button>
+      <button type="button" aria-controls="events" aria-pressed="false">Cruces</button>
+      <button type="button" aria-controls="hook" aria-pressed="false">Webhook</button>
+      <button type="button" aria-controls="calibration" aria-pressed="false">Calibración</button>
+      <button type="button" aria-controls="mileage" aria-pressed="false">Odómetro</button>
+    </div>
+    <div aria-live="polite">
+      <article class="capture" id="route">
+        <a href="capturas/route.png" target="_blank" rel="noopener" aria-label="Ampliar captura de reproducción en otra pestaña">
+          <img loading="lazy" src="capturas/route.png" width="1360" height="760" alt="Trazado de nueve puntos y dos zonas circulares con el marcador en Patio Central.">
+        </a>
+        <div>
+          <small>01 / 06 · Odoo 20 · Flota</small>
+          <h3>El recorrido, posición a posición</h3>
+          <p>El marcador naranja indica la sexta señal. El vehículo acaba de entrar en Patio Central. Puedes pausar, mover el selector o reproducir a 1×, 2× y 4×. El trazado se dibuja en Odoo sin enviar ubicaciones a mapas externos.</p>
+          <a href="capturas/route.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="zones">
+        <a href="capturas/zones.png" target="_blank" rel="noopener" aria-label="Ampliar captura de geocercas en otra pestaña">
+          <img loading="lazy" src="capturas/zones.png" width="1260" height="340" alt="Lista de geocercas circulares de Kiseki Demo con centro y radio en metros.">
+        </a>
+        <div>
+          <small>02 / 06 · Odoo 20 · Flota</small>
+          <h3>Dos zonas de trabajo</h3>
+          <p>Definimos Terminal Norte con un radio de 135 metros y Patio Central con 155. El administrador de Flota configura el centro y el radio de cada geocerca por compañía.</p>
+          <a href="capturas/zones.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="events">
+        <a href="capturas/events.png" target="_blank" rel="noopener" aria-label="Ampliar captura de cruces en otra pestaña">
+          <img loading="lazy" src="capturas/events.png" width="1260" height="410" alt="Cuatro cruces de KSK-020 en las dos geocercas de prueba.">
+        </a>
+        <div>
+          <small>03 / 06 · Odoo 20 · Flota</small>
+          <h3>Dos entradas y dos salidas</h3>
+          <p>Kiseki compara posiciones consecutivas. El historial indica la hora, el vehículo, el conductor y la zona de cada cruce. Las cuatro filas del ejemplo proceden del webhook.</p>
+          <a href="capturas/events.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="hook">
+        <a href="capturas/hook.png" target="_blank" rel="noopener" aria-label="Ampliar captura de webhook en otra pestaña">
+          <img loading="lazy" src="capturas/hook.png" width="1280" height="750" alt="Conexión de prueba con el webhook habilitado, clave oculta y nueve posiciones aceptadas.">
+        </a>
+        <div>
+          <small>04 / 06 · Odoo 20 · Flota</small>
+          <h3>Nueve posiciones recibidas</h3>
+          <p>Desde Chrome simulamos los envíos JSON de Traccar al receptor de Odoo. La clave incorrecta se rechazó y repetir la última posición no aumentó el contador.</p>
+          <a href="capturas/hook.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="calibration">
+        <a href="capturas/calibration.png" target="_blank" rel="noopener" aria-label="Ampliar captura de calibración en otra pestaña">
+          <img loading="lazy" src="capturas/calibration.png" width="1280" height="750" alt="Configuración del odómetro GPS con un ajuste de 12 000 kilómetros.">
+        </a>
+        <div>
+          <small>05 / 06 · Odoo 20 · Flota</small>
+          <h3>Ajuste por vehículo</h3>
+          <p>La actualización automática viene desactivada. Para esta prueba sumamos un ajuste de 12 000 km a la distancia acumulada que reportó el GPS. Kiseki también admite millas.</p>
+          <a href="capturas/calibration.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="mileage">
+        <a href="capturas/mileage.png" target="_blank" rel="noopener" aria-label="Ampliar captura de odómetro en otra pestaña">
+          <img loading="lazy" src="capturas/mileage.png" width="1260" height="590" alt="Nueve lecturas del odómetro de KSK-020 en incrementos de 160 metros.">
+        </a>
+        <div>
+          <small>06 / 06 · Odoo 20 · Flota</small>
+          <h3>Un historial de lecturas crecientes</h3>
+          <p>El odómetro de Flota pasó de 12 250,00 a 12 251,28 km. Cada nueva lectura superó a la anterior. El reenvío de la última señal no creó una décima lectura.</p>
+          <a href="capturas/mileage.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
     </div>
   </section>
   <section class="wrap gallery" id="capturas" aria-labelledby="gallery-title">
@@ -191,17 +272,18 @@ buttons.forEach((button,i) => button.addEventListener('click', () => {
   document.getElementById('battery').textContent = (90-i) + ' %';
   buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
 }));
-const choices = document.querySelector('.choices');
-const views = choices.querySelectorAll('button');
-function selectView(selected) {
-  views.forEach(view => {
-    view.setAttribute('aria-pressed', String(view === selected));
-    document.getElementById(view.getAttribute('aria-controls')).hidden = view !== selected;
-  });
-}
-views.forEach(view => view.addEventListener('click', () => selectView(view)));
-selectView(views[0]);
-choices.hidden = false;
+document.querySelectorAll('.choices').forEach(choices => {
+  const views = choices.querySelectorAll('button');
+  function selectView(selected) {
+    views.forEach(view => {
+      view.setAttribute('aria-pressed', String(view === selected));
+      document.getElementById(view.getAttribute('aria-controls')).hidden = view !== selected;
+    });
+  }
+  views.forEach(view => view.addEventListener('click', () => selectView(view)));
+  selectView(views[0]);
+  choices.hidden = false;
+});
 </script>
 </body>
 </html>
