@@ -1,45 +1,166 @@
 <!doctype html>
 <html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MUN · APIs para Odoo 20 | mangrovex</title>
-<meta name="description" content="Conecta aplicaciones a Odoo 20 con JSON:API y GraphQL. Explora dos consultas de ejemplo y sus respuestas.">
+<title>MUN · Contratos de lectura para Odoo 20 | mangrovex</title>
+<meta name="description" content="Publica datos de Odoo 20 con contratos versionados por usuario y empresa. Explora REST, JSON:API, GraphQL y JSON-2 con ejemplos interactivos de MUN.">
+<meta name="theme-color" content="#103e37">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#113e36;font:17px/1.55 system-ui,sans-serif}main,header,footer{width:min(1170px,90%);margin:auto}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:15px}header,footer{padding:25px 0;border-bottom:1px solid #bbcac1}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}header a{font-weight:750;text-decoration:none}small,button,.tag{font:600 13px ui-monospace,monospace;letter-spacing:.04em}.hero{padding:clamp(48px,8vw,120px) 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}h1{font-size:clamp(90px,13vw,170px);letter-spacing:-.09em;margin:0 0 26px -.06em;line-height:.95}h2{font-size:clamp(30px,3.3vw,46px);letter-spacing:-.05em;line-height:1.08;margin:0}p{max-width:46ch}article{background:#103e37;color:#fff;padding:clamp(18px,3vw,34px);border-radius:22px;min-width:0;box-shadow:0 14px 0 #cbdfbb}button{border:1px solid #73998e;background:none;color:white;padding:12px 18px;border-radius:30px;cursor:pointer}button[aria-pressed=true]{background:#dafa85;color:#103e37;border-color:transparent}pre{font:15px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;color:#dafa85}article section{border-top:1px solid #487168;margin-top:23px;padding-top:20px}article small{color:#bfdbd0}#req{min-height:82px}#res{min-height:155px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding-bottom:65px}.grid section,footer{border-top:1px solid #bbcac1;padding-top:22px}h3{margin:10px 0 0;font-size:23px;letter-spacing:-.04em}footer{border-bottom:none;font-size:14px}.mark{display:inline-block;width:20px;height:16px;background:repeating-linear-gradient(90deg,#177c61 0 4px,transparent 4px 7px);transform:skewX(-20deg);margin-right:7px}
-@media(max-width:800px){.hero,.grid{grid-template-columns:1fr;gap:32px}article{max-width:100%}.grid{padding-bottom:32px}footer{flex-wrap:wrap}}
+:root{--ink:#103e37;--paper:#f6f6ef;--line:#becfc3;--lime:#d6fa89;--green:#17664f;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1180px,90%);margin:auto}
+a{color:inherit;text-underline-offset:5px}
+a:focus-visible,button:focus-visible{outline:3px solid #f39842;outline-offset:3px}
+header,footer,.row,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header,footer{padding:23px 0;font-size:15px}
+header{border-bottom:1px solid var(--line)}
+header a,.actions a{text-decoration:none;font-weight:600}
+header a:hover,.actions a:hover{text-decoration:underline}
+header .brand{font-size:20px;letter-spacing:-.8px;font-weight:780}
+.mark{display:inline-block;width:20px;height:16px;background:repeating-linear-gradient(90deg,#177c61 0 4px,transparent 4px 7px);transform:skewX(-20deg);margin-right:8px}
+nav{gap:32px}
+.hero{display:grid;grid-template-columns: .93fr 1.07fr;gap:6%;align-items:center;padding:clamp(54px,6vw,96px) 0 88px}
+.tag,small{font:650 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:11px;color:var(--green)}
+.tag:before{content:"";width:23px;border-top:2px solid}
+h1,h2,h3,p{margin:0}
+h1{display:flex;align-items:center;font-size:clamp(98px,10vw,148px);line-height:.98;letter-spacing:-.09em;margin:12px 0 26px -.064em}
+h1 svg{width:.76em;height:.76em;margin-left:.19em;color:#26916b}
+h2{font-size:clamp(32px,3.1vw,45px);letter-spacing:-.052em;line-height:1.08;text-wrap:balance}
+p{margin-top:16px;color:#385950}
+.actions{justify-content:flex-start;margin-top:30px;font-size:15px;flex-wrap:wrap}
+.primary{background:var(--ink);color:white;padding:13px 21px;border-radius:30px}
+.primary span{margin-left:14px;color:var(--lime)}
+.demo{min-width:0;border-radius:22px;color:#fff;background:var(--ink);box-shadow:0 11px 0 #c6e5b6;padding:clamp(20px,2.3vw,34px)}
+.demo small{color:#bfdbd0}
+.demo .row{flex-wrap:wrap;gap:6px}
+.demo .row code{color:var(--lime);font-size:14px}
+.tabs{display:flex;gap:5px;margin:20px 0}
+button{background:none;color:inherit;border:1px solid #60897c;border-radius:24px;font:600 14px var(--mono);cursor:pointer;padding:10px 14px}
+button:hover{border-color:var(--lime)}
+button[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.demo section{border-top:1px solid #477269;padding-top:14px}
+pre,code{font-family:var(--mono);overflow-wrap:anywhere}
+pre{font-size:14px;white-space:pre-wrap;margin:9px 0 12px;line-height:1.5}
+#req{min-height:76px}
+#res{color:var(--lime);min-height:147px}
+.demo p{font-size:14px;color:#d4e8dc;margin-top:4px}
+.block,footer{border-top:1px solid var(--line)}
+.block{padding:56px 0 66px}
+.block h2{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.card{padding:27px;border:1px solid var(--line);border-radius:17px;min-width:0}
+.card:first-child{background:#e5f1de;border-color:#e5f1de}
+.card small{color:var(--green)}
+h3{font-size:23px;letter-spacing:-.04em;line-height:1.2;margin-top:16px}
+.card p,details p{font-size:16px}
+.card code{font-size:19px}
+.guide{display:grid;grid-template-columns:2fr 3fr;gap:8%}
+.guide p{max-width:50ch}
+details{border-bottom:1px solid var(--line);padding:17px 0}
+details:first-child{padding-top:0}
+summary{list-style:none;cursor:pointer;font-size:19px;font-weight:650;letter-spacing:-.03em;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--green)}
+details[open] summary:after{content:'−'}
+details code{font-size:.9em}
+footer{flex-wrap:wrap}
+@media(max-width:1030px){button{font-size:13px;padding:10px}.hero{gap:4%}.card{padding:20px}.grid{gap:12px}}
+@media(max-width:860px){.hero,.grid,.guide{grid-template-columns:1fr;gap:36px}.hero{padding:48px 0 64px}.grid{gap:16px}.block{padding:42px 0}.intro p{max-width:48ch}nav{gap:18px}.demo{padding:24px}.tabs{gap:8px}#req,#res{min-height:0}pre{margin-bottom:18px}.guide>div{min-width:0}}
+@media(max-width:520px){body{font-size:16px}header{padding:18px 0}header .brand{font-size:17px}nav{font-size:13px;gap:14px}nav a:first-child{display:none}.tabs{display:grid;grid-template-columns:1fr 1fr}.demo{padding:19px}pre{font-size:13px}.actions{gap:15px;font-size:14px}.primary{padding:12px 16px}.primary span{margin-left:5px}small,.tag{font-size:11px}footer{font-size:13px}h1{font-size:24vw}}
 </style>
-<header><a href="/"><span class="mark"></span>mangrovex</a><small>ODOO 20 / API</small></header>
+</head>
+<body>
+<header><a class="brand" href="/"><span class="mark"></span>mangrovex</a>
+<nav aria-label="Secciones"><a href="#ejemplos">Ejemplos</a><a href="#arquitectura">Arquitectura</a><a href="#guia">Guía</a></nav></header>
 <main>
 <div class="hero">
-<div><h1>MUN</h1><h2>Conecta tus aplicaciones con Odoo 20.</h2>
-<p>Consulta un contacto por su identificador con JSON:API o elige los campos que necesitas con GraphQL.</p>
-<a href="#modulos">Explorar los 13 módulos ↓</a></div>
-<article aria-label="Ejemplos de consultas">
-<div class="bar"><div><button aria-pressed="true">JSON:API</button> <button aria-pressed="false">GraphQL</button></div></div>
-<div aria-live="polite">
-<section><small>SOLICITUD DE EJEMPLO</small><pre id="req">GET /contactos/res.partner/42
-Accept: application/vnd.api+json</pre></section>
-<section><small>RESPUESTA ILUSTRATIVA</small><pre id="res">{
-  "data": [{
-    "type": "res.partner",
-    "id": "42",
-    "attributes": { "name": "Ana Sol" }
-  }]
-}</pre></section></div>
-</article></div>
-<div class="grid" id="modulos">
-<section><small>01 / PROTOCOLOS</small><h3>JSON:API y GraphQL</h3><p>Define la ruta de cada API y el formato que utilizará la aplicación cliente.</p></section>
-<section><small>02 / IDENTIDAD</small><h3>Autenticación</h3><p>Elige entre claves de API, OAuth 2.0, autenticación básica y credenciales de usuario.</p></section>
-<section><small>03 / OPERACIÓN</small><h3>Permisos y registros</h3><p>Configura el acceso a los modelos, selecciona los orígenes permitidos y revisa los registros de actividad.</p></section>
-</div></main>
+<div class="intro">
+<div class="tag">Odoo 20 · En revisión</div>
+<h1>MUN<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+<defs><path id="leaf" d="M5 94C4 39 36 5 95 6C95 61 59 95 5 94Z"/></defs>
+<use href="#leaf" fill="#d6fa89"/><use href="#leaf" transform="rotate(9 50 50)"/><use href="#leaf" transform="rotate(18 50 50)"/><use href="#leaf" transform="rotate(27 50 50)"/><use href="#leaf" transform="rotate(36 50 50)"/><use href="#leaf" transform="rotate(45 50 50)"/></svg></h1>
+<h2>Decide qué datos de Odoo puede leer cada aplicación.</h2>
+<p>Publica un contrato por usuario y empresa. Elige los campos, fija la cuota por minuto y conserva la misma ruta mientras tus clientes usen esa versión.</p>
+<div class="actions"><a class="primary" href="#arquitectura">Ver arquitectura <span>↓</span></a><a href="#guia">Guía de integración</a></div>
+</div>
+<article class="demo" id="ejemplos" aria-label="Ejemplos interactivos de integración">
+<div class="row"><small>Contrato de ejemplo</small><code>countries / v1</code></div>
+<div class="tabs" role="group" aria-label="Formato de consulta">
+<button aria-pressed="true">REST</button><button aria-pressed="false">JSON:API</button><button aria-pressed="false">GraphQL</button><button aria-pressed="false">JSON-2</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<section><div class="row"><small>Solicitud</small><small id="scope">Ámbito mun</small></div>
+<pre id="req">GET /mun/v1/countries?after=0
+Authorization: Bearer $MUN_KEY</pre></section>
+<section><small>Respuesta ilustrativa</small>
+<pre id="res">{
+  "items": [
+    {"id": 42, "name": "Ecuador", "code": "EC"}
+  ],
+  "next": 42
+}</pre></section>
+<p id="hint">Usa el valor de next como after para leer la siguiente página.</p>
+</div>
+</article>
+</div>
+<section class="block" id="arquitectura">
+<div class="tag">Arquitectura</div><h2>Tres módulos sobre Odoo 20</h2>
+<div class="grid">
+<article class="card"><small>01 / Base</small><h3><code>mun_core</code></h3><p>Define las versiones y consulta los registros con los permisos del usuario en Odoo. Ofrece JSON-2 y registra el consumo por contrato.</p></article>
+<article class="card"><small>02 / Acceso externo</small><h3><code>mun_gateway</code></h3><p>Añade el portal de integración, el catálogo y las rutas REST y JSON:API. Usa claves nativas de Odoo con el ámbito <code>mun</code>.</p></article>
+<article class="card"><small>03 / Opcional</small><h3><code>mun_graphql</code></h3><p>Amplía la pasarela con GraphQL. Cada cliente puede elegir un subconjunto de los campos publicados en su contrato de lectura.</p></article>
+</div>
+</section>
+<section class="block guide" id="guia">
+<div><div class="tag">Guía de integración</div><h2>Del contrato a la primera consulta</h2>
+<p>Esta versión admite lecturas de contactos, países y monedas. Los ejemplos usan datos simulados y las rutas corresponden a tu servidor Odoo.</p></div>
+<div>
+<details open><summary>01 · Publica una versión</summary><p>En <strong>MUN → Contracts</strong>, crea el contrato <code>countries</code> para un usuario y una empresa. Elige países, los campos <code>name,code</code> y una página de 1 a 200 filas. El identificador se incluye automáticamente.</p><p>Al publicar se fija la versión. Duplica el contrato para crear el siguiente borrador. Al retirar una versión se detienen sus lecturas y se conserva su historial.</p></details>
+<details><summary>02 · Elige el ámbito de la clave</summary><p>Para aplicaciones externas, genera en Odoo una clave de ámbito <code>mun</code> con vencimiento. Usa HTTPS y envíala como token Bearer. MUN no almacena las claves.</p><p>Reserva el ámbito <code>rpc</code> para clientes internos de confianza. Una clave RPC también permite llamar a otros métodos de Odoo según los permisos del usuario. Las consultas de MUN actualizan contadores y requieren una transacción con escritura.</p></details>
+<details><summary>03 · Descubre las rutas y consulta</summary><p>Abre <code>/mun</code> con tu sesión de Odoo o consulta <code>GET /mun/catalog</code> con una clave <code>mun</code>. Verás los contratos publicados para tu usuario y empresa. En JSON-2, usa <code>POST /json/2/mun.contract/catalog</code> con <code>{}</code>.</p><p>Los resultados se ordenan por identificador. Cuando el cursor sea <code>null</code>, habrás leído la última página.</p></details>
+<details><summary>04 · Revisa el consumo</summary><p>Las claves y los formatos comparten una cuota por versión y minuto UTC. Si recibes <code>429</code>, espera al siguiente minuto. <code>401</code> indica que debes revisar la credencial y su ámbito.</p><p>En <strong>MUN → Consumption</strong>, compara las lecturas por día y protocolo, las filas devueltas y la latencia media. El historial guarda metadatos de consultas completadas sin copiar las respuestas.</p></details>
+</div>
+</section>
+</main>
 <footer><span>MUN · mangrovex</span><a href="/">Todos los proyectos ↗</a></footer>
 <script>
-const buttons=document.querySelectorAll('button');
-const req=document.querySelector('#req'),res=document.querySelector('#res');
-const examples=[[req.textContent,res.textContent],['POST /consulta\nContent-Type: application/json\n\n{"query":"{ ResPartner(id: 42) { name } }"}',JSON.stringify({data:{ResPartner:[{name:'Ana Sol'}]}},null,2)]];
-buttons.forEach((b,i)=>b.onclick=()=>{
- buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
- [req.textContent,res.textContent]=examples[i];
-});
+const examples=[
+  ['mun', 'GET /mun/v1/countries?after=0', '', document.querySelector('#res').textContent,document.querySelector('#hint').textContent],
+  ['mun','GET /mun/v1/countries?after=0','Accept: application/vnd.api+json',
+`{
+  "data": [{
+    "type": "countries", "id": "42",
+    "attributes": {"name": "Ecuador", "code": "EC"}
+  }],
+  "links": {"next": "/mun/v1/countries?after=42"}
+}`,'Sigue el enlace de links.next con la misma cabecera Accept.'],
+  ['mun','POST /mun/v1/countries/graphql','Content-Type: application/json\n\n{"query":"{ items { code } next }","after":0}',
+`{
+  "data": {
+    "items": [{"code": "EC"}],
+    "next": 42
+  }
+}`,'GraphQL permite elegir campos publicados. Revisa también errors aunque la respuesta sea 200.'],
+  ['rpc','POST /json/2/mun.contract/read_page','Content-Type: application/json\n\n{"slug":"countries","version":1,"after":0}',
+`{
+  "items": [
+    {"id": 42, "name": "Ecuador", "code": "EC"}
+  ],
+  "next": 42
+}`,'Para clientes internos de confianza con acceso a la API general de Odoo.']
+];
+const buttons=document.querySelectorAll('.tabs button');
+buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+  const [scope,path,body,response,hint]=examples[index];
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  document.querySelector('#scope').textContent='Ámbito '+scope;
+  document.querySelector('#req').textContent=[path,'Authorization: Bearer $'+scope.toUpperCase()+'_KEY',body].filter(Boolean).join('\n');
+  document.querySelector('#res').textContent=response;
+  document.querySelector('#hint').textContent=hint;
+}));
 </script>
+</body>
 </html>
