@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 236">
+  <defs>
+    <linearGradient id="paper"><stop stop-color="#0a3833"/><stop offset=".22" stop-color="#246355"/><stop offset="1" stop-color="#0d433b"/></linearGradient>
+    <path id="leaf" d="M0 0Q-4-42 57-39Q48 4 0 0" fill="#377457"/>
+    <g id="bean"><ellipse rx="14" ry="9" fill="#733f31"/><path d="M-12 0C0-7 0 7 12 0" stroke="#321f1b" stroke-width="2" fill="none"/></g>
+  </defs>
+  <ellipse cx="161" cy="214" rx="108" ry="9" fill="#873f20" opacity=".18"/>
+  <use href="#leaf" transform="translate(205 173) rotate(-23) scale(1.5)"/>
+  <use href="#leaf" transform="translate(202 176) rotate(13) scale(1.4)"/>
+  <path d="M207 171l48-73m-46 75 65-25" stroke="#acc07a" stroke-width="2"/>
+  <g transform="rotate(-7 152 122)">
+    <path d="M95 20h124l-5 26 15 158-26 11H79L99 47z" fill="#092f2a"/>
+    <path d="M95 20h124l-9 26-7 146 5 23H79L99 47z" fill="url(#paper)"/>
+    <path d="M96 28h120M97 34h117M99 46h111M82 205h123" stroke="#578271" stroke-width="2"/>
+    <path d="M108 66h91l-6 116H96z" fill="#ffeabc"/>
+    <circle cx="149" cy="136" r="26" fill="#ff7947"/>
+    <path d="M99 150l38-23 29 20 29-18-2 53H96z" fill="#749768"/>
+    <path d="M97 165q38-32 97-12l-1 29H96z" fill="#13493f"/>
+    <g fill="#103e36" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">
+      <text x="152" y="90" font-size="19">SIERRA</text>
+      <text x="152" y="104" font-size="8" letter-spacing="2">ECUADOR</text>
+      <text x="146" y="174" font-size="10" fill="#fff3cb">250 g</text>
+    </g>
+  </g>
+  <use href="#bean" transform="translate(225 207) rotate(22)"/>
+  <use href="#bean" transform="translate(256 199) rotate(-46)"/>
+  <use href="#bean" transform="translate(48 192) rotate(32)"/>
+  <use href="#bean" transform="translate(65 212) rotate(-15)"/>
+</svg>
