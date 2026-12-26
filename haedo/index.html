@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haedo · Gestión académica en Odoo 20 Community</title>
+<meta name="description" content="Explora cómo Haedo organiza cursos, matrículas, horas y calificaciones en Odoo 20 Community.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="../"><img src="icon.svg" alt="" width="39" height="39">Mangrovex</a><a href="#recorrido">Recorrido ↓</a></header>
+<main>
+<section class="hero">
+<div><small>GESTIÓN ACADÉMICA</small>
+<h1>Haedo</h1>
+<p>Desde la primera matrícula hasta el acta final, sigue el avance de cada curso en Odoo 20 Community.</p>
+<a class="cta" href="#recorrido">Explorar un curso <span>↓</span></a></div>
+<svg viewBox="0 0 530 490" role="img" aria-label="Un velero de papel con forma de libro abierto sobre olas, rodeado por una brújula">
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#77aca4" opacity=".22"/></pattern>
+<clipPath id="sea"><circle cx="265" cy="245" r="204"/></clipPath>
+<path id="wave" d="M0 305q32-23 64 0t64 0t64 0t64 0t64 0t64 0t64 0t64 0t64 0"/>
+</defs>
+<g fill="none" stroke="#67958f">
+<circle cx="265" cy="245" r="224" stroke-dasharray="1 7" stroke-width="9"/>
+<circle cx="265" cy="245" r="204" fill="url(#grid)"/>
+<path d="M265 5v480M25 245h480M97 77l336 336M97 413 433 77" opacity=".52"/>
+<path d="M45 278Q154 63 460 162" stroke-dasharray="5 7"/>
+</g>
+<circle cx="383" cy="156" r="43" fill="#ff966d"/>
+<g clip-path="url(#sea)" fill="none" stroke="#7ad6bc" stroke-width="2">
+<use href="#wave"/><use href="#wave" y="15"/><use href="#wave" y="30"/><use href="#wave" y="45"/><use href="#wave" y="60"/><use href="#wave" y="75"/><use href="#wave" y="90"/><use href="#wave" y="105"/><use href="#wave" y="120"/><use href="#wave" y="135"/>
+</g>
+<path fill="#f7fae7" d="m105 249 151-153v185zm170-115 137 115-137 32z"/>
+<path fill="#baf67a" d="m256 96-56 151 56 34zm19 38 48 111-48 36z"/>
+<path fill="#093b43" stroke="#093b43" stroke-width="14" d="m85 261 180 37 180-37-65 75-115 29-115-29z"/>
+<path fill="#cafa7d" d="m85 261 180 37v67l-115-29z"/><path fill="#77d8b7" d="m445 261-180 37v67l115-29z"/>
+<path fill="none" stroke="#093b43" stroke-width="3" d="m117 288 148 34 148-34m-273 25 125 30 125-30"/>
+<path fill="#cafa7d" d="m265 0-8 32 8-5 8 5zM68 151l4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/>
+</svg>
+</section>
+<section id="recorrido">
+<small>CURSO DE EJEMPLO · CARTOGRAFÍA</small>
+<h2>¿Cómo avanza un curso?</h2>
+<div class="walk">
+<div class="steps" role="group" aria-label="Etapa del curso">
+<button aria-pressed="true">01　Planificación</button>
+<button aria-pressed="false">02　Matrícula</button>
+<button aria-pressed="false">03　Horas de clase</button>
+<button aria-pressed="false">04　Evaluación</button>
+</div>
+<article aria-live="polite"><small id="stage">PLANIFICACIÓN</small><h3>16 horas previstas</h3><p>La coordinación asigna una docente al curso de Cartografía. El módulo de mapas reúne los contenidos y las horas previstas para cada tema.</p></article>
+</div>
+</section>
+</main>
+<footer><a href="../">← Mangrovex</a><a href="../assets/fonts/Mangrovex-OFL.txt">Mangrovex Typeface</a></footer>
+<script>
+const stages = [
+ [document.querySelector('h3').textContent,document.querySelector('article p').textContent],
+ ['Una lista de estudiantes','La secretaría selecciona a quienes cursarán Cartografía. Cuando comienza el curso, cada ficha de estudiante muestra la matrícula activa.'],
+ ['4 de 16 horas','La docente registra cuatro horas de lectura de mapas. El informe de avance muestra un 25 % de ejecución y doce horas pendientes.'],
+ ['17 sobre 20','La docente registra la nota de un estudiante y la envía a revisión. Una vez aprobada, la calificación figura en el acta del curso.']
+];
+const buttons=document.querySelectorAll('button');
+buttons.forEach((button,index)=>button.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+ document.querySelector('#stage').textContent=button.textContent.slice(3).toUpperCase();
+ document.querySelector('h3').textContent=stages[index][0];
+ document.querySelector('article p').textContent=stages[index][1];
+});
+</script>
+</body></html>
