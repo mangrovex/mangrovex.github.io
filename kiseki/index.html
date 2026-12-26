@@ -9,12 +9,12 @@
 <link rel="canonical" href="https://mangrovex.github.io/kiseki/">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="/assets/site-typography.css">
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 </head>
 <body>
 <header class="wrap">
   <a class="logo" href="#inicio"><img src="icon.svg" width="38" height="38" alt="">Kiseki</a>
-  <nav><a href="#integracion">Integración</a><a href="#webhooks">Webhooks</a><a href="#capturas">Capturas</a><a href="webhooks/">Guía Docker</a><a class="back" href="/#iniciativas">Mangrovex ↗</a></nav>
+  <nav><a href="#integracion">Integración</a><a href="#modulo">Módulo</a><a href="#webhooks">Webhooks</a><a href="#capturas">Capturas</a><a href="webhooks/">Guía Docker</a><a class="back" href="/#iniciativas">Mangrovex ↗</a></nav>
 </header>
 <main id="inicio">
   <section class="hero wrap">
@@ -24,6 +24,7 @@
       <p>Kiseki recibe automáticamente en Odoo las posiciones GPS que envía Traccar. Reproduce recorridos, consulta las entradas y salidas de cada zona y actualiza el odómetro desde Flota.</p>
       <a class="cta" href="#webhooks">Ver la prueba de webhooks <span>↓</span></a>
       <a style="display:inline-block;margin-top:18px" href="webhooks/">Configurar webhooks en Docker →</a>
+      <a class="module-link" href="#modulo">Ver la ficha en Odoo 20 ↓</a>
     </div>
     <figure>
       <div class="map">
@@ -78,6 +79,54 @@
         <article><b>02</b><h3>Sincroniza posiciones</h3><p>Recibe posiciones por webhook, importa un intervalo o activa la consulta automática cada cuatro minutos. Los tres métodos comparten el mismo historial y evitan duplicados.</p></article>
         <article><b>03</b><h3>Consulta el recorrido</h3><p>Elige un vehículo y un período. Revisa la distancia reportada y la velocidad media y máxima. Abre un punto en OpenStreetMap o calcula una ruta entre los extremos en Google Maps.</p></article>
       </div>
+    </div>
+  </section>
+  <section class="wrap gallery" id="modulo" aria-labelledby="module-title">
+    <div class="label">Odoo 20 Community · Kiseki 20.0.1.2.1</div>
+    <h2 id="module-title">De la ficha de Kiseki a la guía</h2>
+    <p>Abre la guía de webhooks desde la descripción del módulo en Odoo 20. Estas capturas muestran el acceso en Chrome con datos de prueba.</p>
+    <div class="choices" role="group" aria-label="Acceso a la guía desde Odoo" hidden>
+      <button type="button" aria-controls="module-description" aria-pressed="true">Ficha del módulo</button>
+      <button type="button" aria-controls="module-receiver" aria-pressed="false">Receptor en Odoo</button>
+      <button type="button" aria-controls="module-guide" aria-pressed="false">Guía de configuración</button>
+    </div>
+    <div aria-live="polite">
+      <article class="capture" id="module-description">
+        <a href="capturas/modulo/module-description.png" target="_blank" rel="noopener" aria-label="Ampliar captura de ficha del módulo en otra pestaña">
+          <img loading="lazy" src="capturas/modulo/module-description.png" width="1420" height="940" alt="Descripción de Kiseki en Odoo 20 con el enlace a la guía encima del mapa de Traccar.">
+        </a>
+        <div>
+          <small>01 / 03 · Ficha del módulo</small>
+          <h3>Dónde está el enlace</h3>
+          <p>En Aplicaciones, busca Kiseki y abre la información del módulo. Al inicio de la descripción, bajo «De Traccar a Odoo 20 por webhook», encontrarás el enlace a la guía.</p>
+          <a href="capturas/modulo/module-description.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          <a class="cta" href="webhooks/">Abrir guía de webhooks <span>→</span></a>
+        </div>
+      </article>
+      <article class="capture" id="module-receiver">
+        <a href="capturas/modulo/module-receiver.png" target="_blank" rel="noopener" aria-label="Ampliar captura de receptor en odoo en otra pestaña">
+          <img loading="lazy" src="capturas/modulo/module-receiver.png" width="1420" height="940" alt="Ficha de Kiseki con el ejemplo de configuración del receptor, la clave oculta y nueve posiciones recibidas.">
+        </a>
+        <div>
+          <small>02 / 03 · Receptor en Odoo</small>
+          <h3>Qué debes copiar</h3>
+          <p>La descripción muestra el receptor de ejemplo. En la conexión de tu compañía, activa el webhook y copia el valor de «Endpoint path». Usa esa ruta para configurar el destino en Docker.</p>
+          <a href="capturas/modulo/module-receiver.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          <a class="cta" href="webhooks/">Abrir guía de webhooks <span>→</span></a>
+        </div>
+      </article>
+      <article class="capture" id="module-guide">
+        <a href="capturas/modulo/module-guide.png" target="_blank" rel="noopener" aria-label="Ampliar captura de guía de configuración en otra pestaña">
+          <img loading="lazy" src="capturas/modulo/module-guide.png" width="1420" height="940" alt="Guía de webhooks de Traccar a Odoo 20 abierta en Chrome desde la descripción del módulo.">
+        </a>
+        <div>
+          <small>03 / 03 · Guía de configuración</small>
+          <h3>Del enlace a la guía</h3>
+          <p>Al pulsar el enlace en Odoo se abre esta guía de siete pasos. Incluye los bloques para Docker Compose, una señal GPS de prueba y el diagnóstico de las respuestas HTTP.</p>
+          <a href="capturas/modulo/module-guide.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          <a class="cta" href="webhooks/">Abrir guía de webhooks <span>→</span></a>
+        </div>
+      </article>
     </div>
   </section>
   <section class="wrap gallery" id="webhooks" aria-labelledby="webhooks-title">
