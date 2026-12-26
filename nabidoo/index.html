@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nabidoo · Comercio móvil y reparto con Odoo 20 | Mangrovex</title>
+  <meta name="description" content="Explora cómo Nabidoo conecta la tienda móvil y el reparto con Odoo 20 Community. Prueba un pedido de café en una demostración interactiva.">
+  <meta name="theme-color" content="#faf7ee">
+  <link rel="canonical" href="https://mangrovex.github.io/nabidoo/">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="../assets/site-typography.css">
+  <link rel="stylesheet" href="site.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="logo" href="./"><img src="icon.svg" alt="" width="40" height="40">Nabidoo</a>
+    <nav><a href="#flujo">Cómo funciona</a><a href="../#iniciativas">← Mangrovex</a></nav>
+  </header>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <small>Odoo 20 Community</small>
+        <h1>Del carrito<br>a tu <em>puerta.</em></h1>
+        <p>Nabidoo conecta tu tienda móvil con Odoo para que tus clientes armen su pedido y tu equipo organice el reparto.</p>
+        <a class="cta" href="#demo">Probar un pedido <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="stage">
+        <svg class="trail" viewBox="0 0 540 580" aria-hidden="true">
+          <circle cx="270" cy="289" r="245" fill="#f5ca82"/>
+          <path d="M59 205C-58 379 410 15 508 219S3 335 41 475Q54 527 185 516" fill="none" stroke="#98532b" stroke-width="3" stroke-dasharray="8 9"/>
+          <path fill="#bb4526" d="M60 207Q32 179 32 162a28 28 0 1 1 56 0q0 17-28 45"/>
+          <circle cx="60" cy="162" r="11" fill="#faf7ee"/>
+          <g transform="translate(457 410) rotate(12)" stroke="#103e36" stroke-width="4" stroke-linejoin="round">
+            <path fill="#ff985b" d="M-39-19 0-37 39-19V24L0 43-39 24Z"/>
+            <path d="M-39-19 0 0 39-19M0 0V43" fill="none"/>
+            <path d="M-22-27 16-8V9L25 5V-12L-13-32Z" fill="#fff0cc" stroke="none"/>
+          </g>
+        </svg>
+        <section id="demo" aria-label="Simulación de pedido" tabindex="-1">
+          <div class="bar"><strong>Nabidoo</strong><span>Demo · <b id="step">1</b>/3</span></div>
+          <img src="cafe.svg" width="320" height="236" alt="Bolsa de café Sierra de Ecuador">
+          <div aria-live="polite">
+            <h2 id="title">Café Sierra</h2>
+            <p id="detail">En grano · 250 g · USD 8,50</p>
+            <div class="line">
+              <div id="quantity">
+                <button id="minus" aria-label="Quitar una bolsa" disabled>−</button>
+                <output id="units">1</output>
+                <button id="plus" aria-label="Añadir una bolsa">+</button>
+              </div>
+              <span id="summary" hidden></span>
+              <strong id="total">USD 8,50</strong>
+            </div>
+          </div>
+          <button id="next">Agregar al carrito →</button>
+          <noscript>Activa JavaScript para probar el pedido.</noscript>
+        </section>
+        <p class="note">Simulación local · Sin compras ni cobros reales</p>
+      </div>
+    </section>
+    <section id="flujo">
+      <div class="wrap">
+        <small>Cómo funciona</small>
+        <h2>Un pedido, tres momentos.</h2>
+        <div class="steps">
+          <article><span>01</span><h3>Elegir en la tienda</h3><p>El cliente busca productos desde el móvil. El equipo puede sincronizar las categorías del sitio web con las de Nabidoo.</p></article>
+          <article><span>02</span><h3>Revisar el carrito</h3><p>El cliente cambia cantidades o quita productos. Odoo actualiza las líneas del pedido según la tarifa de la tienda.</p></article>
+          <article><span>03</span><h3>Asignar el reparto</h3><p>Cuando la mercancía está lista, el equipo de despacho asigna la entrega a un repartidor desde Odoo.</p></article>
+        </div>
+        <a href="../consultoria/">Consultar sobre la integración con Odoo →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
