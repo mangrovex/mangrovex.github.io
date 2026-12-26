@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiseki · Seguimiento GPS con Traccar y Odoo 20 | Mangrovex</title>
+<meta name="description" content="Kiseki conecta Traccar con Flota de Odoo 20 Community. Explora un recorrido de ejemplo y conoce cómo consultar posiciones GPS por vehículo y conductor.">
+<meta name="theme-color" content="#f8f8f2">
+<link rel="canonical" href="https://mangrovex.github.io/kiseki/">
+<link rel="icon" href="/assets/mangrovex-icon.svg">
+<link rel="stylesheet" href="/assets/site-typography.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="#inicio"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#103f37"/><path d="M10 9v20m0-9 15-10M16 16l11 12" stroke="#fff" stroke-width="4" fill="none"/><circle cx="26" cy="9" r="4" fill="#ff743f"/></svg>Kiseki</a>
+  <nav><a href="#integracion">Integración</a><a href="#prueba">Prueba técnica</a><a class="back" href="/#iniciativas">Mangrovex ↗</a></nav>
+</header>
+<main id="inicio">
+  <section class="hero wrap">
+    <div>
+      <div class="label">Traccar &nbsp; × &nbsp; Odoo 20 Community</div>
+      <h1>Tu flota,<br>punto por<br>punto<span>.</span></h1>
+      <p>Kiseki lleva las posiciones GPS de Traccar a Odoo. Desde Flota puedes revisar dónde estuvo cada vehículo y consultar la última ubicación registrada por conductor.</p>
+      <a class="cta" href="#integracion">Cómo funciona <span>↓</span></a>
+    </div>
+    <figure>
+      <div class="map">
+        <svg viewBox="0 0 600 380" role="img" aria-label="Mapa ficticio con tres posiciones entre el depósito y el muelle">
+          <defs>
+            <pattern id="blocks" width="95" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)">
+              <rect width="95" height="72" fill="#e6e7df"/>
+              <path d="M0 0H95V72H0Z M0 35H95 M54 0V35 M27 35V72" stroke="#fffef8" fill="none" stroke-width="5"/>
+              <path d="M5 7h32v7H5zM60 19h26v10H60zM36 42h25v22H36z" fill="#dcdfd6"/>
+            </pattern>
+          </defs>
+          <rect width="600" height="380" fill="url(#blocks)"/>
+          <path fill="#c7dcc3" d="M-12 103L120 47l37 85-134 57zM323 380l-19-49 81-34 41 83zM342 0l40 86 53-23-28-63z"/>
+          <path fill="#a8d8d9" d="M537-10Q486 97 521 161T479 296Q421 336 439 392H610V-10"/>
+          <g fill="none" stroke="#fffef8" stroke-width="12">
+            <path d="M-20 335L510 110M173 400L13 26M232-20L403 380M-10 180L437-10M-20 232L189 143Q265 111 374 181T606 198"/>
+            <path d="M-5 374L492 163M343-10L490 336" stroke-width="6"/>
+          </g>
+          <g fill="#52685e" font-size="13" font-weight="650" letter-spacing="2">
+            <text x="70" y="125" transform="rotate(-23 70 125)">PARQUE</text>
+            <text x="201" y="84">CENTRO</text><text x="309" y="290">SUR</text>
+          </g>
+          <path d="M98 285L218 234L196 183L291 143L313 194L439 140L416 86" fill="none" stroke="white" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M98 285L218 234L196 183L291 143L313 194L439 140L416 86" fill="none" stroke="#e95a22" stroke-width="7" stroke-linejoin="round"/>
+          <g fill="white" stroke="#103f37" stroke-width="5"><circle cx="98" cy="285" r="9"/><circle cx="291" cy="143" r="9"/><circle cx="416" cy="86" r="9"/></g>
+          <g id="pin" transform="translate(416 86)">
+            <circle r="31" fill="#ff5d20" opacity=".18"/>
+            <circle r="20" fill="#103f37" stroke="white" stroke-width="4"/>
+            <path d="M-9 8L2-11 9 9 0 5Z" fill="white"/>
+          </g>
+        </svg>
+        <figcaption>Recorrido de ejemplo</figcaption>
+      </div>
+      <div class="info">
+        <div class="times" aria-label="Selecciona una posición" role="group">
+          <button aria-pressed="false">08:30</button><button aria-pressed="false">08:31</button><button aria-pressed="true">08:32</button>
+        </div>
+        <div class="reading" aria-live="polite">
+          <div>Posición<strong id="place">Muelle</strong></div>
+          <div>Velocidad<strong id="speed">14 kn</strong></div>
+          <div>Batería GPS<strong id="battery">88 %</strong></div>
+        </div>
+      </div>
+    </figure>
+  </section>
+  <section id="integracion">
+    <div class="wrap">
+      <div class="label">Integración</div>
+      <h2>Del GPS al historial de Flota</h2>
+      <div class="steps">
+        <article><b>01</b><h3>Vincula el vehículo</h3><p>Configura una conexión HTTPS por compañía. Introduce el identificador del GPS en la ficha del vehículo y Kiseki busca o crea el dispositivo en Traccar.</p></article>
+        <article><b>02</b><h3>Sincroniza posiciones</h3><p>Importa un intervalo a mano o activa la tarea programada. Cada cuatro minutos consulta los últimos diez y omite las posiciones que ya guardó.</p></article>
+        <article><b>03</b><h3>Consulta el recorrido</h3><p>Elige un vehículo y un período para ver sus registros. Si abres Google Maps, se comparten los extremos del recorrido y Google calcula una ruta que puede diferir del trayecto real.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap proof" id="prueba">
+    <div><div class="label">Prueba de integración</div><h2>Tres posiciones.<br>Cero duplicados.</h2></div>
+    <div><p>Enviamos tres posiciones de prueba a Traccar 6.18.1 mediante OsmAnd. El asistente de Odoo 20 Community importó dos. La tarea programada añadió la tercera y, al repetirla, el historial mantuvo los tres registros.</p>
+    <p>También comprobamos la hora UTC, las coordenadas, la velocidad, la batería y la precisión del GPS. El mapa de esta página es una ilustración con datos ficticios.</p>
+    <a href="https://www.traccar.org/">Conocer Traccar ↗</a></div>
+  </section>
+</main>
+<footer class="wrap"><a href="/">Mangrovex</a><span>Kiseki · Basado en Odoo Fleet Traccar Tracking de Webkul Software Pvt. Ltd.</span></footer>
+<script>
+const points = [['Depósito',98,285],['Centro',291,143],['Muelle',416,86]];
+const buttons = document.querySelectorAll('.times button');
+buttons.forEach((button,i) => button.addEventListener('click', () => {
+  const [place,x,y] = points[i];
+  document.getElementById('pin').setAttribute('transform', 'translate('+x+' '+y+')');
+  document.getElementById('place').textContent = place;
+  document.getElementById('speed').textContent = (12+i) + ' kn';
+  document.getElementById('battery').textContent = (90-i) + ' %';
+  buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+}));
+</script>
+</body>
+</html>
