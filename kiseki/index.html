@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://mangrovex.github.io/kiseki/">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="/assets/site-typography.css">
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 <header class="wrap">
@@ -84,7 +84,17 @@
   <section class="wrap gallery" id="modulo" aria-labelledby="module-title">
     <div class="label">Odoo 20 Community · Kiseki 20.0.1.2.1</div>
     <h2 id="module-title">De la ficha de Kiseki a la guía</h2>
-    <p>Abre la guía de webhooks desde la descripción del módulo en Odoo 20. Estas capturas muestran el acceso en Chrome con datos de prueba.</p>
+    <p>En Chrome comprobamos que el enlace «De la ficha de Kiseki a la guía» de Odoo 20 abre esta sección y que desde aquí se puede acceder a la guía de webhooks. Las capturas usan datos de prueba.</p>
+    <details class="link-check">
+      <summary>Ver la comprobación del enlace desde Odoo 20</summary>
+      <div>
+        <p>Al pulsar el segundo enlace de la ficha, Chrome abrió <code>mangrovex.github.io/kiseki/#modulo</code> con el título de la sección a la vista. Recorrimos las tres capturas y abrimos la guía de siete pasos. Esta imagen muestra la galería tal como aparecía durante la prueba.</p>
+        <a href="capturas/modulo/kiseki-section.png" target="_blank" rel="noopener">
+          <img loading="lazy" src="capturas/modulo/kiseki-section.png" width="1420" height="940" alt="Sección De la ficha de Kiseki a la guía al llegar desde Odoo, con la primera captura seleccionada y el botón para abrir la guía.">
+          Ampliar resultado de la prueba ↗
+        </a>
+      </div>
+    </details>
     <div class="choices" role="group" aria-label="Acceso a la guía desde Odoo" hidden>
       <button type="button" aria-controls="module-description" aria-pressed="true">Ficha del módulo</button>
       <button type="button" aria-controls="module-receiver" aria-pressed="false">Receptor en Odoo</button>
@@ -92,14 +102,14 @@
     </div>
     <div aria-live="polite">
       <article class="capture" id="module-description">
-        <a href="capturas/modulo/module-description.png" target="_blank" rel="noopener" aria-label="Ampliar captura de ficha del módulo en otra pestaña">
-          <img loading="lazy" src="capturas/modulo/module-description.png" width="1420" height="940" alt="Descripción de Kiseki en Odoo 20 con el enlace a la guía encima del mapa de Traccar.">
+        <a href="capturas/modulo/kiseki-link.png" target="_blank" rel="noopener" aria-label="Ampliar captura de ficha del módulo en otra pestaña">
+          <img loading="lazy" src="capturas/modulo/kiseki-link.png" width="1420" height="940" alt="Ficha de Kiseki en Odoo 20 con dos enlaces sobre el mapa de Traccar, uno a la guía y otro a esta galería.">
         </a>
         <div>
           <small>01 / 03 · Ficha del módulo</small>
-          <h3>Dónde está el enlace</h3>
-          <p>En Aplicaciones, busca Kiseki y abre la información del módulo. Al inicio de la descripción, bajo «De Traccar a Odoo 20 por webhook», encontrarás el enlace a la guía.</p>
-          <a href="capturas/modulo/module-description.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          <h3>Dos enlaces en la ficha</h3>
+          <p>En Aplicaciones, abre la ficha de Kiseki. Bajo «De Traccar a Odoo 20 por webhook», el primer enlace abre la guía de configuración y el segundo te lleva a esta galería.</p>
+          <a href="capturas/modulo/kiseki-link.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
           <a class="cta" href="webhooks/">Abrir guía de webhooks <span>→</span></a>
         </div>
       </article>
@@ -122,7 +132,7 @@
         <div>
           <small>03 / 03 · Guía de configuración</small>
           <h3>Del enlace a la guía</h3>
-          <p>Al pulsar el enlace en Odoo se abre esta guía de siete pasos. Incluye los bloques para Docker Compose, una señal GPS de prueba y el diagnóstico de las respuestas HTTP.</p>
+          <p>El botón «Abrir guía de webhooks» lleva a la misma guía de siete pasos que el primer enlace de Odoo. Incluye los bloques para Docker Compose, una señal GPS de prueba y el diagnóstico de las respuestas HTTP.</p>
           <a href="capturas/modulo/module-guide.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
           <a class="cta" href="webhooks/">Abrir guía de webhooks <span>→</span></a>
         </div>
