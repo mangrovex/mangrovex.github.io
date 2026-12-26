@@ -9,13 +9,14 @@
   <link rel="canonical" href="https://mangrovex.github.io/nabidoo/">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="../assets/site-typography.css">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=2">
+  <script src="galeria.js" defer></script>
   <script src="demo.js" defer></script>
 </head>
 <body>
   <header class="wrap">
     <a class="logo" href="./"><img src="icon.svg" alt="" width="40" height="40">Nabidoo</a>
-    <nav><a href="#flujo">Cómo funciona</a><a href="../#iniciativas">← Mangrovex</a></nav>
+    <nav><a href="#capturas">Capturas de Odoo</a><a href="../#iniciativas">← Mangrovex</a></nav>
   </header>
   <main>
     <section class="wrap hero">
@@ -24,6 +25,7 @@
         <h1>Del carrito<br>a tu <em>puerta.</em></h1>
         <p>Nabidoo conecta tu tienda móvil con Odoo para que tus clientes armen su pedido y tu equipo organice el reparto.</p>
         <a class="cta" href="#demo">Probar un pedido <span aria-hidden="true">↗</span></a>
+        <a class="tour-link" href="#capturas">Ver las 13 capturas ↓</a>
       </div>
       <div class="stage">
         <svg class="trail" viewBox="0 0 540 580" aria-hidden="true">
@@ -68,8 +70,173 @@
           <article><span>02</span><h3>Revisar el carrito</h3><p>El cliente cambia cantidades o quita productos. Odoo actualiza las líneas del pedido según la tarifa de la tienda.</p></article>
           <article><span>03</span><h3>Asignar el reparto</h3><p>Cuando la mercancía está lista, el equipo de despacho asigna la entrega a un repartidor desde Odoo.</p></article>
         </div>
-        <a href="../consultoria/">Consultar sobre la integración con Odoo →</a>
+        <a href="#capturas">Seguir el pedido S00001 en Odoo ↓</a>
       </div>
+    </section>
+    <section class="wrap tour" id="capturas" aria-labelledby="tour-title">
+      <small>Odoo 20 Community · 13 capturas</small>
+      <h2 id="tour-title">El recorrido de S00001</h2>
+      <p class="intro">Sigue una compra de USD 17,00 desde la tienda web de Odoo hasta el registro de entrega en Delivery Boy. Las pantallas son reales y los datos son ficticios. Usamos un pago de prueba y ocultamos el código de entrega.</p>
+      <nav aria-label="Etapas del pedido"><a href="#compra">01 · Tienda</a><a href="#preparacion">02 · Preparación</a><a href="#entrega">03 · Entrega</a></nav>
+      <section class="gallery" id="compra" aria-labelledby="compra-title">
+        <small>01 · Tienda</small>
+        <h3 id="compra-title">Dos bolsas de Café Sierra</h3>
+        <div class="choices" role="group" aria-label="Capturas de Tienda" hidden></div>
+        <figure data-label="Producto">
+          <a href="capturas/producto.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/producto.png" alt="Ficha de Café Sierra con el selector en 2 y el precio unitario de 8,50 dólares.">
+          </a>
+          <figcaption>
+            <span>Paso 01 de 13</span>
+            <h4>Elegir la cantidad</h4>
+            <p>Lucía abre la ficha de Café Sierra y selecciona dos bolsas de 250 g a USD 8,50 cada una. Pulsa <b>Añadir a la cesta</b>.</p>
+            <a href="capturas/producto.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Cesta">
+          <a href="capturas/carrito.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/carrito.png" alt="Cesta con dos unidades de Café Sierra y un total de 17 dólares.">
+          </a>
+          <figcaption>
+            <span>Paso 02 de 13</span>
+            <h4>Comprobar el importe</h4>
+            <p>En <b>Resumen del pedido</b>, Lucía revisa la cantidad y el subtotal de USD 17,00. Puede cambiar las unidades antes de pulsar <b>Finalizar compra</b>.</p>
+            <a href="capturas/carrito.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Envío">
+          <a href="capturas/direccion.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/direccion.png" alt="Dirección de Lucía Torres en Guayaquil y entrega estándar a coste cero.">
+          </a>
+          <figcaption>
+            <span>Paso 03 de 13</span>
+            <h4>Confirmar el destino</h4>
+            <p>Lucía elige <b>Entrega estándar</b> a su dirección de Guayaquil y usa la misma dirección para facturación. El envío es gratuito en esta prueba. Pulsa <b>Confirmar</b>.</p>
+            <a href="capturas/direccion.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Pago">
+          <a href="capturas/pago.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/pago.png" alt="Formulario de pago de demostración con el estado Completado y el total de 17 dólares.">
+          </a>
+          <figcaption>
+            <span>Paso 04 de 13</span>
+            <h4>Probar el pago</h4>
+            <p>En el proveedor <b>Demostración</b>, seleccionamos el estado <b>Completado</b> y pulsamos <b>Pay now</b>. Odoo procesa una transacción simulada de USD 17,00 sin realizar ningún cargo.</p>
+            <a href="capturas/pago.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Confirmación">
+          <a href="capturas/confirmacion.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/confirmacion.png" alt="Confirmación del pedido S00001 con dos bolsas y pago procesado.">
+          </a>
+          <figcaption>
+            <span>Paso 05 de 13</span>
+            <h4>Guardar el número de pedido</h4>
+            <p>La tienda muestra <b>Tu pago se ha procesado</b>. Lucía puede descargar el pedido y usar la referencia <b>S00001</b> para consultar su compra.</p>
+            <a href="capturas/confirmacion.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="gallery" id="preparacion" aria-labelledby="preparacion-title">
+        <small>02 · Ventas e Inventario</small>
+        <h3 id="preparacion-title">Del pedido al reparto</h3>
+        <div class="choices" role="group" aria-label="Capturas de Ventas e Inventario" hidden></div>
+        <figure data-label="Venta">
+          <a href="capturas/venta.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/venta.png" alt="Pedido S00001 confirmado con dos unidades pedidas y ninguna entregada.">
+          </a>
+          <figcaption>
+            <span>Paso 06 de 13</span>
+            <h4>Localizar la venta</h4>
+            <p>En <b>Ventas → Pedidos</b>, abre <b>S00001</b>. Comprueba el cliente y las dos unidades de café. La columna Entregado sigue en cero. Pulsa el acceso <b>Entrega</b> para abrir el albarán.</p>
+            <a href="capturas/venta.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Reserva">
+          <a href="capturas/reserva.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/reserva.png" alt="Albarán listo con Café Sierra disponible, demanda 2 y cantidad 2.">
+          </a>
+          <figcaption>
+            <span>Paso 07 de 13</span>
+            <h4>Preparar las dos bolsas</h4>
+            <p>En <b>WH/OUT/00001</b>, verifica que el documento de origen sea S00001 y el estado sea <b>Listo</b>. Demanda y Cantidad deben coincidir. Si falta producto, completa la reserva antes de asignar el reparto.</p>
+            <a href="capturas/reserva.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Asignación">
+          <a href="capturas/asignacion.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/asignacion.png" alt="Asistente de asignación abierto con Ana Rivera seleccionada.">
+          </a>
+          <figcaption>
+            <span>Paso 08 de 13</span>
+            <h4>Seleccionar a Ana Rivera</h4>
+            <p>Con permisos de responsable de reparto, pulsa <b>Assign Delivery Boy</b>, elige a Ana Rivera y confirma con <b>Assign</b>. La etiqueta Offline indica que Ana no está conectada a la app en esta prueba.</p>
+            <a href="capturas/asignacion.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Despacho">
+          <a href="capturas/despacho.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/despacho.png" alt="Albarán WH/OUT/00001 con Ana Rivera y enlace al reparto DBP/00001.">
+          </a>
+          <figcaption>
+            <span>Paso 09 de 13</span>
+            <h4>Vincular los documentos</h4>
+            <p>Al cerrar el aviso, el albarán muestra a Ana y la referencia <b>DBP/00001</b>. Abre ese enlace en <b>Delivery Boy Picking</b> para consultar la asignación.</p>
+            <a href="capturas/despacho.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="gallery" id="entrega" aria-labelledby="entrega-title">
+        <small>03 · Reparto y cierre</small>
+        <h3 id="entrega-title">Cómo comprobar la entrega</h3>
+        <div class="choices" role="group" aria-label="Capturas de Reparto y cierre" hidden></div>
+        <figure data-label="Asignado">
+          <a href="capturas/reparto.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/reparto.png" alt="Ficha en estado Assigned con Ana Rivera, S00001 y WH/OUT/00001. Código de entrega oculto.">
+          </a>
+          <figcaption>
+            <span>Paso 10 de 13</span>
+            <h4>Revisar el reparto</h4>
+            <p>La ficha <b>DBP/00001</b> reúne el pedido, el albarán y la persona asignada. El estado <b>Assigned</b> indica quién lleva el pedido. En esta prueba, el responsable registra la recepción desde Odoo con <b>Delivered</b>.</p>
+            <a href="capturas/reparto.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Entregado">
+          <a href="capturas/entregado.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/entregado.png" alt="Reparto DBP/00001 en estado Delivered con el código de entrega oculto.">
+          </a>
+          <figcaption>
+            <span>Paso 11 de 13</span>
+            <h4>Confirmar la recepción</h4>
+            <p>Tras registrar la recepción simulada, el estado cambia a <b>Delivered</b>. El paso siguiente es comprobar la salida de las dos bolsas en Inventario. Abre <b>WH/OUT/00001</b>.</p>
+            <a href="capturas/entregado.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Inventario">
+          <a href="capturas/hecho.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/hecho.png" alt="Albarán en estado Hecho con dos unidades y fecha efectiva de traslado.">
+          </a>
+          <figcaption>
+            <span>Paso 12 de 13</span>
+            <h4>Verificar la salida</h4>
+            <p>La validación automática estaba activa. El albarán pasó de <b>Listo</b> a <b>Hecho</b> y registró la fecha efectiva. Si tu instalación requiere validación manual, revisa las cantidades y pulsa <b>Validar</b> solo si el albarán sigue pendiente.</p>
+            <a href="capturas/hecho.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+        <figure data-label="Ventas">
+          <a href="capturas/cierre.png" target="_blank" rel="noopener">
+            <img loading="lazy" width="1360" height="860" src="capturas/cierre.png" alt="Venta S00001 completamente entregada, con dos unidades entregadas y cero facturadas.">
+          </a>
+          <figcaption>
+            <span>Paso 13 de 13</span>
+            <h4>Conciliar el pedido</h4>
+            <p>Vuelve a <b>S00001</b>. La etiqueta <b>Completamente entregado</b> y las dos unidades de la columna Entregado confirman el cierre logístico. Facturado sigue en cero porque la emisión de la factura es un proceso aparte.</p>
+            <a href="capturas/cierre.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          </figcaption>
+        </figure>
+      </section>
+      <footer><a href="#capturas">Volver al recorrido ↑</a><a href="../consultoria/">Consultar sobre la integración con Odoo →</a></footer>
     </section>
   </main>
 </body>
