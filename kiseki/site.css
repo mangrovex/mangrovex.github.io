@@ -74,3 +74,14 @@ figcaption{font-size:11px}
 .choices button{padding-inline:12px;font-size:14px}
 .capture>a{aspect-ratio:auto}
 }
+#webhooks>p{max-width:815px}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:32px 0;padding:24px 3%;background:#e8eee8;border-radius:16px}
+.results div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
+.results dt{font-size:15px;color:var(--muted);font-weight:600}
+.results dd{margin:0;font-weight:800;font-size:clamp(32px,4vw,50px);line-height:1}
+.results div:first-child dd{color:#a73d14}
+#prueba{border-bottom:1px solid var(--line)}
+@media(max-width:760px){
+.results{grid-template-columns:repeat(2,1fr);padding:20px;gap:22px 14px}
+.results dt{font-size:14px}
+}

@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiseki · Seguimiento GPS con Traccar y Odoo 20 | Mangrovex</title>
-<meta name="description" content="Kiseki conecta Traccar con Flota de Odoo 20 Community. Reproduce recorridos y gestiona geocercas, alertas de velocidad, webhooks y odómetro automático en Odoo 20.">
+<meta name="description" content="Prueba de extremo a extremo de Kiseki con Traccar 6.18.1 y Odoo 20. Compara las nueve posiciones recibidas por webhook con el historial final de Flota.">
 <meta name="theme-color" content="#f8f8f2">
 <link rel="canonical" href="https://mangrovex.github.io/kiseki/">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="/assets/site-typography.css">
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 <header class="wrap">
   <a class="logo" href="#inicio"><img src="icon.svg" width="38" height="38" alt="">Kiseki</a>
-  <nav><a href="#integracion">Integración</a><a href="#novedades">Novedades</a><a href="#capturas">Capturas</a><a href="#prueba">Prueba técnica</a><a class="back" href="/#iniciativas">Mangrovex ↗</a></nav>
+  <nav><a href="#integracion">Integración</a><a href="#webhooks">Webhooks</a><a href="#capturas">Capturas</a><a href="#prueba">Prueba técnica</a><a class="back" href="/#iniciativas">Mangrovex ↗</a></nav>
 </header>
 <main id="inicio">
   <section class="hero wrap">
     <div>
       <div class="label">Traccar &nbsp; × &nbsp; Odoo 20 Community</div>
       <h1>Tu flota,<br>punto por<br>punto<span>.</span></h1>
-      <p>Kiseki lleva las posiciones GPS de Traccar a Odoo. Reproduce recorridos, consulta las entradas y salidas de cada zona y actualiza el odómetro desde Flota.</p>
-      <a class="cta" href="#novedades">Ver capturas reales <span>↓</span></a>
+      <p>Kiseki recibe automáticamente en Odoo las posiciones GPS que envía Traccar. Reproduce recorridos, consulta las entradas y salidas de cada zona y actualiza el odómetro desde Flota.</p>
+      <a class="cta" href="#webhooks">Ver la prueba de webhooks <span>↓</span></a>
     </div>
     <figure>
       <div class="map">
@@ -79,9 +79,129 @@
       </div>
     </div>
   </section>
+  <section class="wrap gallery" id="webhooks" aria-labelledby="webhooks-title">
+    <div class="label">Kiseki 20.0.1.2.1 · Prueba de punta a punta</div>
+    <h2 id="webhooks-title">De Traccar a Odoo por webhook</h2>
+    <p>Desde Chrome enviamos posiciones GPS ficticias a Traccar mediante OsmAnd. Traccar las reenvió a Odoo 20 en Docker. Con la tarea programada desactivada, verificamos la entrega automática en ambas interfaces.</p>
+    <dl class="results" aria-label="Resultados del vehículo KSK-AUTO-01">
+      <div><dt>Posiciones por webhook</dt><dd>9</dd></div>
+      <div><dt>Recuperadas del historial</dt><dd>2</dd></div>
+      <div><dt>Posiciones únicas</dt><dd>11</dd></div>
+      <div><dt>Duplicados</dt><dd>0</dd></div>
+    </dl>
+    <div class="choices" role="group" aria-label="Capturas de la prueba de webhooks" hidden>
+      <button type="button" aria-controls="live-traccar-map" aria-pressed="true">Mapa</button>
+      <button type="button" aria-controls="live-traccar-positions" aria-pressed="false">Informe GPS</button>
+      <button type="button" aria-controls="live-receiver" aria-pressed="false">Webhook</button>
+      <button type="button" aria-controls="live-positions" aria-pressed="false">Flota</button>
+      <button type="button" aria-controls="live-events" aria-pressed="false">Geocercas</button>
+      <button type="button" aria-controls="live-odometer" aria-pressed="false">Odómetro</button>
+      <button type="button" aria-controls="live-reconciled" aria-pressed="false">Recuperación</button>
+      <button type="button" aria-controls="live-replay" aria-pressed="false">Reproducción</button>
+    </div>
+    <div aria-live="polite">
+      <article class="capture" id="live-traccar-map">
+        <a href="capturas/webhooks/traccar-map.png" target="_blank" rel="noopener" aria-label="Ampliar captura de mapa en otra pestaña">
+          <img loading="lazy" src="capturas/webhooks/traccar-map.png" width="1420" height="860" alt="Mapa de Traccar con el dispositivo KSK-AUTO-01 en línea y 1,34 km acumulados.">
+        </a>
+        <div>
+          <small>01 / 08 · Traccar 6.18.1 · KSK-AUTO-01</small>
+          <h3>La última señal del GPS</h3>
+          <p>Traccar muestra a KSK-AUTO-01 en línea. La última señal llegó a las 02:27:33 UTC con una velocidad de 18 nudos. El vehículo y el recorrido son ficticios.</p>
+          <a href="capturas/webhooks/traccar-map.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="live-traccar-positions">
+        <a href="capturas/webhooks/traccar-positions.png" target="_blank" rel="noopener" aria-label="Ampliar captura de informe gps en otra pestaña">
+          <img loading="lazy" src="capturas/webhooks/traccar-positions.png" width="1420" height="860" alt="Informe de Traccar con once posiciones de KSK-AUTO-01 y velocidades de 10 a 18 nudos.">
+        </a>
+        <div>
+          <small>02 / 08 · Traccar 6.18.1 · KSK-AUTO-01</small>
+          <h3>Once registros en el origen</h3>
+          <p>Traccar conservó las nueve señales del recorrido y dos del diagnóstico inicial. El informe ordena las posiciones por hora y permite comparar coordenadas y velocidades con Flota.</p>
+          <a href="capturas/webhooks/traccar-positions.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="live-receiver">
+        <a href="capturas/webhooks/receiver.png" target="_blank" rel="noopener" aria-label="Ampliar captura de webhook en otra pestaña">
+          <img loading="lazy" src="capturas/webhooks/receiver.png" width="1380" height="780" alt="Configuración del receptor de Kiseki con el webhook activo, las claves ocultas y el contador en nueve.">
+        </a>
+        <div>
+          <small>03 / 08 · Odoo 20 · KSK-AUTO-01</small>
+          <h3>Nueve entregas automáticas</h3>
+          <p>El contador de la conexión registra nueve posiciones aceptadas por webhook. La tarea programada de Odoo estuvo desactivada durante toda la prueba.</p>
+          <a href="capturas/webhooks/receiver.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="live-positions">
+        <a href="capturas/webhooks/positions.png" target="_blank" rel="noopener" aria-label="Ampliar captura de flota en otra pestaña">
+          <img loading="lazy" src="capturas/webhooks/positions.png" width="1380" height="780" alt="Flota muestra nueve registros de KSK-AUTO-01 antes de recuperar las señales de diagnóstico.">
+        </a>
+        <div>
+          <small>04 / 08 · Odoo 20 · KSK-AUTO-01</small>
+          <h3>Antes de consultar el historial</h3>
+          <p>Odoo ya mostraba las nueve posiciones, de la más reciente a la más antigua. Comprobamos las coordenadas y la velocidad de cada una. La última lectura de 18 nudos equivale a 33,34 km/h.</p>
+          <a href="capturas/webhooks/positions.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="live-events">
+        <a href="capturas/webhooks/events.png" target="_blank" rel="noopener" aria-label="Ampliar captura de geocercas en otra pestaña">
+          <img loading="lazy" src="capturas/webhooks/events.png" width="1380" height="780" alt="Cuatro eventos de geocerca en Odoo con origen Webhook.">
+        </a>
+        <div>
+          <small>05 / 08 · Odoo 20 · KSK-AUTO-01</small>
+          <h3>Dos entradas y dos salidas</h3>
+          <p>El vehículo entró y salió de Terminal Norte y después de Patio Central. La columna de origen identifica el webhook en los cuatro cruces.</p>
+          <a href="capturas/webhooks/events.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="live-odometer">
+        <a href="capturas/webhooks/odometer.png" target="_blank" rel="noopener" aria-label="Ampliar captura de odómetro en otra pestaña">
+          <img loading="lazy" src="capturas/webhooks/odometer.png" width="1380" height="780" alt="Ocho lecturas del odómetro en Flota, de 12 000,16 a 12 001,34 kilómetros.">
+        </a>
+        <div>
+          <small>06 / 08 · Odoo 20 · KSK-AUTO-01</small>
+          <h3>Ocho lecturas crecientes</h3>
+          <p>Kiseki añadió una lectura cada vez que aumentó la distancia acumulada. Con la calibración de prueba de 12 000 km, el odómetro terminó en 12 001,34 km.</p>
+          <a href="capturas/webhooks/odometer.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="live-reconciled">
+        <a href="capturas/webhooks/reconciled.png" target="_blank" rel="noopener" aria-label="Ampliar captura de recuperación en otra pestaña">
+          <img loading="lazy" src="capturas/webhooks/reconciled.png" width="1380" height="780" alt="Historial reconciliado de Odoo con once posiciones del vehículo de prueba.">
+        </a>
+        <div>
+          <small>07 / 08 · Odoo 20 · KSK-AUTO-01</small>
+          <h3>Once posiciones únicas</h3>
+          <p>La consulta de respaldo añadió las dos señales del diagnóstico que faltaban en Odoo. Al repetir la consulta, el total siguió en once. Comprobamos que los once identificadores eran distintos.</p>
+          <a href="capturas/webhooks/reconciled.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="live-replay">
+        <a href="capturas/webhooks/replay.png" target="_blank" rel="noopener" aria-label="Ampliar captura de reproducción en otra pestaña">
+          <img loading="lazy" src="capturas/webhooks/replay.png" width="1380" height="780" alt="Reproducción pausada en el punto 2 de 11 con Terminal Norte y Patio Central.">
+        </a>
+        <div>
+          <small>08 / 08 · Odoo 20 · KSK-AUTO-01</small>
+          <h3>El recorrido completo</h3>
+          <p>Con las once posiciones reunidas, reproducimos el trayecto y lo pausamos en la segunda muestra. El marcador naranja sitúa al vehículo respecto a las dos geocercas.</p>
+          <a href="capturas/webhooks/replay.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap proof" id="prueba" aria-labelledby="proof-title">
+    <div><div class="label">Prueba técnica · Traccar 6.18.1</div><h2 id="proof-title">Cómo evitamos los duplicados</h2></div>
+    <div>
+      <p>Durante el diagnóstico, Traccar envió dos posiciones con el identificador provisional <code>0</code>. Odoo las rechazó porque esperaba un identificador definitivo.</p>
+      <p>Corregimos Kiseki para reconocer cada muestra por dispositivo, hora UTC con fracciones de segundo y coordenadas. Las nueve señales siguientes llegaron automáticamente.</p>
+      <p>Al consultar el historial, Kiseki asignó los identificadores definitivos a esas nueve posiciones y recuperó las dos iniciales. Una segunda consulta añadió cero registros.</p>
+      <a href="#webhooks">Volver a las capturas de la prueba ↑</a> · <a href="https://www.traccar.org/">Traccar ↗</a>
+    </div>
+  </section>
   <section class="wrap gallery" id="novedades" aria-labelledby="features-title">
-    <div class="label">Kiseki 20.0.1.2.0 · Odoo 20 Community</div>
-    <h2 id="features-title">Nueve señales, cuatro cruces</h2>
+    <div class="label">Prueba anterior · KSK-020 · Datos simulados</div>
+    <h2 id="features-title">Configuración de Flota y geocercas</h2>
     <p>Seguimos al vehículo de prueba KSK-020 por dos geocercas. Estas capturas reales de Odoo muestran cómo se registraron las posiciones simuladas y el kilometraje.</p>
     <div class="choices" role="group" aria-label="Capturas de las nuevas funciones" hidden>
       <button type="button" aria-controls="route" aria-pressed="true">Reproducción</button>
@@ -132,7 +252,7 @@
         <div>
           <small>04 / 06 · Odoo 20 · Flota</small>
           <h3>Nueve posiciones recibidas</h3>
-          <p>Desde Chrome simulamos los envíos JSON de Traccar al receptor de Odoo. La clave incorrecta se rechazó y repetir la última posición no aumentó el contador.</p>
+          <p>En esta prueba previa, Chrome simuló al emisor para comprobar la autenticación del receptor. La clave incorrecta se rechazó y repetir la última posición no aumentó el contador.</p>
           <a href="capturas/hook.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
         </div>
       </article>
@@ -161,9 +281,9 @@
     </div>
   </section>
   <section class="wrap gallery" id="capturas" aria-labelledby="gallery-title">
-    <div class="label">Capturas reales · Datos de prueba</div>
+    <div class="label">Importación por intervalo · KSK-020</div>
     <h2 id="gallery-title">KSK-020 en Traccar y Odoo</h2>
-    <p>Compara las señales del GPS simulado con el historial de Flota. Las dos aplicaciones muestran la hora en UTC. Para probar las alertas configuramos un límite de 25 km/h en Odoo.</p>
+    <p>En una prueba independiente, el asistente importó dos posiciones y la tarea programada añadió la tercera. Las dos aplicaciones muestran la hora en UTC. Para probar las alertas configuramos un límite de 25 km/h en Odoo.</p>
     <div class="choices" role="group" aria-label="Elegir captura" hidden>
       <button type="button" aria-controls="traccar" aria-pressed="true">Mapa</button>
       <button type="button" aria-controls="positions" aria-pressed="false">Posiciones</button>
@@ -252,12 +372,6 @@
         </div>
       </article>
     </div>
-  </section>
-  <section class="wrap proof" id="prueba">
-    <div><div class="label">Prueba de integración</div><h2>Tres posiciones.<br>Cero duplicados.</h2></div>
-    <div><p>Enviamos tres posiciones de prueba a Traccar 6.18.1 mediante OsmAnd. El asistente de Odoo 20 Community importó dos. La tarea programada añadió la tercera y, al repetirla, el historial mantuvo los tres registros.</p>
-    <p>También comprobamos la hora UTC, las coordenadas, la velocidad, la batería y la precisión del GPS. Para las capturas de Odoo reprodujimos las tres señales con datos sintéticos. El mapa de la portada es ilustrativo. Al abrir mapas externos desde Odoo se comparten las coordenadas seleccionadas.</p>
-    <a href="https://www.traccar.org/">Conocer Traccar ↗</a></div>
   </section>
 </main>
 <footer class="wrap"><a href="/">Mangrovex</a><span>Kiseki · Seguimiento GPS con Traccar y Odoo 20 Community</span></footer>
