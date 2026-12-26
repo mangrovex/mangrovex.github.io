@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>Kiseki</title>
+  <rect width="128" height="128" rx="32" fill="#103f37"/>
+  <path d="M35 30v68M36 73l48-37M57 58l36 40" fill="none" stroke="#f8f8f2" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 14a22 22 0 0 0-22 22c0 12 12 23 22 33 10-10 22-21 22-33a22 22 0 0 0-22-22Z" fill="#ff743f" stroke="#103f37" stroke-width="5"/>
+  <circle cx="88" cy="36" r="7" fill="#103f37"/>
+</svg>

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiseki · Seguimiento GPS con Traccar y Odoo 20 | Mangrovex</title>
-<meta name="description" content="Kiseki conecta Traccar con Flota de Odoo 20 Community. Explora un recorrido de ejemplo y conoce cómo consultar posiciones GPS por vehículo y conductor.">
+<meta name="description" content="Kiseki conecta Traccar con Flota de Odoo 20 Community. Consulta posiciones GPS, resúmenes de recorridos y alertas de velocidad por vehículo.">
 <meta name="theme-color" content="#f8f8f2">
 <link rel="canonical" href="https://mangrovex.github.io/kiseki/">
-<link rel="icon" href="/assets/mangrovex-icon.svg">
+<link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="/assets/site-typography.css">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body>
 <header class="wrap">
-  <a class="logo" href="#inicio"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11" fill="#103f37"/><path d="M10 9v20m0-9 15-10M16 16l11 12" stroke="#fff" stroke-width="4" fill="none"/><circle cx="26" cy="9" r="4" fill="#ff743f"/></svg>Kiseki</a>
+  <a class="logo" href="#inicio"><img src="icon.svg" width="38" height="38" alt="">Kiseki</a>
   <nav><a href="#integracion">Integración</a><a href="#capturas">Capturas</a><a href="#prueba">Prueba técnica</a><a class="back" href="/#iniciativas">Mangrovex ↗</a></nav>
 </header>
 <main id="inicio">
@@ -21,7 +21,7 @@
     <div>
       <div class="label">Traccar &nbsp; × &nbsp; Odoo 20 Community</div>
       <h1>Tu flota,<br>punto por<br>punto<span>.</span></h1>
-      <p>Kiseki lleva las posiciones GPS de Traccar a Odoo. Desde Flota puedes revisar dónde estuvo cada vehículo y consultar la última ubicación registrada por conductor.</p>
+      <p>Kiseki lleva las posiciones GPS de Traccar a Odoo. En Flota puedes consultar la última señal de cada vehículo, revisar recorridos y detectar excesos de velocidad.</p>
       <a class="cta" href="#capturas">Ver capturas reales <span>↓</span></a>
     </div>
     <figure>
@@ -75,20 +75,22 @@
       <div class="steps">
         <article><b>01</b><h3>Vincula el vehículo</h3><p>Configura una conexión HTTPS por compañía. Introduce el identificador del GPS en la ficha del vehículo y Kiseki busca o crea el dispositivo en Traccar.</p></article>
         <article><b>02</b><h3>Sincroniza posiciones</h3><p>Importa un intervalo a mano o activa la tarea programada. Cada cuatro minutos consulta los últimos diez y omite las posiciones que ya guardó.</p></article>
-        <article><b>03</b><h3>Consulta el recorrido</h3><p>Elige un vehículo y un período para ver sus registros. Si abres Google Maps, se comparten los extremos del recorrido y Google calcula una ruta que puede diferir del trayecto real.</p></article>
+        <article><b>03</b><h3>Consulta el recorrido</h3><p>Elige un vehículo y un período. Revisa la distancia reportada y la velocidad media y máxima. Abre un punto en OpenStreetMap o calcula una ruta entre los extremos en Google Maps.</p></article>
       </div>
     </div>
   </section>
   <section class="wrap gallery" id="capturas" aria-labelledby="gallery-title">
     <div class="label">Capturas reales · Datos de prueba</div>
     <h2 id="gallery-title">KSK-020 en Traccar y Odoo</h2>
-    <p>Compara las señales del GPS simulado con el historial de Flota. Las dos aplicaciones muestran la hora en UTC.</p>
+    <p>Compara las señales del GPS simulado con el historial de Flota. Las dos aplicaciones muestran la hora en UTC. Para probar las alertas configuramos un límite de 25 km/h en Odoo.</p>
     <div class="choices" role="group" aria-label="Elegir captura" hidden>
       <button type="button" aria-controls="traccar" aria-pressed="true">Mapa</button>
       <button type="button" aria-controls="positions" aria-pressed="false">Posiciones</button>
       <button type="button" aria-controls="odoo-vehicle" aria-pressed="false">Vehículo</button>
       <button type="button" aria-controls="odoo-list" aria-pressed="false">Historial</button>
       <button type="button" aria-controls="odoo-trip" aria-pressed="false">Detalle</button>
+      <button type="button" aria-controls="monitor" aria-pressed="false">Monitor GPS</button>
+      <button type="button" aria-controls="summary" aria-pressed="false">Resumen</button>
     </div>
     <div aria-live="polite">
       <article class="capture" id="traccar">
@@ -96,7 +98,7 @@
           <img loading="lazy" src="capturas/traccar.png" alt="Mapa de Traccar con KSK-020 seleccionado y la última señal a las 01:56:53 UTC." width="1360" height="760">
         </a>
         <div>
-          <small>01 / 05 · Traccar 6.18.1</small>
+          <small>01 / 07 · Traccar 6.18.1</small>
           <h3>Última señal del vehículo</h3>
           <p>El dispositivo KSK-020 aparece en línea. La ficha del mapa muestra su última posición y una velocidad de 14 nudos.</p>
           <a href="capturas/traccar.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
@@ -107,7 +109,7 @@
           <img loading="lazy" src="capturas/positions.png" alt="Informe de posiciones de KSK-020 con tres filas y sus coordenadas, horas y velocidades." width="1360" height="760">
         </a>
         <div>
-          <small>02 / 05 · Traccar 6.18.1</small>
+          <small>02 / 07 · Traccar 6.18.1</small>
           <h3>Tres señales en dos minutos</h3>
           <p>Traccar recibió una señal por minuto. El informe muestra las tres posiciones en orden cronológico, con velocidades de 12, 13 y 14 nudos.</p>
           <a href="capturas/positions.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
@@ -115,10 +117,10 @@
       </article>
       <article class="capture" id="odoo-vehicle">
         <a href="capturas/odoo-vehicle.png" target="_blank" rel="noopener" aria-label="Ampliar captura de vehículo en otra pestaña">
-          <img loading="lazy" src="capturas/odoo-vehicle.png" alt="Ficha de KSK-020 en Flota con Traccar activo, estado en línea e historial de tres posiciones." width="1360" height="1110">
+          <img loading="lazy" src="capturas/odoo-vehicle.png" alt="Ficha de KSK-020 en Flota con Traccar activo, estado en línea e historial de tres posiciones." width="1360" height="1440">
         </a>
         <div>
-          <small>03 / 05 · Odoo 20 · Flota</small>
+          <small>03 / 07 · Odoo 20 · Flota</small>
           <h3>El mismo dispositivo en Odoo</h3>
           <p>La pestaña Traccar vincula el vehículo KSK-020 con el dispositivo 2. El contador de historial muestra tres registros.</p>
           <a href="capturas/odoo-vehicle.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
@@ -126,10 +128,10 @@
       </article>
       <article class="capture" id="odoo-list">
         <a href="capturas/odoo-list.png" target="_blank" rel="noopener" aria-label="Ampliar captura de historial en otra pestaña">
-          <img loading="lazy" src="capturas/odoo-list.png" alt="Historial de Flota con las tres posiciones de KSK-020 en orden inverso y el conductor de prueba." width="1240" height="350">
+          <img loading="lazy" src="capturas/odoo-list.png" alt="Historial de Flota con las tres posiciones de KSK-020 en orden inverso y el conductor de prueba." width="1440" height="360">
         </a>
         <div>
-          <small>04 / 05 · Odoo 20 · Flota</small>
+          <small>04 / 07 · Odoo 20 · Flota</small>
           <h3>Las tres posiciones importadas</h3>
           <p>Odoo presenta primero la posición más reciente. Las coordenadas y velocidades coinciden con el informe de Traccar. Al repetir la importación, el total se mantuvo en tres.</p>
           <a href="capturas/odoo-list.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
@@ -137,13 +139,35 @@
       </article>
       <article class="capture" id="odoo-trip">
         <a href="capturas/odoo-trip.png" target="_blank" rel="noopener" aria-label="Ampliar captura de detalle en otra pestaña">
-          <img loading="lazy" src="capturas/odoo-trip.png" alt="Detalle de TRIP03 con hora del dispositivo, conductor, coordenadas y telemetría." width="1240" height="540">
+          <img loading="lazy" src="capturas/odoo-trip.png" alt="Detalle de TRIP03 con hora del dispositivo, conductor, coordenadas y telemetría." width="1240" height="650">
         </a>
         <div>
-          <small>05 / 05 · Odoo 20 · Flota</small>
+          <small>05 / 07 · Odoo 20 · Flota</small>
           <h3>La última posición en detalle</h3>
           <p>El registro TRIP03 conserva la velocidad de 14 nudos, el 88 % de batería y una precisión de 5 metros. El asistente de conductores devolvió esta misma posición.</p>
           <a href="capturas/odoo-trip.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="monitor">
+        <a href="capturas/monitor.png" target="_blank" rel="noopener" aria-label="Ampliar monitor GPS en otra pestaña">
+          <img loading="lazy" src="capturas/monitor.png" alt="Fleet GPS destaca en rojo la última posición de KSK-020 por superar el límite de velocidad." width="1280" height="320">
+        </a>
+        <div>
+          <small>06 / 07 · Odoo 20 · Flota</small>
+          <h3>Una alerta en el monitor GPS</h3>
+          <p>La última señal registró 25,93 km/h. Kiseki destaca la fila porque superó los 25 km/h fijados para este vehículo. Cada punto conserva el límite vigente al importarlo.</p>
+          <a href="capturas/monitor.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+        </div>
+      </article>
+      <article class="capture" id="summary">
+        <a href="capturas/summary.png" target="_blank" rel="noopener" aria-label="Ampliar resumen en otra pestaña">
+          <img loading="lazy" src="capturas/summary.png" alt="Resumen de tres posiciones, 0,498 km reportados y una alerta." width="1280" height="780">
+        </a>
+        <div>
+          <small>07 / 07 · Odoo 20 · Flota</small>
+          <h3>El recorrido por intervalo</h3>
+          <p>Las tres muestras promedian 24,08 km/h. Una superó el límite. Desde el resumen puedes consultar cada posición y comparar la velocidad con la distancia reportada.</p>
+          <a href="capturas/summary.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
         </div>
       </article>
     </div>
@@ -151,11 +175,11 @@
   <section class="wrap proof" id="prueba">
     <div><div class="label">Prueba de integración</div><h2>Tres posiciones.<br>Cero duplicados.</h2></div>
     <div><p>Enviamos tres posiciones de prueba a Traccar 6.18.1 mediante OsmAnd. El asistente de Odoo 20 Community importó dos. La tarea programada añadió la tercera y, al repetirla, el historial mantuvo los tres registros.</p>
-    <p>También comprobamos la hora UTC, las coordenadas, la velocidad, la batería y la precisión del GPS. El mapa interactivo de la portada ilustra el recorrido con horarios de ejemplo.</p>
+    <p>También comprobamos la hora UTC, las coordenadas, la velocidad, la batería y la precisión del GPS. Para las capturas de Odoo reprodujimos las tres señales con datos sintéticos. El mapa de la portada es ilustrativo. Al abrir mapas externos desde Odoo se comparten las coordenadas seleccionadas.</p>
     <a href="https://www.traccar.org/">Conocer Traccar ↗</a></div>
   </section>
 </main>
-<footer class="wrap"><a href="/">Mangrovex</a><span>Kiseki · Basado en Odoo Fleet Traccar Tracking de Webkul Software Pvt. Ltd.</span></footer>
+<footer class="wrap"><a href="/">Mangrovex</a><span>Kiseki · Seguimiento GPS con Traccar y Odoo 20 Community</span></footer>
 <script>
 const points = [['Depósito',98,285],['Centro',291,143],['Muelle',416,86]];
 const buttons = document.querySelectorAll('.times button');
