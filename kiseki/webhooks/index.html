@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhooks de Traccar en Docker a Odoo 20 · Kiseki</title>
+<meta name="description" content="Configura el envío automático de posiciones GPS desde Traccar en Docker a Kiseki en Odoo 20. Incluye Docker Compose, prueba por OsmAnd y diagnóstico HTTP.">
+<link rel="canonical" href="https://mangrovex.github.io/kiseki/webhooks/">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="/assets/site-typography.css">
+<link rel="stylesheet" href="../site.css?v=4">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="../"><img src="../icon.svg" width="38" height="38" alt="">Kiseki</a>
+  <a class="back" href="../#webhooks">Ver la prueba ↗</a>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div class="label">Guía Docker · Odoo 20 Community</div>
+    <h1>Webhooks automáticos de Traccar a Odoo 20<span>.</span></h1>
+    <p>Configura Traccar para que envíe cada posición GPS a Flota en cuanto la reciba. Necesitas Kiseki instalado, permisos de Ajustes y administración de Flota, y acceso al proyecto Docker Compose de Traccar.</p>
+  </div>
+  <div class="layout">
+    <aside aria-label="Índice de la guía">
+      <div class="label">En esta guía</div><a href="#paso-1">01 &nbsp; Vincula el GPS</a><a href="#paso-2">02 &nbsp; Activa el receptor</a><a href="#paso-3">03 &nbsp; Prepara la URL</a><a href="#paso-4">04 &nbsp; Crea forward.env</a><a href="#paso-5">05 &nbsp; Ajusta Compose</a><a href="#paso-6">06 &nbsp; Aplica los cambios</a><a href="#paso-7">07 &nbsp; Prueba la entrega</a>
+      <a href="#diagnostico">Diagnóstico HTTP</a>
+      <a href="#laboratorio">Laboratorio local</a>
+    </aside>
+    <div class="manual">
+      <p class="note">Probado con Traccar 6.18.1 y Kiseki 20.0.1.2.1. El reenvío se aplica a todo el servidor. Antes de cambiarlo, revisa los destinos existentes y confirma que Odoo puede recibir los datos de todos los dispositivos.</p>
+      <h2 id="paso-1"><span>01</span>Vincula el GPS</h2>
+      <p>En <strong>Flota → Configuración → Traccar</strong>, guarda una conexión activa para la compañía. Introduce la URL HTTPS de Traccar sin <code>/api</code>, el usuario y la contraseña. Prueba la conexión.</p>
+      <p>Abre la pestaña <strong>Traccar</strong> del vehículo, activa el seguimiento, introduce el identificador único del GPS y pulsa <strong>Validate or create device</strong>. Si el GPS ya existe, usa exactamente su identificador. Para crearlo, la cuenta necesita permisos de escritura en Traccar.</p>
+      <h2 id="paso-2"><span>02</span>Activa el receptor</h2>
+      <p>Con permisos de Ajustes, vuelve a la conexión y abre <strong>Position webhook</strong>. Marca <strong>Enable position webhook</strong>. Genera una clave aleatoria de 64 caracteres hexadecimales con un gestor de contraseñas y guárdala en <strong>Webhook secret</strong>.</p>
+      <p>Guarda la conexión y copia <strong>Endpoint path</strong>. El número de la ruta identifica la conexión de Odoo. Conserva la clave para el paso 4.</p>
+      <a class="screen" href="../capturas/webhooks/receiver.png"><img loading="lazy" src="../capturas/webhooks/receiver.png" alt="Receptor de posiciones en Odoo 20">Receptor de posiciones en Odoo 20 · Ampliar ↗</a>
+      <h2 id="paso-3"><span>03</span>Prepara la URL</h2>
+      <p>Une el dominio HTTPS de Odoo y la ruta que copiaste. Por ejemplo, <code>https://odoo.example.com/kiseki/positions/7</code>. Sustituye tanto el dominio como la ruta por los de tu instalación.</p>
+      <p>Comprueba que el contenedor de Traccar pueda resolver el dominio y confíe en su certificado. Dentro del contenedor, <code>localhost</code> apunta a Traccar. Si usas un proxy, conserva el método POST y la cabecera <code>X-Kiseki-Token</code>. Si hay varias bases, el dominio y el filtro de bases de Odoo deben seleccionar solo la correcta.</p>
+      <h2 id="paso-4"><span>04</span>Crea forward.env</h2>
+      <p>Junto al archivo Compose, crea un archivo privado <code>forward.env</code> con permisos <code>600</code> y exclúyelo del control de versiones. En <code>FORWARD_URL</code>, escribe la dirección del paso 3. En <code>FORWARD_HEADER</code>, reemplaza solo <code>REEMPLAZAR_POR_LA_CLAVE</code> por la clave del paso 2. Mantén la clave únicamente en la cabecera, fuera de la URL.</p>
+      <div class="snippet"><div>forward.env<button type="button" hidden>Copiar</button></div><pre tabindex="0"><code>FORWARD_TYPE=json
+FORWARD_URL=https://odoo.example.com/kiseki/positions/7
+FORWARD_HEADER=X-Kiseki-Token: REEMPLAZAR_POR_LA_CLAVE
+FORWARD_RETRY_ENABLE=true
+FORWARD_RETRY_COUNT=5
+FORWARD_RETRY_DELAY=1000</code></pre></div>
+      <p>Traccar enviará las posiciones en JSON. El ejemplo habilita cinco reintentos. Consulta la <a href="https://www.traccar.org/configuration-file/">configuración de Traccar</a> para ajustar estos valores.</p>
+      <h2 id="paso-5"><span>05</span>Ajusta Compose</h2>
+      <p>Integra este fragmento en tu servicio de Traccar. Conserva la imagen, los puertos y los volúmenes actuales. Si ya existen <code>environment</code> o <code>env_file</code>, añade las entradas dentro de esas secciones. Revisa que <code>environment</code> no sobrescriba los valores <code>FORWARD_*</code>.</p>
+      <div class="snippet"><div>compose.yaml · fragmento<button type="button" hidden>Copiar</button></div><pre tabindex="0"><code>services:
+  traccar:
+    environment:
+      CONFIG_USE_ENVIRONMENT_VARIABLES: &quot;true&quot;
+    env_file:
+      - ./forward.env</code></pre></div>
+      <h2 id="paso-6"><span>06</span>Aplica los cambios</h2>
+      <p>Verifica que los datos estén en almacenamiento persistente. Recrear el servicio interrumpe brevemente la recepción. Ejecuta estos comandos desde el directorio de Compose y cambia <code>traccar</code> si tu servicio tiene otro nombre.</p>
+      <div class="snippet"><div>Terminal<button type="button" hidden>Copiar</button></div><pre tabindex="0"><code>docker compose config --quiet
+docker compose up -d --no-deps --force-recreate traccar
+docker compose ps traccar</code></pre></div>
+      <p>Confirma que el servicio esté en ejecución. La opción <code>--quiet</code> valida el archivo sin mostrar la configuración privada. Cuando cambies la clave, actualiza ambos extremos y recrea el servicio.</p>
+      <h2 id="paso-7"><span>07</span>Prueba la entrega</h2>
+      <p>Anota <strong>Webhook positions</strong> y <strong>Last accepted position</strong> en Odoo. Envía una posición nueva desde el GPS a Traccar. Si tienes OsmAnd publicado en el puerto local 15055, puedes usar esta muestra sintética con un dispositivo de prueba. Sustituye <code>ID_DE_PRUEBA</code> por su identificador único.</p>
+      <div class="snippet"><div>Terminal · OsmAnd<button type="button" hidden>Copiar</button></div><pre tabindex="0"><code>curl -fsS &quot;http://127.0.0.1:15055/?id=ID_DE_PRUEBA&amp;timestamp=$(date +%s)&amp;lat=0.001&amp;lon=0.002&amp;speed=10&amp;accuracy=4&quot;</code></pre></div>
+      <p>Confirma la posición en el informe GPS de Traccar. <strong>Antes de importar el historial</strong>, recarga la conexión en Odoo. El contador debe aumentar y la hora debe cambiar. En <strong>Fleet GPS</strong>, compara el vehículo, la hora UTC y la velocidad. Los 10 nudos del ejemplo equivalen a 18,52 km/h.</p>
+      <a class="screen" href="../capturas/webhooks/positions.png"><img loading="lazy" src="../capturas/webhooks/positions.png" alt="Nueve posiciones automáticas del recorrido de prueba">Nueve posiciones automáticas del recorrido de prueba · Ampliar ↗</a>
+      <p>Ejecuta <strong>Import positions</strong> dos veces para el mismo intervalo cerrado. La segunda consulta debe conservar el total. Kiseki puede sustituir el identificador provisional cero por el definitivo sin duplicar la posición.</p>
+      <h2 id="diagnostico">Diagnóstico HTTP</h2>
+      <p>Si el contador no cambia, consulta el estado del POST en el proxy de Odoo. Si no aparece ninguna solicitud, revisa la URL, la red, el certificado y la configuración del servicio.</p>
+      <dl>
+        <dt>200</dt><dd><code>imported: 1</code> indica una inserción. Con <code>imported: 0</code> la posición ya existía.</dd>
+        <dt>400</dt><dd>Revisa los identificadores, las coordenadas y la fecha con zona horaria.</dd>
+        <dt>401</dt><dd>Comprueba la conexión activa, el receptor habilitado y la clave de la cabecera.</dd>
+        <dt>409</dt><dd>Verifica que solo un vehículo de la compañía coincida con el ID numérico y el identificador único del dispositivo.</dd>
+        <dt>415</dt><dd>Confirma que Traccar envíe <code>application/json</code>.</dd>
+        <dt>503</dt><dd>Reintenta la entrega. Si faltan muestras, recupera el intervalo desde el historial.</dd>
+      </dl>
+      <h2 id="laboratorio">Laboratorio local</h2>
+      <p>Si tienes los scripts del proyecto Kiseki, puedes reproducir la prueba en un entorno aislado con Docker Compose, Python 3 con <code>requests</code>, Node.js y Google Chrome. El laboratorio configura el reenvío automáticamente y desactiva las tareas programadas de Odoo.</p>
+      <p>Desde la raíz del proyecto, ajusta la ruta de Python y ejecuta este bloque solo la primera vez.</p>
+      <div class="snippet"><div>Primera instalación<button type="button" hidden>Copiar</button></div><pre tabindex="0"><code>npm install --prefix .local/qa --ignore-scripts playwright-core
+PYTHON=/ruta/odoo/.venv/bin/python scripts/live_lab.sh init</code></pre></div>
+      <p>Si ya está inicializado, usa <code>scripts/live_lab.sh start</code> en su lugar. Comprueba los servicios, envía nueve señales, compara las interfaces e importa dos veces las últimas 24 horas.</p>
+      <div class="snippet"><div>Prueba en Chrome<button type="button" hidden>Copiar</button></div><pre tabindex="0"><code>scripts/live_lab.sh status
+scripts/live_lab.sh send
+scripts/live_lab.sh check
+scripts/live_lab.sh backfill</code></pre></div>
+      <p>Espera al menos un minuto entre recorridos. En la prueba publicada, el historial recuperó dos señales previas del diagnóstico. Por eso aparecen once posiciones únicas. En un entorno nuevo, el primer recorrido genera nueve.</p>
+      <a class="cta" href="../#webhooks">Ver las ocho capturas <span>→</span></a>
+    </div>
+  </div>
+</main>
+<footer class="wrap"><a href="../">← Kiseki</a><a href="/">Mangrovex ↗</a></footer>
+<script>
+if (navigator.clipboard) document.querySelectorAll('.snippet button').forEach(button => {
+  const code = button.closest('.snippet').querySelector('code');
+  button.hidden = false;
+  button.setAttribute('aria-live', 'polite');
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copiado';
+    } catch {
+      window.getSelection().selectAllChildren(code);
+      button.textContent = 'Copia el texto seleccionado';
+    }
+    setTimeout(() => button.textContent = 'Copiar', 2500);
+  });
+});
+</script>
+</body>
+</html>
