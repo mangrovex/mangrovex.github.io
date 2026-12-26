@@ -94,8 +94,10 @@ nav{gap:15px;font-size:14px}
 }
 .link-check{margin:0 0 28px;background:#e8eee8;border-radius:16px}
 .link-check summary{cursor:pointer;font-weight:700;padding:17px 22px}
-.link-check>div{display:grid;grid-template-columns:1fr 1.6fr;gap:28px;align-items:center;padding:6px 22px 22px}
+.link-check>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:6px 22px 22px}
+.link-check>div>div{display:flex;flex-direction:column;gap:14px}
+.link-check h3{margin:0;font-size:21px;line-height:1.2}
 .link-check p{font-size:16px;overflow-wrap:anywhere}
-.link-check a{font-size:14px;text-align:center}
+.link-check a{margin-top:auto;font-size:14px;text-align:center}
 .link-check img{display:block;width:100%;height:auto;margin-bottom:10px;border-radius:8px}
 @media(max-width:840px){.link-check>div{grid-template-columns:1fr;gap:16px}}

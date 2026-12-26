@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://mangrovex.github.io/kiseki/">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="/assets/site-typography.css">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 </head>
 <body>
 <header class="wrap">
@@ -84,15 +84,34 @@
   <section class="wrap gallery" id="modulo" aria-labelledby="module-title">
     <div class="label">Odoo 20 Community · Kiseki 20.0.1.2.1</div>
     <h2 id="module-title">De la ficha de Kiseki a la guía</h2>
-    <p>En Chrome comprobamos que el enlace «De la ficha de Kiseki a la guía» de Odoo 20 abre esta sección y que desde aquí se puede acceder a la guía de webhooks. Las capturas usan datos de prueba.</p>
+    <p>En Chrome seguimos el segundo enlace de la descripción de Kiseki en Odoo 20. Llegamos a esta galería, revisamos sus tres capturas y abrimos la <a href="webhooks/">guía de webhooks de siete pasos</a>. La prueba usa datos sintéticos.</p>
     <details class="link-check">
       <summary>Ver la comprobación del enlace desde Odoo 20</summary>
       <div>
-        <p>Al pulsar el segundo enlace de la ficha, Chrome abrió <code>mangrovex.github.io/kiseki/#modulo</code> con el título de la sección a la vista. Recorrimos las tres capturas y abrimos la guía de siete pasos. Esta imagen muestra la galería tal como aparecía durante la prueba.</p>
-        <a href="capturas/modulo/kiseki-section.png" target="_blank" rel="noopener">
-          <img loading="lazy" src="capturas/modulo/kiseki-section.png" width="1420" height="940" alt="Sección De la ficha de Kiseki a la guía al llegar desde Odoo, con la primera captura seleccionada y el botón para abrir la guía.">
-          Ampliar resultado de la prueba ↗
-        </a>
+        <div>
+          <h3>01 · Descripción en Odoo</h3>
+          <p>La ficha explica qué enlace abre la guía y cuál lleva a la galería.</p>
+          <a href="capturas/modulo/gallery-module-description.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="capturas/modulo/gallery-module-description.png" width="1420" height="1190" alt="Descripción del addon en Odoo 20 con la imagen de los dos enlaces sobre el mapa.">
+            Ampliar captura ↗
+          </a>
+        </div>
+        <div>
+          <h3>02 · Validación en la ficha</h3>
+          <p>La sección «Validación del enlace en Chrome» muestra la página de destino dentro de la descripción del addon.</p>
+          <a href="capturas/modulo/gallery-module-section.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="capturas/modulo/gallery-module-section.png" width="1420" height="1190" alt="Vista de Odoo 20 con el resultado de la comprobación y la captura de la galería.">
+            Ampliar captura ↗
+          </a>
+        </div>
+        <div>
+          <h3>03 · Llegada a la galería</h3>
+          <p>Al pulsar «De la ficha de Kiseki a la guía», el navegador mostró el título de esta sección y el botón «Abrir guía de webhooks».</p>
+          <a href="capturas/modulo/gallery-verified-section.png" target="_blank" rel="noopener">
+            <img loading="lazy" src="capturas/modulo/gallery-verified-section.png" width="1420" height="1190" alt="Galería pública al llegar desde Odoo durante la prueba en Chrome, con la ficha seleccionada.">
+            Ampliar captura ↗
+          </a>
+        </div>
       </div>
     </details>
     <div class="choices" role="group" aria-label="Acceso a la guía desde Odoo" hidden>
@@ -102,14 +121,14 @@
     </div>
     <div aria-live="polite">
       <article class="capture" id="module-description">
-        <a href="capturas/modulo/kiseki-link.png" target="_blank" rel="noopener" aria-label="Ampliar captura de ficha del módulo en otra pestaña">
-          <img loading="lazy" src="capturas/modulo/kiseki-link.png" width="1420" height="940" alt="Ficha de Kiseki en Odoo 20 con dos enlaces sobre el mapa de Traccar, uno a la guía y otro a esta galería.">
+        <a href="capturas/modulo/gallery-verified-link.png" target="_blank" rel="noopener" aria-label="Ampliar captura de ficha del módulo en otra pestaña">
+          <img loading="lazy" src="capturas/modulo/gallery-verified-link.png" width="1420" height="1190" alt="Ficha de Kiseki en Odoo 20 con dos enlaces sobre el mapa de Traccar, uno a la guía y otro a esta galería.">
         </a>
         <div>
           <small>01 / 03 · Ficha del módulo</small>
           <h3>Dos enlaces en la ficha</h3>
           <p>En Aplicaciones, abre la ficha de Kiseki. Bajo «De Traccar a Odoo 20 por webhook», el primer enlace abre la guía de configuración y el segundo te lleva a esta galería.</p>
-          <a href="capturas/modulo/kiseki-link.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          <a href="capturas/modulo/gallery-verified-link.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
           <a class="cta" href="webhooks/">Abrir guía de webhooks <span>→</span></a>
         </div>
       </article>
@@ -126,14 +145,14 @@
         </div>
       </article>
       <article class="capture" id="module-guide">
-        <a href="capturas/modulo/module-guide.png" target="_blank" rel="noopener" aria-label="Ampliar captura de guía de configuración en otra pestaña">
-          <img loading="lazy" src="capturas/modulo/module-guide.png" width="1420" height="940" alt="Guía de webhooks de Traccar a Odoo 20 abierta en Chrome desde la descripción del módulo.">
+        <a href="capturas/modulo/gallery-guide.png" target="_blank" rel="noopener" aria-label="Ampliar captura de guía de configuración en otra pestaña">
+          <img loading="lazy" src="capturas/modulo/gallery-guide.png" width="1420" height="1190" alt="Guía de webhooks abierta desde la galería en Chrome con el índice de los siete pasos.">
         </a>
         <div>
           <small>03 / 03 · Guía de configuración</small>
           <h3>Del enlace a la guía</h3>
-          <p>El botón «Abrir guía de webhooks» lleva a la misma guía de siete pasos que el primer enlace de Odoo. Incluye los bloques para Docker Compose, una señal GPS de prueba y el diagnóstico de las respuestas HTTP.</p>
-          <a href="capturas/modulo/module-guide.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
+          <p>Pulsamos «Abrir guía de webhooks» y comprobamos que la guía cargó hasta el paso 7, «Prueba la entrega». Incluye los bloques para Docker Compose, una señal GPS de prueba y el diagnóstico de las respuestas HTTP.</p>
+          <a href="capturas/modulo/gallery-guide.png" target="_blank" rel="noopener">Ampliar captura ↗</a>
           <a class="cta" href="webhooks/">Abrir guía de webhooks <span>→</span></a>
         </div>
       </article>
