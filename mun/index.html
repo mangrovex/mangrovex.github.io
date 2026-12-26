@@ -20,11 +20,11 @@
 <section><small>SOLICITUD DE EJEMPLO</small><pre id="req">GET /contactos/res.partner/42
 Accept: application/vnd.api+json</pre></section>
 <section><small>RESPUESTA ILUSTRATIVA</small><pre id="res">{
-  "data": {
+  "data": [{
     "type": "res.partner",
     "id": "42",
     "attributes": { "name": "Ana Sol" }
-  }
+  }]
 }</pre></section></div>
 </article></div>
 <div class="grid" id="modulos">
@@ -36,7 +36,7 @@ Accept: application/vnd.api+json</pre></section>
 <script>
 const buttons=document.querySelectorAll('button');
 const req=document.querySelector('#req'),res=document.querySelector('#res');
-const examples=[[req.textContent,res.textContent],['POST /consulta\n\n{ ResPartner(id: 42) { name } }',JSON.stringify({data:{ResPartner:[{name:'Ana Sol'}]}},null,2)]];
+const examples=[[req.textContent,res.textContent],['POST /consulta\nContent-Type: application/json\n\n{"query":"{ ResPartner(id: 42) { name } }"}',JSON.stringify({data:{ResPartner:[{name:'Ana Sol'}]}},null,2)]];
 buttons.forEach((b,i)=>b.onclick=()=>{
  buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
  [req.textContent,res.textContent]=examples[i];
