@@ -62,7 +62,7 @@ dt{font-weight:800}
 .metrics{background:#cafa7d;color:#062f39;border-radius:18px;padding:clamp(18px,3.5vw,50px) 0;margin-bottom:32px}
 .metrics div{display:flex;flex:1;flex-direction:column-reverse;text-align:center}
 .metrics div+div{border-left:1px solid #609852}
-.metrics dd{font-size:clamp(46px,7vw,96px);font-weight:800;line-height:1.1;letter-spacing:-.05em;color:inherit}
+.metrics dd{font-size:clamp(29px,6vw,84px);font-weight:800;line-height:1.1;letter-spacing:-.05em;color:inherit}
 #pruebas p{max-width:840px}
 .coverage{margin:30px 0 54px;border-bottom:1px solid #457177}
 .coverage ul{columns:2;overflow-wrap:anywhere;color:#d6e8e3;font-size:16px}
@@ -76,3 +76,8 @@ dt{font-weight:800}
  .tree{font-size:14px}.metrics dt{font-size:13px;line-height:1.3;min-height:2.6em;max-width:95px;margin:auto}
  .coverage ul{columns:1}.coverage summary{font-size:16px}.checks dd{font-size:16px}
 }
+#catalog dl div{scroll-margin-top:24px}
+#catalog dl div:target{background:#0c424a;box-shadow:0 0 0 6px #0c424a}
+.tree summary{font-weight:inherit}
+.tree>ul>li>details>summary{font-weight:800}
+@media(max-width:420px){.tree ul{padding-left:1.1em}.tree summary{flex-wrap:wrap}}
