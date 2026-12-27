@@ -26,3 +26,20 @@ plan.addEventListener("reset", () => requestAnimationFrame(updatePlan));
 document.querySelector("#print").addEventListener("click", () => window.print());
 window.addEventListener("pageshow", updatePlan);
 updatePlan();
+
+const preview = document.querySelector("#preview");
+const scheme = preview.querySelector("#scheme");
+scheme.addEventListener("click", () => {
+    scheme.setAttribute("aria-pressed", String(preview.classList.toggle("night")));
+});
+
+const metrics = preview.querySelectorAll("[data-view]");
+for (const metric of metrics) {
+    metric.addEventListener("click", () => {
+        for (const item of metrics) {
+            const active = item === metric;
+            item.setAttribute("aria-pressed", String(active));
+            document.getElementById(item.dataset.view).hidden = !active;
+        }
+    });
+}
