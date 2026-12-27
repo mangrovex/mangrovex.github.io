@@ -35,11 +35,16 @@ ul{padding:0;margin:10px 0 20px}
 li{padding:10px 0;border-bottom:1px solid #42615b}
 .tip{font-size:15px}
 #modulos{padding:54px 0;border-top:1px solid var(--line)}
-#modulos h2,aside h2{font:normal clamp(36px,5vw,64px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:16px 0 36px}
+#modulos h2,.workflow h2,aside h2{font:normal clamp(36px,5vw,64px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:16px 0 36px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 article{padding:26px;background:white;border:1px solid var(--line);border-radius:14px}
 article span{color:#227463;text-transform:uppercase}
 h3{font-size:24px;margin:22px 0 6px;letter-spacing:-.04em}
+.workflow{border-top:1px solid var(--line);padding:48px 0}
+.workflow ol{padding:0;list-style:decimal inside;margin:0 0 24px}
+.workflow li{display:list-item;padding:14px 0;border-color:var(--line)}
+.workflow li::marker{font-weight:700;color:#227463}
+.workflow p{max-width:820px}
 aside{background:#e0efdb;border-radius:16px;padding:4%;margin-bottom:28px}
 aside h2{font-size:34px;margin:0 0 14px}
 aside p{max-width:820px}

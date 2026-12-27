@@ -979,7 +979,7 @@
     },
     {
       "name": "runakuna",
-      "desc": "Servicio de búsqueda y comparación de entidades basado en la API de código abierto yente.",
+      "desc": "Seis módulos de Odoo 20 Community para gestionar listas, buscar con Tantivy y revisar coincidencias de personas y organizaciones.",
       "vis": "private"
     },
     {

@@ -337,6 +337,5 @@ private_descriptions:
     de Odoo.
   pos_cr: Personalización del punto de venta de Odoo 17 para operar con dos monedas.
   rizoma: Suite para gestionar procesos de medicina prepagada en Odoo.
-  runakuna: Servicio de búsqueda y comparación de entidades basado en la API de código
-    abierto yente.
+  runakuna: Seis módulos de Odoo 20 Community para gestionar listas, buscar con Tantivy y revisar coincidencias de personas y organizaciones.
   teudoo: Suite de Odoo 19 para la gestión de operaciones de agentes de carga y logística.

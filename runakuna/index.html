@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runakuna · Cotejo de entidades en Odoo 20 Community</title>
-<meta name="description" content="Explora cómo comparar nombres, fechas y países con Runakuna. Seis módulos para investigar coincidencias desde Odoo 20 Community.">
+<meta name="description" content="Runakuna reúne seis módulos de Odoo 20 Community para cotejar contactos y gestionar listas. Prueba la demostración y conoce la búsqueda local con Tantivy.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://mangrovex.github.io/runakuna/">
@@ -16,7 +16,7 @@
 <section class="hero">
 <div class="intro"><div class="eyebrow">ODOO 20 COMMUNITY</div>
 <h1>Un nombre,<br>varias <em>pistas.</em></h1>
-<p>Busca personas y organizaciones en tus listas. Compara cada coincidencia con los datos del contacto antes de tomar una decisión.</p>
+<p>Busca personas y organizaciones en tus listas desde Odoo. Compara el país y el año de nacimiento para distinguir a quienes comparten un nombre.</p>
 <a class="action" href="#ejemplo">Probar el cotejo ↓</a>
 </div>
 <div class="demo" id="ejemplo">
@@ -37,10 +37,20 @@
 <article><span>01 / Recopilar</span><h3>Zavod</h3><p>Configura los recolectores y programa la actualización de las fuentes que utilizas.</p></article>
 <article><span>02 / Estructurar</span><h3>FollowTheMoney</h3><p>Conserva nombres, identificadores y relaciones en un formato común.</p></article>
 <article><span>03 / Vincular</span><h3>Nomenklatura</h3><p>Revisa registros duplicados y enriquece las fichas de entidades.</p></article>
-<article><span>04 / Buscar</span><h3>Yente</h3><p>Consulta frases, variantes de nombres y rangos de fechas en el índice local de PostgreSQL.</p></article>
+<article><span>04 / Buscar</span><h3>Yente</h3><p>Busca nombres y alias con Tantivy. Combina frases, fechas y filtros en PostgreSQL para afinar los resultados.</p></article>
 <article><span>05 / Comparar</span><h3>Screening</h3><p>Examina candidatos y consulta el historial de búsquedas de tu empresa.</p></article>
 <article><span>06 / Revisar</span><h3>Contactos</h3><p>Inicia el cotejo desde la ficha de una persona o compañía en Odoo.</p></article>
 </div></section>
+<section class="workflow" aria-labelledby="local">
+<div class="eyebrow">EN ODOO 20 COMMUNITY</div>
+<h2 id="local">Cómo empezar con una lista</h2>
+<ol>
+<li><strong>Prepara los datos.</strong> Importa una lista de tu empresa en formato FollowTheMoney o programa un recolector de Zavod.</li>
+<li><strong>Elige dónde buscar.</strong> Abre Nueva consulta desde Odoo y selecciona la lista de empresa o un catálogo sincronizado.</li>
+<li><strong>Revisa las coincidencias.</strong> Compara identificadores y fuentes antes de registrar tu decisión en el historial.</li>
+</ol>
+<p>Yente indexa los catálogos con Tantivy dentro de Odoo. PostgreSQL conserva las entidades y el historial de revisión. La búsqueda local funciona sin Java ni Elasticsearch.</p>
+</section>
 <aside><h2>¿Qué muestra el ejemplo?</h2><p>La demostración filtra tres fichas inventadas en tu navegador. Ignora las tildes del nombre y compara el país y el año de nacimiento que selecciones. No consulta listas reales ni ejecuta el motor de Odoo. Incluso con una sola coincidencia, hace falta verificar la identidad y la fuente.</p></aside>
 </main>
 <footer>Runakuna <a href="../">mangrovex.github.io ↗</a></footer>
