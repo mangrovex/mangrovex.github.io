@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Haedo · Gestión académica en Odoo 20 Community</title>
-<meta name="description" content="Explora Haedo en Odoo 20 Community, sus 10 módulos, ReportBro Designer y Lib 3.13.0 y los resultados de las pruebas.">
+<meta name="description" content="Explora Haedo en Odoo 20 Community, sus 11 módulos y las pruebas de integración. Descarga actas e informes de ReportBro en PDF y XLSX.">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=20-4">
+<link rel="stylesheet" href="style.css?v=20-5">
 </head>
 <body>
 <header><a href="../"><img src="icon.svg" alt="" width="39" height="39">Mangrovex</a><nav aria-label="Secciones">
-<a href="#recorrido">Recorrido</a><a href="#estructura">Estructura</a><a href="#modulos">Módulos</a><a href="#pruebas">Pruebas</a>
+<a href="#recorrido">Recorrido</a><a href="#ejemplos">Ejemplos</a><a href="#estructura">Estructura</a><a href="#modulos">Módulos</a><a href="#pruebas">Pruebas</a>
 </nav></header>
 <main>
 <section class="hero">
@@ -55,16 +55,48 @@
 <article aria-live="polite"><small id="stage">PLANIFICACIÓN</small><h3>16 horas previstas</h3><p>La coordinación asigna una docente al curso de Cartografía. El módulo de mapas reúne los contenidos y las horas previstas para cada tema.</p></article>
 </div>
 </section>
+<section id="ejemplos">
+<small>REPORTBRO · CARTOGRAFÍA</small>
+<h2>Actas e informes</h2>
+<p>Estos ejemplos usan datos ficticios. En Haedo, el administrador académico puede descargar cada acta desde la ficha de calificaciones y el informe por área desde el curso.</p>
+<div class="samples">
+<div class="sample">
+<h3>Acta de calificaciones</h3>
+<p>La nota del estudiante en el parámetro de rendimiento académico.</p>
+<div class="mark"><strong>17,00</strong><span>Nota sobre 20</span></div>
+<div class="formats">
+<a href="ejemplos/acta-calificaciones.pdf" download aria-label="Descargar Acta de calificaciones en PDF">PDF <span aria-hidden="true">↓</span></a>
+<a href="ejemplos/acta-calificaciones.xlsx" download aria-label="Descargar Acta de calificaciones en XLSX">XLSX <span aria-hidden="true">↓</span></a>
+</div></div>
+<div class="sample">
+<h3>Acta de notas por contenido</h3>
+<p>Las dos notas del contenido Escala, en el área de Mapas.</p>
+<div class="mark"><strong>18 y 19</strong><span>T.F. y T.I.</span></div>
+<div class="formats">
+<a href="ejemplos/acta-contenido.pdf" download aria-label="Descargar Acta de notas por contenido en PDF">PDF <span aria-hidden="true">↓</span></a>
+<a href="ejemplos/acta-contenido.xlsx" download aria-label="Descargar Acta de notas por contenido en XLSX">XLSX <span aria-hidden="true">↓</span></a>
+</div></div>
+<div class="sample">
+<h3>Informe por área de conocimiento</h3>
+<p>El promedio de T.F. y T.I. por estudiante y contenido. Solo incluye notas publicadas o aprobadas.</p>
+<div class="mark"><strong>18,50</strong><span>Promedio sobre 20</span></div>
+<div class="formats">
+<a href="ejemplos/informe-areas.pdf" download aria-label="Descargar Informe por área de conocimiento en PDF">PDF <span aria-hidden="true">↓</span></a>
+<a href="ejemplos/informe-areas.xlsx" download aria-label="Descargar Informe por área de conocimiento en XLSX">XLSX <span aria-hidden="true">↓</span></a>
+</div></div>
+</div>
+</section>
 <section id="estructura">
 <small>ODOO 20 COMMUNITY</small>
 <h2>Árbol del proyecto</h2>
 <div class="structure">
 <div class="tree"><strong>haedo/</strong><ul>
-<li><details open><summary>addons/ <span>7 módulos</span></summary><ul>
+<li><details open><summary>addons/ <span>8 módulos</span></summary><ul>
 <li><details><summary>sie/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>data/</li><li>models/</li><li>security/</li><li>static/</li><li>tests/</li><li>tools/</li><li>views/</li><li><a href="#sie">Ver función ↓</a></li></ul></details></li>
 <li><details><summary>sie_contact_info/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>i18n/</li><li>models/</li><li>readme/</li><li>static/</li><li>tests/</li><li>views/</li><li><a href="#sie_contact_info">Ver función ↓</a></li></ul></details></li>
 <li><details><summary>sie_faculty_education/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>models/</li><li>security/</li><li>static/</li><li>views/</li><li><a href="#sie_faculty_education">Ver función ↓</a></li></ul></details></li>
 <li><details><summary>sie_report/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>report/</li><li><a href="#sie_report">Ver función ↓</a></li></ul></details></li>
+<li><details><summary>sie_report_bro/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>README.md</li><li>controllers/</li><li>data/</li><li>models/</li><li>tests/</li><li>views/</li><li><a href="#sie_report_bro">Ver función ↓</a></li></ul></details></li>
 <li><details><summary>sie_score/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>i18n/</li><li>models/</li><li>report/</li><li>security/</li><li>views/</li><li><a href="#sie_score">Ver función ↓</a></li></ul></details></li>
 <li><details><summary>sie_timekeeping/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>i18n/</li><li>models/</li><li>security/</li><li>views/</li><li><a href="#sie_timekeeping">Ver función ↓</a></li></ul></details></li>
 <li><details><summary>sie_web/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>views/</li><li><a href="#sie_web">Ver función ↓</a></li></ul></details></li>
@@ -81,14 +113,14 @@
 </ul></div>
 <div class="notes">
 <h3>Dos rutas de módulos</h3>
-<p>Haedo carga siete módulos académicos desde <code>addons/</code>. El tema, la localización ecuatoriana y ReportBro están en <code>third_party/apps_store/</code>. Despliega cada módulo para explorar sus archivos y carpetas.</p>
+<p>Haedo carga ocho módulos académicos desde <code>addons/</code>. El tema, la localización ecuatoriana y ReportBro están en <code>third_party/apps_store/</code>. Despliega cada módulo para explorar sus archivos y carpetas.</p>
 <h3 id="reportbro">ReportBro en Odoo 20</h3>
 <p>El módulo <a href="#report_bro">report_bro</a> 20.0.1.1.0 conecta el editor del navegador con el motor de informes de Odoo.</p>
 <dl class="versions">
 <div><dt><a href="https://github.com/jobsta/reportbro-designer/releases/tag/v3.13.0">ReportBro Designer ↗</a></dt><dd>3.13.0</dd></div>
 <div><dt><a href="https://github.com/jobsta/reportbro-lib/tree/v3.13.0">ReportBro Lib ↗</a></dt><dd>3.13.0</dd></div>
 </dl>
-<p>Designer permite editar plantillas y ver el resultado. Lib genera los archivos PDF y XLSX en el servidor de Haedo.</p>
+<p>Designer permite editar plantillas y ver el resultado. Lib genera los archivos PDF y XLSX en el servidor de Haedo. Odoo activa <a href="#sie_report_bro">sie_report_bro</a> cuando están instalados <code>sie_score</code>, <code>sie_report</code> y <code>report_bro</code>. Los PDF de QWeb siguen disponibles en Imprimir.</p>
 <h3 id="fusiones">Tres fusiones</h3>
 <p><a href="#sie">sie</a> reúne la aplicación, los menús y los modelos académicos que antes se repartían entre <code>sie</code>, <code>sie_app</code> y <code>sie_core</code>.</p>
 <p><a href="#l10n_ec_city">l10n_ec_city</a> incorpora <code>base_location</code> y concentra los datos geográficos de Ecuador.</p>
@@ -97,18 +129,19 @@
 </section>
 <section id="modulos">
 <small>CATÁLOGO · ODOO 20 COMMUNITY</small>
-<h2>10 módulos activos</h2>
+<h2>11 módulos activos</h2>
 <div class="search" hidden><label for="find">Buscar por función, nombre actual o anterior</label>
 <input type="search" id="find" placeholder="Ej. notas, PDF o sie_core" autocomplete="off">
-<output for="find" aria-live="polite">10 de 10</output></div>
+<output for="find" aria-live="polite">11 de 11</output></div>
 <div id="catalog">
-<details id="academia" open><summary>Gestión académica <span>05</span></summary>
+<details id="academia" open><summary>Gestión académica <span>06</span></summary>
 <dl>
 <div id="sie" data-aliases="sie_app sie_core"><dt>sie</dt><dd>Escuelas, cursos, estudiantes, matrículas e historial académico.</dd></div>
 <div id="sie_faculty_education"><dt>sie_faculty_education</dt><dd>Formación académica de los docentes.</dd></div>
 <div id="sie_timekeeping"><dt>sie_timekeeping</dt><dd>Horas de clase y avance de cada módulo del curso.</dd></div>
 <div id="sie_score"><dt>sie_score</dt><dd>Registro, revisión y aprobación de calificaciones y actas.</dd></div>
 <div id="sie_report"><dt>sie_report</dt><dd>Informe de notas por área de conocimiento.</dd></div>
+<div id="sie_report_bro"><dt>sie_report_bro</dt><dd>Integra sie_score y sie_report con ReportBro para descargar actas e informes por área en PDF y XLSX. <a href="#ejemplos">Ver ejemplos ↑</a></dd></div>
 </dl></details>
 <details id="personas" open><summary>Contactos y localización <span>02</span></summary>
 <dl>
@@ -127,11 +160,15 @@
 <section id="pruebas">
 <small>VERIFICACIÓN LOCAL · <time datetime="2026-12-26">26 DE DICIEMBRE DE 2026</time></small>
 <h2>Resultados de las pruebas</h2>
-<dl class="metrics"><div><dt>Módulos instalados</dt><dd>10/10</dd></div><div><dt>Módulos actualizados</dt><dd>10/10</dd></div><div><dt>Pruebas aprobadas</dt><dd>11/11</dd></div></dl>
-<p>La instalación limpia de Odoo 20 Community terminó con 11 pruebas automatizadas aprobadas, sin fallos ni errores. Después se actualizaron los diez módulos en la misma base aislada. Las comprobaciones de ReportBro se realizaron por separado.</p>
-<details class="coverage"><summary>Módulos con pruebas automatizadas</summary><ul><li>sie</li><li>l10n_ec_city</li><li>sie_contact_info</li></ul></details>
+<dl class="metrics"><div><dt>Instalación</dt><dd>16/16</dd></div><div><dt>Actualización</dt><dd>14/14</dd></div><div><dt>Fallos y errores</dt><dd>0</dd></div></dl>
+<p>Los 11 módulos se instalaron y actualizaron en una base aislada de Odoo 20 Community. Las cifras indican las pruebas automatizadas aprobadas en cada ejecución. Cinco pruebas cubren la integración de <code>sie_report_bro</code>.</p>
+<details class="coverage"><summary>Módulos con pruebas automatizadas</summary><ul><li>sie</li><li>l10n_ec_city</li><li>sie_contact_info</li><li>sie_report_bro</li></ul></details>
 <h3>Comprobaciones de integración</h3>
 <dl class="checks">
+<div><dt>Descargas</dt><dd>En Chromium se descargaron los seis archivos desde los formularios de Odoo y se abrieron las tres vistas previas en ReportBro Designer.</dd></div>
+<div><dt>Notas y promedios</dt><dd>El informe por área excluyó los borradores y las notas en revisión. Las notas 18 y 19 dieron un promedio de 18,50 en PDF y una celda numérica en XLSX.</dd></div>
+<div><dt>Permisos</dt><dd>Un administrador académico pudo exportar sin acceso al diseñador. Odoo rechazó la exportación de un usuario sin permisos académicos.</dd></div>
+<div><dt>Paginación</dt><dd>El acta de 60 filas conservó todos los registros y repitió los encabezados en cada página del PDF.</dd></div>
 <div><dt>Plantillas antiguas</dt><dd>En Chromium se abrió una plantilla del formato anterior, se editó y se guardó. Al volver a abrirla, los cambios seguían presentes.</dd></div>
 <div><dt>PDF y XLSX</dt><dd>ReportBro generó la vista previa y la descarga en ambos formatos. Los dos archivos exportados contenían el nombre del contacto de prueba.</dd></div>
 <div><dt>Protección CSRF</dt><dd>Odoo aceptó la solicitud de vista previa con un token válido (HTTP 200) y rechazó la solicitud sin token (HTTP 400).</dd></div>
@@ -174,7 +211,7 @@ function filterModules(){
   group.querySelector('summary span').textContent=String(hits).padStart(2,'0');
   count+=hits;
  }
- document.querySelector('output').textContent=count+' de 10';
+ document.querySelector('output').textContent=count+' de 11';
  document.querySelector('#empty').hidden=!!count;
 }
 document.querySelector('.search').hidden=false;
