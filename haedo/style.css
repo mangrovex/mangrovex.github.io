@@ -102,3 +102,21 @@ dt{font-weight:800}
 @media(max-width:900px){.samples{grid-template-columns:1fr}.sample p{margin:12px 0 16px}.mark{flex-direction:row;align-items:center;gap:18px;padding:12px 0 18px}.mark strong{font-size:30px}}
 @media(max-width:760px){nav{flex-wrap:wrap;row-gap:12px}}
 @media(max-width:400px){nav{font-size:13px;justify-content:flex-start;column-gap:16px}}
+.see,.pack,.preview{font-weight:800;color:#cafa7d;font-size:16px}
+.see{display:inline-block;margin-top:20px}
+.pack,.preview,.sample form{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pack{width:fit-content;margin:-10px 0 32px}
+.pack span{font-size:14px;border:1px solid #74ae93;border-radius:8px;padding:4px 9px;white-space:nowrap}
+.preview{padding:10px 0;margin:-10px 0 16px;border:0}
+.preview:hover{text-decoration:underline}
+.sample dialog{width:min(560px,92vw);max-width:92vw;max-height:90dvh;overflow:auto;background:#f6f9ec;color:#062f39;border-radius:18px;border:none;padding:clamp(18px,4vw,38px)}
+.sample dialog::backdrop{background:#001d24cf}
+.sample form{margin-bottom:20px}
+.sample form small{color:#17635e}
+.sample form button{flex:none;width:40px;height:40px;text-align:center;padding:0;background:#062f39;color:white;border:0;border-radius:50%;font-size:24px}
+.sample dialog p{color:#23555a;margin:12px 0;font-size:15px}
+.sample dialog dl{margin-top:22px}
+.sample dialog dl div{border-top:1px solid #a2c2bb;padding:12px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sample dialog dd{color:#062f39;font-variant-numeric:tabular-nums}
+.sample dialog dl div:last-child{color:#17635e;font-weight:800}
+body:has(dialog[open]){overflow:hidden}

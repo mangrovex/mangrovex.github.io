@@ -6,7 +6,7 @@
 <title>Haedo · Gestión académica en Odoo 20 Community</title>
 <meta name="description" content="Explora Haedo en Odoo 20 Community, sus 11 módulos y las pruebas de integración. Descarga actas e informes de ReportBro en PDF y XLSX.">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=20-5">
+<link rel="stylesheet" href="style.css?v=20-6">
 </head>
 <body>
 <header><a href="../"><img src="icon.svg" alt="" width="39" height="39">Mangrovex</a><nav aria-label="Secciones">
@@ -17,7 +17,7 @@
 <div><small>GESTIÓN ACADÉMICA</small>
 <h1>Haedo</h1>
 <p>Desde la primera matrícula hasta el acta final, sigue el avance de cada curso en Odoo 20 Community.</p>
-<a class="cta" href="#recorrido">Explorar un curso <span>↓</span></a></div>
+<a class="cta" href="#recorrido">Explorar un curso <span>↓</span></a><a class="see" href="#ejemplos">Ver actas e informes ↓</a></div>
 <svg viewBox="0 0 530 490" role="img" aria-label="Un velero de papel con forma de libro abierto sobre olas, rodeado por una brújula">
 <defs>
 <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#77aca4" opacity=".22"/></pattern>
@@ -58,12 +58,20 @@
 <section id="ejemplos">
 <small>REPORTBRO · CARTOGRAFÍA</small>
 <h2>Actas e informes</h2>
-<p>Estos ejemplos usan datos ficticios. En Haedo, el administrador académico puede descargar cada acta desde la ficha de calificaciones y el informe por área desde el curso.</p>
+<p>Consulta las notas del curso de ejemplo y descarga los documentos que generó ReportBro con datos ficticios. En Odoo, el administrador académico accede a las actas desde Calificaciones y al informe por área desde el curso.</p>
+<a download class="pack" href="ejemplos/haedo-ejemplos.zip">Descargar los 6 archivos <span>ZIP ↓</span></a>
 <div class="samples">
 <div class="sample">
 <h3>Acta de calificaciones</h3>
-<p>La nota del estudiante en el parámetro de rendimiento académico.</p>
+<p>La calificación de rendimiento académico del estudiante en Cartografía.</p>
 <div class="mark"><strong>17,00</strong><span>Nota sobre 20</span></div>
+<button class="preview" aria-haspopup="dialog" aria-controls="acta-calificaciones" aria-label="Vista previa de Acta de calificaciones" hidden>Vista previa <span aria-hidden="true">↗</span></button>
+<dialog id="acta-calificaciones" aria-labelledby="acta-calificaciones-title">
+<form method="dialog"><small>HAEDO · DATOS FICTICIOS</small><button aria-label="Cerrar vista previa" autofocus>×</button></form>
+<h3 id="acta-calificaciones-title">Acta de calificaciones</h3>
+<p>Curso · PERFECCIONAMIENTO MARO-CABOS - 1</p><p>Cartografía · RENDIMIENTO ACADÉMICO</p><p>Docente · ALM-SU PRUEBA LOCAL ANA     |     Estado · Aprobada</p>
+<dl><div><dt>Estudiante</dt><dd>ALM-SU PRUEBA LOCAL LUIS</dd></div><div><dt>Nota</dt><dd>17,00</dd></div></dl>
+</dialog>
 <div class="formats">
 <a href="ejemplos/acta-calificaciones.pdf" download aria-label="Descargar Acta de calificaciones en PDF">PDF <span aria-hidden="true">↓</span></a>
 <a href="ejemplos/acta-calificaciones.xlsx" download aria-label="Descargar Acta de calificaciones en XLSX">XLSX <span aria-hidden="true">↓</span></a>
@@ -72,14 +80,28 @@
 <h3>Acta de notas por contenido</h3>
 <p>Las dos notas del contenido Escala, en el área de Mapas.</p>
 <div class="mark"><strong>18 y 19</strong><span>T.F. y T.I.</span></div>
+<button class="preview" aria-haspopup="dialog" aria-controls="acta-contenido" aria-label="Vista previa de Acta de notas por contenido" hidden>Vista previa <span aria-hidden="true">↗</span></button>
+<dialog id="acta-contenido" aria-labelledby="acta-contenido-title">
+<form method="dialog"><small>HAEDO · DATOS FICTICIOS</small><button aria-label="Cerrar vista previa" autofocus>×</button></form>
+<h3 id="acta-contenido-title">Acta de notas por contenido</h3>
+<p>Curso · PERFECCIONAMIENTO MARO-CABOS - 1</p><p>Cartografía · Escala · Mapas</p><p>Docente · ALM-SU PRUEBA LOCAL ANA     |     Estado · Aprobada</p>
+<dl><div><dt>Estudiante</dt><dd>ALM-SU PRUEBA LOCAL LUIS</dd></div><div><dt>T.F.</dt><dd>18,00</dd></div><div><dt>T.I.</dt><dd>19,00</dd></div></dl>
+</dialog>
 <div class="formats">
 <a href="ejemplos/acta-contenido.pdf" download aria-label="Descargar Acta de notas por contenido en PDF">PDF <span aria-hidden="true">↓</span></a>
 <a href="ejemplos/acta-contenido.xlsx" download aria-label="Descargar Acta de notas por contenido en XLSX">XLSX <span aria-hidden="true">↓</span></a>
 </div></div>
 <div class="sample">
 <h3>Informe por área de conocimiento</h3>
-<p>El promedio de T.F. y T.I. por estudiante y contenido. Solo incluye notas publicadas o aprobadas.</p>
+<p>El promedio de las dos notas por estudiante y contenido. Solo se incluyen notas publicadas o aprobadas.</p>
 <div class="mark"><strong>18,50</strong><span>Promedio sobre 20</span></div>
+<button class="preview" aria-haspopup="dialog" aria-controls="informe-areas" aria-label="Vista previa de Calificaciones por área de conocimiento" hidden>Vista previa <span aria-hidden="true">↗</span></button>
+<dialog id="informe-areas" aria-labelledby="informe-areas-title">
+<form method="dialog"><small>HAEDO · DATOS FICTICIOS</small><button aria-label="Cerrar vista previa" autofocus>×</button></form>
+<h3 id="informe-areas-title">Calificaciones por área de conocimiento</h3>
+<p>Curso · PERFECCIONAMIENTO MARO-CABOS - 1</p><p>Notas publicadas y aprobadas</p>
+<dl><div><dt>Módulo</dt><dd>Cartografía</dd></div><div><dt>Área</dt><dd>Mapas</dd></div><div><dt>Contenido</dt><dd>Escala</dd></div><div><dt>Estudiante</dt><dd>ALM-SU PRUEBA LOCAL LUIS</dd></div><div><dt>Promedio</dt><dd>18,50</dd></div></dl>
+</dialog>
 <div class="formats">
 <a href="ejemplos/informe-areas.pdf" download aria-label="Descargar Informe por área de conocimiento en PDF">PDF <span aria-hidden="true">↓</span></a>
 <a href="ejemplos/informe-areas.xlsx" download aria-label="Descargar Informe por área de conocimiento en XLSX">XLSX <span aria-hidden="true">↓</span></a>
@@ -180,6 +202,12 @@
 </main>
 <footer><a href="../">← Mangrovex</a><a href="../assets/fonts/Mangrovex-OFL.txt">Mangrovex Typeface</a></footer>
 <script>
+for(const button of document.querySelectorAll('.preview')){
+ const dialog=document.getElementById(button.getAttribute('aria-controls'));
+ if(typeof dialog.showModal!=='function') continue;
+ button.hidden=false;
+ button.addEventListener('click',()=>dialog.showModal());
+}
 const stages = [
  [document.querySelector('h3').textContent,document.querySelector('article p').textContent],
  ['Una lista de estudiantes','La secretaría selecciona a quienes cursarán Cartografía. Cuando comienza el curso, cada ficha de estudiante muestra la matrícula activa.'],
@@ -216,7 +244,7 @@ function filterModules(){
 }
 document.querySelector('.search').hidden=false;
 find.addEventListener('input',filterModules);
-document.querySelectorAll('.tree a, .notes a').forEach(link=>link.addEventListener('click',()=>{
+document.querySelectorAll('.tree a, .notes a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
  find.value='';
  filterModules();
 }));
