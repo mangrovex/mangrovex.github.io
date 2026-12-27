@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Haedo · Gestión académica en Odoo 20 Community</title>
-<meta name="description" content="Explora Haedo en Odoo 20 Community, sus 10 módulos, las tres fusiones y las pruebas de instalación y actualización.">
+<meta name="description" content="Explora Haedo en Odoo 20 Community, sus 10 módulos, ReportBro Designer y Lib 3.13.0 y los resultados de las pruebas.">
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=20-3">
+<link rel="stylesheet" href="style.css?v=20-4">
 </head>
 <body>
 <header><a href="../"><img src="icon.svg" alt="" width="39" height="39">Mangrovex</a><nav aria-label="Secciones">
@@ -60,10 +60,7 @@
 <h2>Árbol del proyecto</h2>
 <div class="structure">
 <div class="tree"><strong>haedo/</strong><ul>
-<li><details open><summary>addons/ <span>10 módulos</span></summary><ul>
-<li><details><summary>home_theme/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>controllers/</li><li>doc/</li><li>i18n/</li><li>migrations/</li><li>models/</li><li>security/</li><li>static/</li><li>views/</li><li>wizard/</li><li><a href="#home_theme">Ver función ↓</a></li></ul></details></li>
-<li><details><summary>l10n_ec_city/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>data/</li><li>i18n/</li><li>models/</li><li>security/</li><li>static/</li><li>tests/</li><li>tools/</li><li>views/</li><li><a href="#l10n_ec_city">Ver función ↓</a></li></ul></details></li>
-<li><details><summary>report_bro/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>controllers/</li><li>data/</li><li>models/</li><li>security/</li><li>static/</li><li>views/</li><li><a href="#report_bro">Ver función ↓</a></li></ul></details></li>
+<li><details open><summary>addons/ <span>7 módulos</span></summary><ul>
 <li><details><summary>sie/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>data/</li><li>models/</li><li>security/</li><li>static/</li><li>tests/</li><li>tools/</li><li>views/</li><li><a href="#sie">Ver función ↓</a></li></ul></details></li>
 <li><details><summary>sie_contact_info/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>i18n/</li><li>models/</li><li>readme/</li><li>static/</li><li>tests/</li><li>views/</li><li><a href="#sie_contact_info">Ver función ↓</a></li></ul></details></li>
 <li><details><summary>sie_faculty_education/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>models/</li><li>security/</li><li>static/</li><li>views/</li><li><a href="#sie_faculty_education">Ver función ↓</a></li></ul></details></li>
@@ -72,14 +69,26 @@
 <li><details><summary>sie_timekeeping/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>i18n/</li><li>models/</li><li>security/</li><li>views/</li><li><a href="#sie_timekeeping">Ver función ↓</a></li></ul></details></li>
 <li><details><summary>sie_web/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>views/</li><li><a href="#sie_web">Ver función ↓</a></li></ul></details></li>
 </ul></details></li>
+<li><details open><summary>third_party/</summary><ul>
+<li><details open><summary>apps_store/ <span>3 módulos</span></summary><ul>
+<li><details><summary>home_theme/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>controllers/</li><li>doc/</li><li>i18n/</li><li>migrations/</li><li>models/</li><li>security/</li><li>static/</li><li>views/</li><li>wizard/</li><li><a href="#home_theme">Ver función ↓</a></li></ul></details></li>
+<li><details><summary>l10n_ec_city/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>data/</li><li>i18n/</li><li>models/</li><li>security/</li><li>static/</li><li>tests/</li><li>tools/</li><li>views/</li><li><a href="#l10n_ec_city">Ver función ↓</a></li></ul></details></li>
+<li><details><summary>report_bro/</summary><ul><li>__init__.py</li><li>__manifest__.py</li><li>requirements.txt</li><li>controllers/</li><li>data/</li><li>models/</li><li>security/</li><li>static/</li><li>views/</li><li><a href="#report_bro">Ver función ↓</a></li></ul></details></li>
+</ul></details></li>
+</ul></details></li>
 <li><details><summary>conf/</summary><ul><li>haedo.conf</li><li>haedo.conf.example</li></ul></details></li>
-<li><details><summary>third_party/ <span>Sin módulos</span></summary><ul><li>apps_store/</li></ul></details></li>
 <li>.odoo-version</li><li>LICENSE</li><li>README.md</li>
 </ul></div>
 <div class="notes">
-<h3>Una sola carpeta de módulos</h3>
-<p>Los diez módulos activos están en <code>addons/</code>, incluido ReportBro. Despliega cada módulo para ver sus carpetas y archivos de inicio.</p>
-<p>Cada modelo tiene su propio archivo en <code>models/</code>. Las vistas y los menús van en <code>views/</code>. Las acciones y plantillas de informes QWeb se agrupan en <code>report/</code>.</p>
+<h3>Dos rutas de módulos</h3>
+<p>Haedo carga siete módulos académicos desde <code>addons/</code>. El tema, la localización ecuatoriana y ReportBro están en <code>third_party/apps_store/</code>. Despliega cada módulo para explorar sus archivos y carpetas.</p>
+<h3 id="reportbro">ReportBro en Odoo 20</h3>
+<p>El módulo <a href="#report_bro">report_bro</a> 20.0.1.1.0 conecta el editor del navegador con el motor de informes de Odoo.</p>
+<dl class="versions">
+<div><dt><a href="https://github.com/jobsta/reportbro-designer/releases/tag/v3.13.0">ReportBro Designer ↗</a></dt><dd>3.13.0</dd></div>
+<div><dt><a href="https://github.com/jobsta/reportbro-lib/tree/v3.13.0">ReportBro Lib ↗</a></dt><dd>3.13.0</dd></div>
+</dl>
+<p>Designer permite editar plantillas y ver el resultado. Lib genera los archivos PDF y XLSX en el servidor de Haedo.</p>
 <h3 id="fusiones">Tres fusiones</h3>
 <p><a href="#sie">sie</a> reúne la aplicación, los menús y los modelos académicos que antes se repartían entre <code>sie</code>, <code>sie_app</code> y <code>sie_core</code>.</p>
 <p><a href="#l10n_ec_city">l10n_ec_city</a> incorpora <code>base_location</code> y concentra los datos geográficos de Ecuador.</p>
@@ -87,7 +96,7 @@
 </div></div>
 </section>
 <section id="modulos">
-<small>CATÁLOGO · ADDONS</small>
+<small>CATÁLOGO · ODOO 20 COMMUNITY</small>
 <h2>10 módulos activos</h2>
 <div class="search" hidden><label for="find">Buscar por función, nombre actual o anterior</label>
 <input type="search" id="find" placeholder="Ej. notas, PDF o sie_core" autocomplete="off">
@@ -108,7 +117,7 @@
 </dl></details>
 <details id="interfaces" open><summary>Informes e interfaz <span>03</span></summary>
 <dl>
-<div id="report_bro"><dt>report_bro</dt><dd>Diseño de plantillas y generación de documentos PDF y XLSX.</dd></div>
+<div id="report_bro"><dt>report_bro</dt><dd>Plantillas en ReportBro Designer y generación de PDF y XLSX con ReportBro Lib. <a href="#reportbro">Ver versiones ↑</a></dd></div>
 <div id="home_theme"><dt>home_theme</dt><dd>Pantalla de inicio, orden de las aplicaciones y preferencias visuales.</dd></div>
 <div id="sie_web"><dt>sie_web</dt><dd>Página de Haedo en Website de Odoo. Se crea como borrador en /haedo.</dd></div>
 </dl></details>
@@ -118,16 +127,17 @@
 <section id="pruebas">
 <small>VERIFICACIÓN LOCAL · <time datetime="2026-12-26">26 DE DICIEMBRE DE 2026</time></small>
 <h2>Resultados de las pruebas</h2>
-<dl class="metrics"><div><dt>Instalación</dt><dd>11/11</dd></div><div><dt>Actualización</dt><dd>9/9</dd></div><div><dt>Fallos y errores</dt><dd>0</dd></div></dl>
-<p>Los diez módulos se instalaron y actualizaron en bases aisladas de Odoo 20 Community. Las cifras muestran las pruebas automatizadas aprobadas en cada ejecución. Algunas se ejecutaron en ambas.</p>
+<dl class="metrics"><div><dt>Módulos instalados</dt><dd>10/10</dd></div><div><dt>Módulos actualizados</dt><dd>10/10</dd></div><div><dt>Pruebas aprobadas</dt><dd>11/11</dd></div></dl>
+<p>La instalación limpia de Odoo 20 Community terminó con 11 pruebas automatizadas aprobadas, sin fallos ni errores. Después se actualizaron los diez módulos en la misma base aislada. Las comprobaciones de ReportBro se realizaron por separado.</p>
 <details class="coverage"><summary>Módulos con pruebas automatizadas</summary><ul><li>sie</li><li>l10n_ec_city</li><li>sie_contact_info</li></ul></details>
 <h3>Comprobaciones de integración</h3>
 <dl class="checks">
-<div><dt>Estructura</dt><dd>Los 1.818 registros XML conservaron su contenido y sus identificadores tras la reorganización.</dd></div>
+<div><dt>Plantillas antiguas</dt><dd>En Chromium se abrió una plantilla del formato anterior, se editó y se guardó. Al volver a abrirla, los cambios seguían presentes.</dd></div>
+<div><dt>PDF y XLSX</dt><dd>ReportBro generó la vista previa y la descarga en ambos formatos. Los dos archivos exportados contenían el nombre del contacto de prueba.</dd></div>
+<div><dt>Protección CSRF</dt><dd>Odoo aceptó la solicitud de vista previa con un token válido (HTTP 200) y rechazó la solicitud sin token (HTTP 400).</dd></div>
 <div><dt>Gestión académica</dt><dd>Se verificaron la matrícula, el historial estudiantil, la formación docente, el registro de horas, la aprobación de notas y el cierre del curso.</dd></div>
 <div><dt>Contactos</dt><dd>Se comprobó la pestaña de información personal y la relación de la parroquia con la ciudad y la provincia.</dd></div>
-<div><dt>Informes</dt><dd>Se generaron tres PDF con QWeb. Los documentos PDF y XLSX de ReportBro incluyeron el nombre del contacto de prueba.</dd></div>
-<div><dt>Navegador</dt><dd>Tras actualizar una base con la estructura anterior, se abrió la lista de estudiantes y la página de Haedo en borrador. En ReportBro se guardó una plantilla y se comprobó la vista previa.</dd></div>
+<div><dt>Informes QWeb</dt><dd>Se generaron tres PDF con las calificaciones y el informe por área de conocimiento.</dd></div>
 </dl>
 </section>
 </main>

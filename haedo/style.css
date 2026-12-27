@@ -81,3 +81,9 @@ dt{font-weight:800}
 .tree summary{font-weight:inherit}
 .tree>ul>li>details>summary{font-weight:800}
 @media(max-width:420px){.tree ul{padding-left:1.1em}.tree summary{flex-wrap:wrap}}
+.versions{border-bottom:1px solid #457177}
+.versions div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid #457177}
+.versions dd{font-weight:800;font-variant-numeric:tabular-nums}
+#report_bro a{color:#cafa7d;white-space:nowrap}
+#reportbro{scroll-margin-top:24px}
+@media(max-width:420px){.versions{font-size:15px}.metrics dt{font-size:12px}}
