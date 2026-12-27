@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runakuna · Cotejo de entidades en Odoo 20 Community</title>
+<meta name="description" content="Explora cómo comparar nombres, fechas y países con Runakuna. Seis módulos para investigar coincidencias desde Odoo 20 Community.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://mangrovex.github.io/runakuna/">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="icon.svg" width="40" height="40" alt="">Runakuna</a>
+<nav><a href="#modulos">Módulos</a><a href="../#iniciativas">Más proyectos ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="intro"><div class="eyebrow">ODOO 20 COMMUNITY</div>
+<h1>Un nombre,<br>varias <em>pistas.</em></h1>
+<p>Busca personas y organizaciones en tus listas. Compara cada coincidencia con los datos del contacto antes de tomar una decisión.</p>
+<a class="action" href="#ejemplo">Probar el cotejo ↓</a>
+</div>
+<div class="demo" id="ejemplo">
+<div class="bar"><b>Comparar contacto</b><span>DEMO LOCAL</span></div>
+<div class="person"><div id="avatar" aria-hidden="true">AL</div><div><small>Contacto de ejemplo</small><h2 id="contact">Ana López</h2></div></div>
+<p class="hint">Elige qué datos incluir en la consulta.</p>
+<div class="filters"><button aria-pressed="true" disabled>Nombre</button><button id="country" aria-pressed="true">Ecuador</button><button id="year" aria-pressed="false">1987</button></div>
+<div aria-live="polite"><div class="bar count"><strong id="total"></strong><span>LISTA FICTICIA</span></div>
+<ul id="list"></ul>
+<p class="tip" id="tip"></p></div>
+<noscript>Activa JavaScript para usar el ejemplo.</noscript>
+</div>
+</section>
+<section id="modulos">
+<div class="eyebrow">SEIS MÓDULOS</div>
+<h2>Del dato a la revisión</h2>
+<div class="grid">
+<article><span>01 / Recopilar</span><h3>Zavod</h3><p>Configura los recolectores y programa la actualización de las fuentes que utilizas.</p></article>
+<article><span>02 / Estructurar</span><h3>FollowTheMoney</h3><p>Conserva nombres, identificadores y relaciones en un formato común.</p></article>
+<article><span>03 / Vincular</span><h3>Nomenklatura</h3><p>Revisa registros duplicados y enriquece las fichas de entidades.</p></article>
+<article><span>04 / Buscar</span><h3>Yente</h3><p>Consulta frases, variantes de nombres y rangos de fechas en el índice local de PostgreSQL.</p></article>
+<article><span>05 / Comparar</span><h3>Screening</h3><p>Examina candidatos y consulta el historial de búsquedas de tu empresa.</p></article>
+<article><span>06 / Revisar</span><h3>Contactos</h3><p>Inicia el cotejo desde la ficha de una persona o compañía en Odoo.</p></article>
+</div></section>
+<aside><h2>¿Qué muestra el ejemplo?</h2><p>La demostración filtra tres fichas inventadas en tu navegador. Ignora las tildes del nombre y compara el país y el año de nacimiento que selecciones. No consulta listas reales ni ejecuta el motor de Odoo. Incluso con una sola coincidencia, hace falta verificar la identidad y la fuente.</p></aside>
+</main>
+<footer>Runakuna <a href="../">mangrovex.github.io ↗</a></footer>
+<script src="demo.js"></script></body></html>
