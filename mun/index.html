@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MUN · Contratos de lectura para Odoo 20 | mangrovex</title>
-<meta name="description" content="Publica datos de Odoo 20 con contratos versionados por usuario y empresa. Explora REST, JSON:API, GraphQL y JSON-2 con ejemplos interactivos de MUN.">
+<title>MUN · API REST y Flutter para Odoo 20 | mangrovex</title>
+<meta name="description" content="Conecta Flutter con Odoo 20. Explora ejemplos de Dart, sesiones por dispositivo, escrituras idempotentes, sincronización, REST, JSON:API, GraphQL y JSON-2.">
 <meta name="theme-color" content="#103e37">
 <style>
 :root{--ink:#103e37;--paper:#f6f6ef;--line:#becfc3;--lime:#d6fa89;--green:#17664f;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -70,21 +70,42 @@ footer{flex-wrap:wrap}
 @media(max-width:1030px){button{font-size:13px;padding:10px}.hero{gap:4%}.card{padding:20px}.grid{gap:12px}}
 @media(max-width:860px){.hero,.grid,.guide{grid-template-columns:1fr;gap:36px}.hero{padding:48px 0 64px}.grid{gap:16px}.block{padding:42px 0}.intro p{max-width:48ch}nav{gap:18px}.demo{padding:24px}.tabs{gap:8px}#req,#res{min-height:0}pre{margin-bottom:18px}.guide>div{min-width:0}}
 @media(max-width:520px){body{font-size:16px}header{padding:18px 0}header .brand{font-size:17px}nav{font-size:13px;gap:14px}nav a:first-child{display:none}.tabs{display:grid;grid-template-columns:1fr 1fr}.demo{padding:19px}pre{font-size:13px}.actions{gap:15px;font-size:14px}.primary{padding:12px 16px}.primary span{margin-left:5px}small,.tag{font-size:11px}footer{font-size:13px}h1{font-size:24vw}}
+
+.grid{grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.card{padding:22px}
+.card code{font-size:clamp(16px,1.5vw,20px)}
+.setup,.steps article{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:24px}
+.setup>div,.steps article>*{min-width:0}
+.setup>div{background:#e5f1de;padding:24px;border-radius:18px}
+.setup h3,.toolbar h3{margin:0}
+.setup pre{margin:20px 0 0}
+.toolbar{margin:46px 0 20px;flex-wrap:wrap}
+.toolbar button:hover{background:var(--lime)}
+.steps article{grid-template-columns:2fr 3fr;border-top:1px solid var(--line);padding-top:26px}
+.steps small{color:var(--green)}
+.steps pre,.sample{background:var(--ink);color:var(--lime);border-radius:17px;padding:24px;margin:0;align-self:start;tab-size:2}
+.sample{margin-top:20px}
+#flutter>p,#arquitectura>p{max-width:78ch}
+summary:focus-visible{outline:3px solid #f39842}
+summary{overflow-wrap:anywhere}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.setup,.steps article{grid-template-columns:1fr;gap:20px}header{flex-wrap:wrap}nav{flex-wrap:wrap}nav a:first-child{display:none}.tabs{flex-wrap:wrap}}
+@media(max-width:590px){.grid{grid-template-columns:1fr}.setup>div,.steps pre,.sample{padding:16px}nav{width:100%;gap:7px;font-size:clamp(11px,3.2vw,15px)}.tabs{grid-template-columns:1fr 1fr}.hero{grid-template-columns:minmax(0,1fr)}.guide{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="/"><span class="mark"></span>mangrovex</a>
-<nav aria-label="Secciones"><a href="#ejemplos">Ejemplos</a><a href="#arquitectura">Arquitectura</a><a href="#guia">Guía</a></nav></header>
+<nav aria-label="Secciones"><a href="#ejemplos">Ejemplos</a><a href="#arquitectura">Arquitectura</a><a href="#flutter">Flutter</a><a href="#api">API REST</a><a href="#guia">Contratos</a></nav></header>
 <main>
 <div class="hero">
 <div class="intro">
-<div class="tag">Odoo 20 · En revisión</div>
+<div class="tag">Odoo 20 · Integraciones</div>
 <h1>MUN<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
 <defs><path id="leaf" d="M5 94C4 39 36 5 95 6C95 61 59 95 5 94Z"/></defs>
 <use href="#leaf" fill="#d6fa89"/><use href="#leaf" transform="rotate(9 50 50)"/><use href="#leaf" transform="rotate(18 50 50)"/><use href="#leaf" transform="rotate(27 50 50)"/><use href="#leaf" transform="rotate(36 50 50)"/><use href="#leaf" transform="rotate(45 50 50)"/></svg></h1>
-<h2>Decide qué datos de Odoo puede leer cada aplicación.</h2>
-<p>Publica un contrato por usuario y empresa. Elige los campos, fija la cuota por minuto y conserva la misma ruta mientras tus clientes usen esa versión.</p>
-<div class="actions"><a class="primary" href="#arquitectura">Ver arquitectura <span>↓</span></a><a href="#guia">Guía de integración</a></div>
+<h2>Conecta tus aplicaciones con Odoo 20.</h2>
+<p>Publica datos con contratos de lectura o conecta Flutter para crear cotizaciones y sincronizar cambios con los permisos de cada usuario.</p>
+<div class="actions"><a class="primary" href="#flutter">Integrar Flutter <span>↓</span></a><a href="#api">Explorar la API</a></div>
 </div>
 <article class="demo" id="ejemplos" aria-label="Ejemplos interactivos de integración">
 <div class="row"><small>Contrato de ejemplo</small><code>countries / v1</code></div>
@@ -107,20 +128,123 @@ Authorization: Bearer $MUN_KEY</pre></section>
 </article>
 </div>
 <section class="block" id="arquitectura">
-<div class="tag">Arquitectura</div><h2>Tres módulos sobre Odoo 20</h2>
+<div class="tag">Arquitectura</div><h2>Cuatro módulos para Odoo 20</h2>
+<p>Empieza con <code>mun_core</code>. Para conectar una app Flutter basta con instalar <code>mun_rest</code>, que incorpora la base automáticamente.</p>
 <div class="grid">
-<article class="card"><small>01 / Base</small><h3><code>mun_core</code></h3><p>Define las versiones y consulta los registros con los permisos del usuario en Odoo. Ofrece JSON-2 y registra el consumo por contrato.</p></article>
-<article class="card"><small>02 / Acceso externo</small><h3><code>mun_gateway</code></h3><p>Añade el portal de integración, el catálogo y las rutas REST y JSON:API. Usa claves nativas de Odoo con el ámbito <code>mun</code>.</p></article>
-<article class="card"><small>03 / Opcional</small><h3><code>mun_graphql</code></h3><p>Amplía la pasarela con GraphQL. Cada cliente puede elegir un subconjunto de los campos publicados en su contrato de lectura.</p></article>
+<article class="card"><small>01 / Base</small><h3><code>mun_core</code></h3><p>Publica contratos de lectura por usuario y empresa. Incluye JSON-2, cuotas por versión, historial y análisis de consumo.</p></article>
+<article class="card"><small>02 / Requiere mun_core</small><h3><code>mun_rest</code></h3><p>Sirve el catálogo, REST y JSON:API. Añade operaciones sobre modelos, dispositivos móviles, sincronización y documentación OpenAPI.</p></article>
+<article class="card"><small>03 / Requiere mun_rest</small><h3><code>mun_oauth</code></h3><p>Permite conectar servicios y aplicaciones con OAuth, gestionar el consentimiento y revocar sesiones. Es opcional para Flutter.</p></article>
+<article class="card"><small>04 / Requiere mun_core</small><h3><code>mun_graphql</code></h3><p>Ofrece consultas tipadas de solo lectura. El cliente elige campos del contrato publicado. Se puede instalar sin REST.</p></article>
+</div>
+<details><summary>Cómo migrar desde mun_gateway</summary><p>El catálogo y las rutas de lectura ahora forman parte de <code>mun_rest</code>. Ensaya la migración en una copia. Detén el tráfico y respalda la base y el filestore. Con el código anterior, desinstala primero <code>mun_graphql</code> si depende de la pasarela y después <code>mun_gateway</code>. Conserva <code>mun_core</code>.</p><p>Despliega el código nuevo, actualiza <code>mun_core</code>, instala <code>mun_rest</code> y reinstala GraphQL si lo usabas. Comprueba las rutas y los permisos antes de reabrir el acceso.</p></details>
+</section>
+<section class="block" id="flutter">
+<div class="tag">Flutter · Guía práctica</div><h2>De la vinculación a la primera cotización</h2>
+<p>El ejemplo crea una cotización en Ventas y descarga los cambios por página. Usa una base de prueba con HTTPS. Sustituye el dominio, la base y la cuenta por los de tu entorno.</p>
+<div class="setup">
+<div><h3>Prepara Odoo</h3><p>Instala Ventas y <code>mun_rest</code>. En <strong>MUN → REST integrations</strong>, selecciona el usuario y su empresa, activa <strong>Allow Mobile</strong> y configura estas rutas. Odoo sigue aplicando los permisos del vendedor.</p>
+<pre id="policy">[
+  {"route":"create/sale.order"},
+  {"route":"sync/sale.order",
+   "equals":{"fields":["name","state"]}}
+]</pre></div>
+<div><h3>Conecta tu proyecto Flutter</h3><p>Si tu app y el repositorio MUN comparten carpeta padre, añade esta dependencia a <code>pubspec.yaml</code> y ejecuta <code>flutter pub get</code>. Configura Keychain en iOS y las exclusiones de copia de seguridad en Android.</p>
+<pre>dependencies:
+  mun_flutter:
+    path: ../mun/clients/mun_flutter</pre></div>
+</div>
+<div class="row toolbar"><h3>Ejemplo en Dart</h3><button id="download" hidden>Descargar ejemplo .dart ↓</button></div>
+<div class="steps">
+<article><div><small>01 / Dispositivo</small><h3>Vincula una vez</h3><p>Abre <code>/mun/devices</code> en el navegador con la sesión del vendedor. Genera un código para el teléfono y pásalo a <code>vincular</code> en dos minutos. Solo se admite un uso.</p><p><code>flutter_secure_storage</code> separa los tokens por servidor, base y cuenta. La vinculación determina la identidad. El acceso dura cinco minutos y el cliente renueva ambos tokens hasta el límite de 30 días.</p></div>
+<pre>import 'package:mun_flutter/mun_flutter.dart';
+
+final mun = MunClient(
+  Uri.parse('https://odoo.example.org'),
+  database: 'empresa',
+  account: 'vendedor',
+);
+
+Future&lt;String&gt; vincular(String codigo) {
+  return mun.connect(codigo);
+}</pre></article>
+<article><div><small>02 / Escritura</small><h3>Crea una cotización una sola vez</h3><p>La app implementa <code>guardar</code> para persistir el UUID y los valores antes del envío. Si se corta la conexión, el cliente reintenta una vez. Si reinicias la app, recupera ambos datos y llama a <code>enviar</code> directamente.</p><p>Elimina la operación de la cola cuando recibas los identificadores. Un UUID nuevo representa otra operación. La cotización queda sin confirmar.</p></div>
+<pre>Future&lt;List&lt;int&gt;&gt; cotizar(
+  int clienteId,
+  Future&lt;void&gt; Function(String, JsonMap) guardar,
+) async {
+  final uuid = MunClient.newOperationId();
+  final datos = {'partner_id': clienteId};
+  await guardar(uuid, datos);
+  return enviar(uuid, datos);
+}
+
+Future&lt;List&lt;int&gt;&gt; enviar(String uuid, JsonMap datos) {
+  return mun.create(
+    model: 'sale.order',
+    operationId: uuid,
+    values: datos,
+  );
+}</pre></article>
+<article><div><small>03 / Lectura incremental</small><h3>Trae solo los cambios</h3><p>Empieza con <code>desde</code> en <code>null</code>. Implementa <code>aplicar</code> para actualizar los registros locales por ID. Guarda la fecha que devuelve la función solo cuando termine la última página.</p><p>En la siguiente consulta usa esa marca ISO 8601 con zona horaria. El cursor mantiene la ventana de tiempo y ordena por <code>write_date</code> e ID.</p></div>
+<pre>Future&lt;String&gt; sincronizar(
+  String? desde,
+  Future&lt;void&gt; Function(List&lt;JsonMap&gt;) aplicar,
+) async {
+  JsonMap? cursor;
+  while (true) {
+    final pagina = await mun.sync(
+      model: 'sale.order',
+      fields: ['name', 'state'],
+      limit: 100,
+      updatedSince: desde,
+      cursor: cursor,
+    );
+    await aplicar((pagina['items'] as List).cast&lt;JsonMap&gt;());
+    cursor = pagina['next'] as JsonMap?;
+    if (cursor == null) {
+      return pagina['updated_until'] as String;
+    }
+  }
+}</pre></article>
+<article><div><small>04 / Sesión</small><h3>Revoca un teléfono</h3><p>Usa <code>desvincular</code> con conexión para revocar la sesión y borrar los tokens locales. Si pierdes el teléfono, revócalo desde <code>/mun/devices</code>. El administrador también puede revocar sesiones por integración.</p></div>
+<pre>Future&lt;void&gt; desvincular() async {
+  await mun.disconnect();
+}
+
+// Al terminar de usar el cliente,
+// cierra la conexión sin revocar la sesión.
+void cerrarCliente() {
+  mun.close();
+}</pre></article>
+</div>
+</section>
+<section class="block guide" id="api">
+<div><div class="tag">API REST · /api/v2</div><h2>Qué puede hacer cada integración</h2>
+<p>Define rutas permitidas por usuario y empresa. Cada operación respeta los permisos de modelo, campo y registro de Odoo.</p>
+<p>Para probar la lectura de países, habilita <code>search_read/res.country</code> en una integración de servidor. Usa su clave <code>mun_rest</code> en el entorno del servidor.</p>
+<pre class="sample">curl --fail-with-body "$ODOO/api/v2/search_read/res.country" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "X-Odoo-Database: $DB" \
+  --json '{"fields":["name","code"],"domain":[["code","=","EC"]],"limit":1}'</pre></div>
+<div>
+<details open><summary>Consultas y paginación</summary><p>Busca por dominio con <code>search</code>, cuenta con <code>search_count</code>, selecciona campos con <code>read</code> o <code>search_read</code> y agrupa con <code>read_group</code>. Usa <code>page</code> para recibir filas y total con orden, límite y desplazamiento. Las páginas, listas de IDs y lotes admiten hasta 500 registros.</p></details>
+<details><summary>Sincronización con updated_since</summary><p><code>sync/{model}</code> y <code>page</code> con fecha incluyen <code>updated_since</code> y excluyen <code>updated_until</code>. Conserva filtros, usuario y empresa al seguir <code>next</code>. Para transacciones largas, solapa las ventanas y concilia periódicamente.</p><p>La sincronización requiere <code>write_date</code>. No detecta eliminaciones físicas, pérdida de acceso ni cambios que no actualicen ese campo.</p></details>
+<details><summary>Escrituras, métodos y reintentos</summary><p>Usa <code>create</code>, <code>write</code> y <code>unlink</code> para crear, modificar y eliminar. <code>batch</code> procesa lotes y <code>upsert</code> crea al omitir el ID. Un error revierte el lote. <code>call</code> ejecuta métodos públicos autorizados.</p><p>Envía un UUID en <code>Idempotency-Key</code> por escritura, llamada, extensión o ruta personalizada distinta de GET. PostgreSQL registra la operación en la misma transacción. Repetir el UUID con otra ruta o cuerpo devuelve 409. Un reintento idéntico devuelve los IDs o la confirmación original. Los métodos y acciones pueden devolver <code>already_applied</code>. Protege por separado sus efectos externos.</p></details>
+<details><summary>Adjuntos, imágenes e informes</summary><p><code>upload</code> adjunta archivos o escribe campos binarios en base64 hasta 8 MiB decodificados. <code>download</code> descarga archivos y genera miniaturas de hasta 2048 px. <code>report</code> genera PDF, HTML o texto a partir del ID externo del informe.</p></details>
+<details><summary>Modelos, permisos e identificadores</summary><p>Explora <code>models</code>, <code>fields</code> y <code>methods</code> para conocer campos, firmas y documentación. Consulta permisos y grupos con <code>access</code> y <code>groups</code>. Convierte identificadores externos en registros con <code>resolve</code> y haz la consulta inversa con <code>xmlids</code>.</p></details>
+<details><summary>Políticas, contexto y rutas propias</summary><p>Cada regla admite patrones de ruta y condiciones <code>required</code>, <code>absent</code>, <code>equals</code> y <code>matches</code>. Usa rutas exactas para escribir. <code>with_company</code> selecciona una empresa autorizada y <code>with_context</code> admite idioma, zona horaria y <code>active_test</code>.</p><p>Configura consultas en <code>custom/</code> por modelo, columnas y dominio, o ejecuta acciones de servidor mediante POST, PUT, PATCH y DELETE. Los módulos pueden añadir rutas en <code>extensions/</code> con la misma política, auditoría y documentación.</p></details>
+<details><summary>Claves, OAuth y dispositivos</summary><p>Usa Bearer con una clave <code>mun_rest</code>. La API también admite claves RPC de mayor alcance. Basic requiere activar <strong>Allow Basic</strong> y enviar <code>X-MUN-Request: 1</code>.</p><p><code>mun_oauth</code> admite credenciales de cliente y código de autorización con consentimiento y PKCE S256 en OAuth 2.0, rotación y revocación de tokens, y peticiones firmadas RSA-SHA256 en OAuth 1.</p><p>Flutter usa <code>mobile/pair</code>, <code>mobile/refresh</code> y <code>mobile/revoke</code>. El cliente intenta renovar una vez ante un 401. Si se pierde la respuesta de renovación puede ser necesario vincular de nuevo.</p></details>
+<details><summary>OpenAPI, Swagger UI, Python y Dart</summary><p>Abre <code>/api/docs</code> con tu sesión de Odoo para explorar modelos, probar llamadas y descargar el cliente Python. Las escrituras son reales. Para incluir Swagger UI local, ejecuta <code>scripts/install_swagger.sh</code> al desplegar.</p><p>Permite <code>openapi.json</code> para obtener OpenAPI 3.2 filtrado por integración en <code>/api/v2/openapi.json</code>. El contrato móvil OpenAPI 3.1 de <code>/mun_rest/static/openapi/mobile.json</code> define el subconjunto para Dart. Ejecuta <code>python3 scripts/generate_dart.py</code> desde MUN para regenerar el cliente.</p></details>
+<details><summary>Cuotas y auditoría</summary><p>La cuota se comparte por integración y minuto UTC. Ante un 429 espera al siguiente minuto. Revisa la autenticación ante un 401, los permisos ante un 403 y el recurso ante un 404.</p><p><strong>REST requests</strong> registra ruta, verbo, estado y duración sin guardar cuerpos ni credenciales. Odoo depura registros de más de 30 días por lotes. Los recibos de idempotencia se conservan por separado.</p></details>
 </div>
 </section>
 <section class="block guide" id="guia">
 <div><div class="tag">Guía de integración</div><h2>Del contrato a la primera consulta</h2>
-<p>Esta versión admite lecturas de contactos, países y monedas. Los ejemplos usan datos simulados y las rutas corresponden a tu servidor Odoo.</p></div>
+<p>Los contratos permiten consultar contactos, países y monedas. Los ejemplos usan datos simulados y las rutas corresponden a tu servidor Odoo.</p></div>
 <div>
 <details open><summary>01 · Publica una versión</summary><p>En <strong>MUN → Contracts</strong>, crea el contrato <code>countries</code> para un usuario y una empresa. Elige países, los campos <code>name,code</code> y una página de 1 a 200 filas. El identificador se incluye automáticamente.</p><p>Al publicar se fija la versión. Duplica el contrato para crear el siguiente borrador. Al retirar una versión se detienen sus lecturas y se conserva su historial.</p></details>
-<details><summary>02 · Elige el ámbito de la clave</summary><p>Para aplicaciones externas, genera en Odoo una clave de ámbito <code>mun</code> con vencimiento. Usa HTTPS y envíala como token Bearer. MUN no almacena las claves.</p><p>Reserva el ámbito <code>rpc</code> para clientes internos de confianza. Una clave RPC también permite llamar a otros métodos de Odoo según los permisos del usuario. Las consultas de MUN actualizan contadores y requieren una transacción con escritura.</p></details>
-<details><summary>03 · Descubre las rutas y consulta</summary><p>Abre <code>/mun</code> con tu sesión de Odoo o consulta <code>GET /mun/catalog</code> con una clave <code>mun</code>. Verás los contratos publicados para tu usuario y empresa. En JSON-2, usa <code>POST /json/2/mun.contract/catalog</code> con <code>{}</code>.</p><p>Los resultados se ordenan por identificador. Cuando el cursor sea <code>null</code>, habrás leído la última página.</p></details>
+<details><summary>02 · Elige el ámbito de la clave</summary><p>Para aplicaciones externas, genera en Odoo una clave de ámbito <code>mun</code> con vencimiento. Usa HTTPS y envíala como token Bearer. Esta clave solo sirve para los contratos.</p><p>Reserva el ámbito <code>rpc</code> para clientes internos de confianza. Una clave RPC también permite llamar a otros métodos de Odoo según los permisos del usuario. Las consultas de MUN actualizan contadores y requieren una transacción con escritura.</p></details>
+<details><summary>03 · Descubre las rutas y consulta</summary><p>Abre <code>/mun</code> con tu sesión de Odoo o consulta <code>GET /mun/catalog</code> con una clave <code>mun</code>. Verás los contratos publicados para tu usuario y empresa. En JSON-2, usa <code>POST /json/2/mun.contract/catalog</code> con <code>{}</code>. Consulta la referencia nativa en <code>/doc</code>.</p><p>Los resultados se ordenan por identificador. Cuando el cursor sea <code>null</code>, habrás leído la última página.</p></details>
 <details><summary>04 · Revisa el consumo</summary><p>Las claves y los formatos comparten una cuota por versión y minuto UTC. Si recibes <code>429</code>, espera al siguiente minuto. <code>401</code> indica que debes revisar la credencial y su ámbito.</p><p>En <strong>MUN → Consumption</strong>, compara las lecturas por día y protocolo, las filas devueltas y la latencia media. El historial guarda metadatos de consultas completadas sin copiar las respuestas.</p></details>
 </div>
 </section>
@@ -161,6 +285,16 @@ buttons.forEach((button,index)=>button.addEventListener('click',()=>{
   document.querySelector('#res').textContent=response;
   document.querySelector('#hint').textContent=hint;
 }));
+const download=document.querySelector('#download');
+download.hidden=false;
+download.addEventListener('click',()=>{
+  const dart=Array.from(document.querySelectorAll('.steps pre'),pre=>pre.textContent).join('\n\n')+'\n';
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([dart],{type:'text/plain;charset=utf-8'}));
+  link.download='mun_ventas.dart';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+});
 </script>
 </body>
 </html>
