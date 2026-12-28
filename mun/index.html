@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MUN · API REST y Flutter para Odoo 20 | mangrovex</title>
-<meta name="description" content="Conecta Flutter con Odoo 20. Consulta las pruebas de mun_flutter 1.2.1 en Android e iOS y aprende a integrar SQLite cifrado, sincronización en segundo plano y la API REST.">
+<meta name="description" content="Conecta Flutter con Odoo 20. Explora mun_flutter 1.2.2, la validación de UUID y la paginación incremental de OpenAPI. Consulta las pruebas con Odoo 20 en Android e iOS.">
 <meta name="theme-color" content="#103e37">
 <style>
 :root{--ink:#103e37;--paper:#f6f6ef;--line:#becfc3;--lime:#d6fa89;--green:#17664f;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -120,6 +120,12 @@ summary{overflow-wrap:anywhere}
 #comp-030 aside{background:#fff0cc;color:#63420b;padding:18px 22px;border-radius:14px}
 #comp-030 aside p{color:inherit}
 @media(max-width:760px){#comp-030 ol{grid-template-columns:1fr;gap:18px}}
+#v122{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+#v122>h3{font-size:clamp(25px,2.5vw,35px);margin-top:10px}
+#v122>p{max-width:86ch}
+#v122 .platforms a{margin-top:auto;font-size:15px;font-weight:650}
+#v122 .suite{color:var(--green);font-size:16px;font-weight:600}
+#v122,#comp-031,#comp-032,#uuid,#paginacion{scroll-margin-top:24px}
 </style>
 </head>
 <body>
@@ -134,7 +140,7 @@ summary{overflow-wrap:anywhere}
 <use href="#leaf" fill="#d6fa89"/><use href="#leaf" transform="rotate(9 50 50)"/><use href="#leaf" transform="rotate(18 50 50)"/><use href="#leaf" transform="rotate(27 50 50)"/><use href="#leaf" transform="rotate(36 50 50)"/><use href="#leaf" transform="rotate(45 50 50)"/></svg></h1>
 <h2>Conecta tus aplicaciones con Odoo 20.</h2>
 <p>Publica datos con contratos de lectura o conecta Flutter para guardar cotizaciones sin conexión en SQLite cifrado y enviarlas en segundo plano con los permisos de cada usuario.</p>
-<div class="actions"><a class="primary" href="#flutter">Integrar Flutter <span>↓</span></a><a href="#pruebas">Pruebas Android e iOS ↓</a></div>
+<div class="actions"><a class="primary" href="#flutter">Integrar Flutter <span>↓</span></a><a href="#pruebas">Resultados de pruebas ↓</a></div>
 </div>
 <article class="demo" id="ejemplos" aria-label="Ejemplos interactivos de integración">
 <div class="row"><small>Contrato de ejemplo</small><code>countries / v1</code></div>
@@ -168,9 +174,25 @@ Authorization: Bearer $MUN_KEY</pre></section>
 <details><summary>Cómo migrar desde mun_gateway</summary><p>El catálogo y las rutas de lectura ahora forman parte de <code>mun_rest</code>. Ensaya la migración en una copia. Detén el tráfico y respalda la base y el filestore. Con el código anterior, desinstala primero <code>mun_graphql</code> si depende de la pasarela y después <code>mun_gateway</code>. Conserva <code>mun_core</code>.</p><p>Despliega el código nuevo, actualiza <code>mun_core</code>, instala <code>mun_rest</code> y reinstala GraphQL si lo usabas. Comprueba las rutas y los permisos antes de reabrir el acceso.</p></details>
 </section>
 <section class="block" id="flutter">
-<div class="tag">mun_flutter · 1.2.1</div><h2>Guarda cotizaciones sin conexión y envíalas al volver la red</h2>
+<div class="tag">mun_flutter · 1.2.2</div><h2>Guarda cotizaciones sin conexión y envíalas al volver la red</h2>
 <p>La app guarda cada operación en SQLite cifrado con SQLCipher. Si Odoo crea la cotización y se pierde la respuesta, el siguiente envío conserva el UUID y recupera el mismo identificador de Odoo.</p>
 <section id="pruebas" aria-labelledby="replay">
+<div id="v122">
+<small>mun_flutter 1.2.2 · OpenAPI móvil 1.0.1</small>
+<h3>Qué cambió en la sincronización</h3>
+<p>La API de Odoo 20 documenta cómo continuar una descarga por cursor. Flutter valida el identificador de cada escritura antes de guardarla o enviarla.</p>
+<div class="platforms">
+<article id="comp-031"><small>COMP-031 · Prueba superada</small>
+<h3>La misma página con GET y POST</h3>
+<p>Con el mismo cursor y los mismos filtros, <code>page</code> y <code>sync</code> devolvieron los mismos registros y el mismo límite temporal. Odoo rechazó con HTTP 400 las consultas que mezclaron la fecha de inicio con <code>offset</code> u <code>order</code>.</p>
+<a href="#paginacion">Ver los dos modos de paginación ↓</a></article>
+<article id="comp-032"><small>COMP-032 · Prueba superada</small>
+<h3>UUID válido antes de enviar</h3>
+<p>Flutter rechazó un identificador vacío, uno mal formado y otro de solo ceros con <code>ArgumentError</code>. Ninguno llegó a SQLite ni al servidor. La siguiente operación válida se confirmó sin bloquear la cola.</p>
+<a href="#uuid">Ver el ejemplo en Dart ↓</a></article>
+</div>
+<p class="suite">Pasaron 20 pruebas de Flutter y 27 de Odoo 20, estas últimas tanto al instalar como al actualizar los cuatro módulos.</p>
+</div>
 <small>COMP-029 · Ventas en Odoo 20</small>
 <h3 id="replay">Dos envíos, una sola cotización en cada plataforma</h3>
 <p>Odoo guardó la cotización, pero la app recibió un error 503 en lugar de la confirmación. Tras cerrar la cola de la interfaz, Workmanager reenvió la operación con el mismo UUID. Un segundo proceso de Odoo devolvió el ID original.</p>
@@ -271,7 +293,7 @@ Future&lt;String&gt; vincular(String codigo) {
 void desactivarEnviosDeFondo(MunOutbox cola) {
   cola.setBackgroundEnabled(false);
 }</pre></article>
-<article><div><small>03 / Escritura</small><h3>Un UUID por borrador</h3><p>Genera el UUID al crear el borrador y consérvalo si el usuario puede pulsar dos veces. <code>encolar</code> devuelve el UUID local. La cotización de Odoo se identifica al recibir la confirmación.</p><p>La cola conserva el orden y reintenta con el mismo cuerpo. También admite <code>write</code>, <code>unlink</code>, <code>batch</code> y <code>upsert</code>. Usa una única vía de envío por operación.</p></div>
+<article id="uuid"><div><small>03 / Escritura</small><h3>Un UUID por borrador</h3><p>Usa <code>MunClient.newOperationId()</code> al crear el borrador y consérvalo si el usuario puede pulsar dos veces. <code>encolar</code> devuelve el UUID local. La cotización de Odoo se identifica al recibir la confirmación.</p><p>La cola conserva el orden y reintenta con el mismo cuerpo. También admite <code>write</code>, <code>unlink</code>, <code>batch</code> y <code>upsert</code>. Usa una única vía de envío por operación.</p></div>
 <pre>String nuevoBorrador() =&gt; MunClient.newOperationId();
 
 Future&lt;String&gt; encolar(
@@ -343,7 +365,17 @@ void cerrarCliente() {
   --json '{"fields":["name","code"],"domain":[["code","=","EC"]],"limit":1}'</pre></div>
 <div>
 <details open><summary>Consultas y paginación</summary><p>Busca por dominio con <code>search</code>, cuenta con <code>search_count</code>, selecciona campos con <code>read</code> o <code>search_read</code> y agrupa con <code>read_group</code>. Usa <code>page</code> para recibir filas y total con orden, límite y desplazamiento. Las páginas, listas de IDs y lotes admiten hasta 500 registros.</p></details>
-<details><summary>Sincronización con updated_since</summary><p><code>sync/{model}</code> y <code>page</code> con fecha incluyen <code>updated_since</code> y excluyen <code>updated_until</code>. Conserva filtros, usuario y empresa al seguir <code>next</code>. Para transacciones largas, solapa las ventanas y concilia periódicamente.</p><p>La sincronización requiere <code>write_date</code>. No detecta eliminaciones físicas, pérdida de acceso ni cambios que no actualicen ese campo.</p></details>
+<details id="paginacion"><summary>OpenAPI y paginación incremental</summary>
+<p>El contrato por integración usa OpenAPI 3.2. El documento móvil para Dart sigue el estándar OpenAPI 3.1 y lleva la versión <code>1.0.1</code>. Ambos excluyen el UUID de solo ceros en <code>Idempotency-Key</code>.</p>
+<p><strong>Página con total.</strong> En <code>page/{model}</code> usa <code>offset</code>, <code>limit</code> y <code>order</code> para recibir <code>items</code> y <code>total</code>.</p>
+<p><strong>Ventana incremental.</strong> En <code>page/{model}</code> añade <code>updated_since</code> o <code>cursor</code>. También puedes usar <code>sync/{model}</code> desde la primera descarga. En ambos casos omite <code>offset</code> y <code>order</code>.</p>
+<p>Ejemplo de cuerpo para <code>POST /api/v2/sync/sale.order</code> con la política de esta guía.</p>
+<pre class="sample" id="sync-example">{
+  "fields": ["name", "state"],
+  "limit": 100,
+  "updated_since": "2026-12-01T00:00:00Z"
+}</pre>
+<p>Para continuar, añade el objeto <code>next</code> como <code>cursor</code> sin cambiar sus valores <code>at</code>, <code>id</code> y <code>until</code>. En GET envíalo como JSON codificado en la URL. Cuando <code>next</code> sea nulo, conserva <code>updated_until</code> para la próxima descarga.</p><p><code>sync/{model}</code> y <code>page</code> con fecha incluyen <code>updated_since</code> y excluyen <code>updated_until</code>. Conserva filtros, usuario y empresa al seguir <code>next</code>. Para transacciones largas, solapa las ventanas y concilia periódicamente.</p><p>La sincronización requiere <code>write_date</code>. No detecta eliminaciones físicas, pérdida de acceso ni cambios que no actualicen ese campo.</p></details>
 <details><summary>Escrituras, métodos y reintentos</summary><p>Usa <code>create</code>, <code>write</code> y <code>unlink</code> para crear, modificar y eliminar. <code>batch</code> procesa lotes y <code>upsert</code> crea al omitir el ID. Un error revierte el lote. <code>call</code> ejecuta métodos públicos autorizados.</p><p>Envía un UUID en <code>Idempotency-Key</code> por escritura, llamada, extensión o ruta personalizada distinta de GET. PostgreSQL registra la operación en la misma transacción. Repetir el UUID con otra ruta o cuerpo devuelve 409. Un reintento idéntico devuelve los IDs o la confirmación original. Los métodos y acciones pueden devolver <code>already_applied</code>. Protege por separado sus efectos externos.</p></details>
 <details><summary>Adjuntos, imágenes e informes</summary><p><code>upload</code> adjunta archivos o escribe campos binarios en base64 hasta 8 MiB decodificados. <code>download</code> descarga archivos y genera miniaturas de hasta 2048 px. <code>report</code> genera PDF, HTML o texto a partir del ID externo del informe.</p></details>
 <details><summary>Modelos, permisos e identificadores</summary><p>Explora <code>models</code>, <code>fields</code> y <code>methods</code> para conocer campos, firmas y documentación. Consulta permisos y grupos con <code>access</code> y <code>groups</code>. Convierte identificadores externos en registros con <code>resolve</code> y haz la consulta inversa con <code>xmlids</code>.</p></details>
@@ -413,6 +445,18 @@ states.forEach((button,i)=>button.addEventListener('click',()=>{
   document.querySelector('#story').textContent=story;
   document.querySelector('#receipt').textContent='UUID 61ab…790e · '+receipt;
 }));
+function revealPagination(){
+  if(location.hash==='#paginacion'){
+    const panel=document.getElementById('paginacion');
+    panel.open=true;
+    panel.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange',revealPagination);
+document.querySelector('a[href="#paginacion"]').addEventListener('click',()=>{
+  document.getElementById('paginacion').open=true;
+});
+revealPagination();
 const download=document.querySelector('#download');
 download.hidden=false;
 download.addEventListener('click',()=>{
