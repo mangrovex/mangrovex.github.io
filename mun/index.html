@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MUN · API REST y Flutter para Odoo 20 | mangrovex</title>
-<meta name="description" content="Conecta Flutter con Odoo 20. Explora mun_flutter 1.2.2, la validación de UUID y la paginación incremental de OpenAPI. Consulta las pruebas con Odoo 20 en Android e iOS.">
+<meta name="description" content="Conecta Flutter con Odoo 20. Descubre mun_flutter 1.2.3 y mun_rest, las pruebas de carga y los 34 escenarios completados de OpenSpec.">
 <meta name="theme-color" content="#103e37">
 <style>
 :root{--ink:#103e37;--paper:#f6f6ef;--line:#becfc3;--lime:#d6fa89;--green:#17664f;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -127,7 +127,7 @@ summary{overflow-wrap:anywhere}
 #v122 .suite{color:var(--green);font-size:16px;font-weight:600}
 #v122,#comp-031,#comp-032,#uuid,#paginacion{scroll-margin-top:24px}
 #openspec{scroll-margin-top:12px}
-.coverage{height:14px;margin:24px 0 32px;background:linear-gradient(to right,var(--green) 96.875%,#e6ad45 96.875%);border-radius:4px;mask:repeating-linear-gradient(to right,#000 0 calc(3.125% - 2px),transparent calc(3.125% - 2px) 3.125%)}
+.coverage{height:14px;margin:24px 0 32px;background:linear-gradient(to right,var(--green) calc(100% * 34 / 35),#e6ad45 calc(100% * 34 / 35));border-radius:4px;mask:repeating-linear-gradient(to right,#000 0 calc((100% / 35) - 2px),transparent calc((100% / 35) - 2px) calc(100% / 35))}
 .spec-columns{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
 .spec-columns>div>p{margin-top:0}
 .spec-columns aside{background:#fff0cc;color:#63420b;padding:24px;border-radius:16px;margin-top:24px}
@@ -140,6 +140,17 @@ summary{overflow-wrap:anywhere}
 .spec-columns code{display:block}
 .spec-columns td,.spec-columns th:last-child{text-align:right}
 @media(max-width:860px){.spec-columns{grid-template-columns:minmax(0,1fr);gap:30px}.spec-columns aside{padding:18px}.spec-columns code{font-size:12px}}
+#v123,#carga{scroll-margin-top:24px;padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+#release-title,#load-title{font-size:clamp(25px,2.5vw,35px);margin-top:10px}
+#v123 .platforms article{justify-content:flex-start}
+#v123 .platforms p:last-child{margin-bottom:0}
+#v123 .suite{color:var(--green);font-size:16px;font-weight:600}
+#carga dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--green);border-radius:16px;overflow:hidden}
+#carga dl div{display:flex;flex-direction:column-reverse;justify-content:end;background:var(--ink);color:white;padding:clamp(15px,2vw,28px)}
+#carga dd{margin:0 0 6px;color:var(--lime);font-size:clamp(30px,4vw,52px);font-weight:650;letter-spacing:-.04em}
+#carga dt{font-size:16px}
+#carga p{max-width:85ch}
+@media(max-width:600px){#carga dl{grid-template-columns:1fr}#carga dl div{flex-direction:row-reverse;justify-content:start;align-items:center;gap:16px}#carga dd{min-width:2ch;margin:0}}
 </style>
 </head>
 <body>
@@ -154,7 +165,7 @@ summary{overflow-wrap:anywhere}
 <use href="#leaf" fill="#d6fa89"/><use href="#leaf" transform="rotate(9 50 50)"/><use href="#leaf" transform="rotate(18 50 50)"/><use href="#leaf" transform="rotate(27 50 50)"/><use href="#leaf" transform="rotate(36 50 50)"/><use href="#leaf" transform="rotate(45 50 50)"/></svg></h1>
 <h2>Conecta tus aplicaciones con Odoo 20.</h2>
 <p>Publica datos con contratos de lectura o conecta Flutter para guardar cotizaciones sin conexión en SQLite cifrado y enviarlas en segundo plano con los permisos de cada usuario.</p>
-<div class="actions"><a class="primary" href="#flutter">Integrar Flutter <span>↓</span></a><a href="#pruebas">Resultados de pruebas ↓</a><a href="#openspec">OpenSpec ↓</a></div>
+<div class="actions"><a class="primary" href="#flutter">Integrar Flutter <span>↓</span></a><a href="#pruebas">Pruebas ↓</a><a href="#carga">Carga ↓</a><a href="#openspec">OpenSpec ↓</a></div>
 </div>
 <article class="demo" id="ejemplos" aria-label="Ejemplos interactivos de integración">
 <div class="row"><small>Contrato de ejemplo</small><code>countries / v1</code></div>
@@ -189,11 +200,11 @@ Authorization: Bearer $MUN_KEY</pre></section>
 </section>
 <section class="block" id="openspec" aria-labelledby="spec-title">
 <div class="tag">Estado de OpenSpec</div>
-<h2 id="spec-title">31 de 32 escenarios completados</h2>
-<div class="coverage" role="progressbar" aria-label="Escenarios completados" aria-valuenow="31" aria-valuemin="0" aria-valuemax="32" aria-valuetext="31 de 32 completados"></div>
+<h2 id="spec-title">34 de 35 escenarios completados</h2>
+<div class="coverage" role="progressbar" aria-label="Escenarios completados" aria-valuenow="34" aria-valuemin="0" aria-valuemax="35" aria-valuetext="34 de 35 completados"></div>
 <div class="spec-columns">
 <div>
-<p>Las cinco especificaciones vigentes reúnen 31 escenarios completados. Se archivaron ocho cambios después de incorporar sus requisitos a OpenSpec.</p>
+<p>Las cinco especificaciones vigentes reúnen 34 escenarios completados. Se archivaron nueve cambios después de incorporar sus requisitos a OpenSpec.</p>
 <aside><small>COMP-030 · Pendiente</small>
 <h3>Sincronización periódica en un iPhone físico</h3>
 <p>Cuando dispongamos de un iPhone, verificaremos que iOS active la tarea automáticamente dos veces en segundo plano y que Odoo conserve una sola cotización.</p>
@@ -205,18 +216,42 @@ Authorization: Bearer $MUN_KEY</pre></section>
 <tbody>
 <tr><th scope="row">Contratos de lectura<code>COMP-001 a COMP-009</code></th><td>9</td></tr>
 <tr><th scope="row">Lecturas concurrentes<code>COMP-010 a COMP-014</code></th><td>5</td></tr>
-<tr><th scope="row">REST y OAuth<code>COMP-015 a COMP-020</code></th><td>6</td></tr>
-<tr><th scope="row">API móvil y paginación<code>COMP-021 a COMP-024 y COMP-031</code></th><td>5</td></tr>
-<tr><th scope="row">Cola de operaciones en Flutter<code>COMP-025 a COMP-029 y COMP-032</code></th><td>6</td></tr>
+<tr><th scope="row">REST y OAuth<code>COMP-015 a COMP-020 y COMP-033</code></th><td>7</td></tr>
+<tr><th scope="row">API móvil y paginación<code>COMP-021 a COMP-024, COMP-031 y COMP-035</code></th><td>6</td></tr>
+<tr><th scope="row">Cola de operaciones en Flutter<code>COMP-025 a COMP-029, COMP-032 y COMP-034</code></th><td>7</td></tr>
 </tbody></table>
 </div></section>
 <section class="block" id="flutter">
-<div class="tag">mun_flutter · 1.2.2</div><h2>Guarda cotizaciones sin conexión y envíalas al volver la red</h2>
+<div class="tag">mun_flutter · 1.2.3</div><h2>Guarda cotizaciones sin conexión y envíalas al volver la red</h2>
 <p>La app guarda cada operación en SQLite cifrado con SQLCipher. Si Odoo crea la cotización y se pierde la respuesta, el siguiente envío conserva el UUID y recupera el mismo identificador de Odoo.</p>
-<section id="pruebas" aria-labelledby="replay">
+<section id="pruebas" aria-labelledby="release-title">
+<div id="v123">
+<small>mun_flutter 1.2.3 · mun_rest 20.0.1.0.2</small>
+<h3 id="release-title">Un mismo borrador conserva su UUID</h3>
+<div class="platforms">
+<article id="comp-034"><small>COMP-034 · Flutter</small>
+<h3>Reintentos sin duplicar cotizaciones</h3>
+<p>Si la app vuelve a enviar el mismo UUID con las claves JSON en otro orden, la cola conserva el cuerpo original. Si cambia la ruta, un valor, su tipo o el orden de una lista, rechaza el reintento.</p>
+<p>Para retirar un recibo de la cola, <code>acknowledge</code> acepta el UUID en mayúsculas o minúsculas.</p></article>
+<article id="comp-033"><small>COMP-033 y COMP-035 · REST</small>
+<h3>Permisos y revocación de dispositivos</h3>
+<p>La regla <code>equals</code> distingue <code>true</code>, <code>1</code> y <code>1.0</code> incluso dentro de listas y objetos. Revisa los tipos de tus reglas al actualizar.</p>
+<p id="comp-035">Si desactivas el acceso móvil o archivas la integración, los dispositivos pierden el vínculo. Al reactivarla, cada dispositivo debe vincularse de nuevo.</p></article>
+</div>
+<p class="suite">Pasaron las 21 pruebas de Flutter y las 29 pruebas de Odoo 20 tanto al instalar como al actualizar el conjunto. Las instalaciones independientes pasaron 10 pruebas con GraphQL y 24 con REST, incluido el núcleo en cada caso.</p>
+</div>
+<section id="carga" aria-labelledby="load-title">
+<small>Carga concurrente · 9 de 9 casos superados</small>
+<h3 id="load-title">16 envíos con el mismo UUID, una sola cotización</h3>
+<dl><div><dt>respuestas HTTP 200</dt><dd>16</dd></div><div><dt>repeticiones reconocidas</dt><dd>15</dd></div><div><dt>pedidos duplicados</dt><dd>0</dd></div></dl>
+<p>Dos procesos de Odoo 20 recibieron la misma operación. Odoo resolvió 15 conflictos de serialización al reservar el recibo y devolvió el mismo identificador en todos los envíos.</p>
+<p><strong>Lecturas.</strong> Con 16 clientes sobre un contrato compartido, el 95 % de las 320 lecturas tardó como máximo 74 ms. Los 1.021 eventos registrados en el ensayo coincidieron con las lecturas previstas.</p>
+<p><strong>Cuota REST.</strong> De 320 solicitudes, el servidor atendió 200 y rechazó las 120 que excedían el límite con HTTP 429.</p>
+<p><strong>Alcance.</strong> El ensayo local del 28 de diciembre de 2026 respalda un piloto en preproducción. Antes de abrir el servicio, repite la carga sostenida con el proxy, los datos y los permisos del despliegue. La validación periódica en un iPhone físico sigue <a href="#comp-030">pendiente en COMP-030</a>.</p>
+</section>
 <div id="v122">
 <small>mun_flutter 1.2.2 · OpenAPI móvil 1.0.1</small>
-<h3>Qué cambió en la sincronización</h3>
+<h3>Validación de UUID y paginación incremental</h3>
 <p>La API de Odoo 20 documenta cómo continuar una descarga por cursor. Flutter valida el identificador de cada escritura antes de guardarla o enviarla.</p>
 <div class="platforms">
 <article id="comp-031"><small>COMP-031 · Prueba superada</small>
@@ -228,7 +263,7 @@ Authorization: Bearer $MUN_KEY</pre></section>
 <p>Flutter rechazó un identificador vacío, uno mal formado y otro de solo ceros con <code>ArgumentError</code>. Ninguno llegó a SQLite ni al servidor. La siguiente operación válida se confirmó sin bloquear la cola.</p>
 <a href="#uuid">Ver el ejemplo en Dart ↓</a></article>
 </div>
-<p class="suite">Pasaron 20 pruebas de Flutter y 27 de Odoo 20, estas últimas tanto al instalar como al actualizar los cuatro módulos.</p>
+
 </div>
 <small>COMP-029 · Ventas en Odoo 20</small>
 <h3 id="replay">Dos envíos, una sola cotización en cada plataforma</h3>
