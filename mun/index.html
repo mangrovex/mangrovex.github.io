@@ -151,11 +151,15 @@ summary{overflow-wrap:anywhere}
 #carga dt{font-size:16px}
 #carga p{max-width:85ch}
 @media(max-width:600px){#carga dl{grid-template-columns:1fr}#carga dl div{flex-direction:row-reverse;justify-content:start;align-items:center;gap:16px}#carga dd{min-width:2ch;margin:0}}
+header nav{flex-wrap:wrap;gap:12px clamp(12px,2vw,28px)}
+header .manual{background:var(--lime);padding:7px 13px;border-radius:24px}
+footer{flex-wrap:wrap}
+@media(max-width:590px){header nav{justify-content:flex-start;gap:10px 16px;font-size:14px}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="/"><span class="mark"></span>mangrovex</a>
-<nav aria-label="Secciones"><a href="#ejemplos">Ejemplos</a><a href="#arquitectura">Arquitectura</a><a href="#flutter">Flutter</a><a href="#api">API REST</a><a href="#guia">Contratos</a></nav></header>
+<nav aria-label="Secciones"><a href="#ejemplos">Ejemplos</a><a href="#arquitectura">Arquitectura</a><a href="#flutter">Flutter</a><a href="#api">API REST</a><a href="#guia">Contratos</a><a class="manual" href="./manual/">Manual de uso ↗</a></nav></header>
 <main>
 <div class="hero">
 <div class="intro">
@@ -468,7 +472,7 @@ void cerrarCliente() {
 </div>
 </section>
 </main>
-<footer><span>MUN · mangrovex</span><a href="/">Todos los proyectos ↗</a></footer>
+<footer><span>MUN · mangrovex</span><a href="./manual/">Manual de uso</a><a href="/">Todos los proyectos ↗</a></footer>
 <script>
 const examples=[
   ['mun', 'GET /mun/v1/countries?after=0', '', document.querySelector('#res').textContent,document.querySelector('#hint').textContent],

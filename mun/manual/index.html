@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de uso de MUN · Odoo 20 | mangrovex</title>
+<meta name="description" content="Cómo configurar MUN en Odoo 20, publicar contratos, vincular un teléfono y comprobar cotizaciones sin conexión con mun_flutter.">
+<meta name="theme-color" content="#103e37">
+<style>
+:root{--ink:#103e37;--green:#17664f;--lime:#d6fa89;--paper:#f6f6ef;--line:#becfc3;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif;width:min(1140px,90%);overflow-wrap:anywhere}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid #e18c26;outline-offset:4px}
+header,footer,.bar{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:22px 0;font-size:15px}
+header{border-bottom:1px solid var(--line)}
+header a,nav a,footer a{text-decoration:none;font-weight:600}
+.brand{font-size:20px;letter-spacing:-.8px;font-weight:780;color:var(--ink)}
+.brand:before{content:"";display:inline-block;width:20px;height:16px;background:repeating-linear-gradient(90deg,#177c61 0 4px,transparent 4px 7px);transform:skewX(-20deg);margin-right:8px}
+button{font:600 14px system-ui;color:var(--ink);border:0;border-radius:32px;background:var(--lime);padding:10px 16px;cursor:pointer}
+button:hover{background:#c3ed68}
+.intro{padding:clamp(32px,5vw,72px) 0 36px}
+small,nav b,h2:before,.bar{font:650 12px/1.5 var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.07em}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(42px,6.5vw,84px);margin:14px 0 24px;letter-spacing:-.065em}
+h2{font-size:clamp(29px,3vw,39px);margin:0 0 22px}
+h2:before{display:block;content:attr(data-label);margin-bottom:12px}
+h3{font-size:22px;margin:30px 0 10px}
+p{margin:12px 0}
+.intro p{max-width:68ch;font-size:19px}
+main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+nav{position:sticky;top:18px;max-height:94vh;overflow:auto;padding:22px 0;border-top:1px solid var(--line)}
+nav b{display:block;padding:0 12px 15px}
+nav a{display:block;padding:9px 12px;border-radius:9px;font-size:15px}
+nav a:hover,nav a[aria-current]{background:#e0efcf}
+article{min-width:0;max-width:790px}
+section{border-top:1px solid var(--line);padding:36px 0 42px}
+ol{padding-left:1.6em}
+li{margin:12px 0;padding-left:5px}
+li::marker{font-weight:750;color:var(--green)}
+aside{background:#e4f0dc;padding:18px 22px;border-radius:14px;margin-top:22px}
+.warn{background:#fff0cc;color:#63420b}
+pre,code{font: .91em/1.55 var(--mono)}
+code{background:#e2ebdf;padding:1px 4px;border-radius:4px;color:var(--ink)}
+figure{background:var(--ink);color:white;border-radius:16px;margin:20px 0;padding:18px 22px}
+.bar{color:var(--lime)}
+.bar button{font-size:13px;padding:6px 13px}
+pre{margin:13px 0 0;white-space:pre-wrap;word-break:break-word;font-size:14px}
+dt{margin-top:20px;font-weight:720}
+dd{margin:3px 0 0}
+footer{border-top:1px solid var(--line)}
+@media(max-width:820px){main{display:block}nav{position:static;display:grid;grid-template-columns:1fr 1fr;max-height:none}nav b{grid-column:1/-1}body{font-size:16px}nav a{font-size:14px;padding:8px}figure{padding:16px}.intro p{font-size:17px}}
+@media(max-width:390px){nav{grid-template-columns:1fr}header{gap:8px}header a{font-size:14px}}
+@media print{body{width:auto;background:white;font-size:10.5pt}nav,button,footer,header{display:none}main{display:block}.intro,section{padding:12px 0}figure,aside{break-inside:avoid;background:white;color:black;border:1px solid #bbb}h1{font-size:32pt}h2{font-size:19pt}h2,h3,dt{break-after:avoid}.bar,pre{color:black}pre{font-size:9pt}}
+</style>
+</head>
+<body id="inicio">
+<header><a class="brand" href="../../">mangrovex</a><a href="../">← Volver a MUN</a></header>
+<div class="intro">
+<small>Odoo 20 · mun_rest 20.0.1.0.2 · mun_flutter 1.2.3</small>
+<h1>Manual de uso de MUN</h1>
+<p>Si administras Odoo, empieza por la <a href="#instalar">instalación</a>. Si trabajas en Ventas y ya tienes la app de tu empresa, ve a <a href="#vincular">vincular el teléfono</a>. Si desarrollas la app, consulta la <a href="#flutter">integración con Flutter</a>.</p>
+<button hidden id="print">Imprimir o guardar en PDF</button>
+</div>
+<main>
+<nav aria-label="Índice del manual"><b>En este manual</b>
+<a href="#instalar">01 · Instalación</a>
+<a href="#rest">02 · Primera consulta</a>
+<a href="#contratos">03 · Contratos de lectura</a>
+<a href="#ventas">04 · Configurar Ventas</a>
+<a href="#vincular">05 · Vincular el teléfono</a>
+<a href="#cotizacion">06 · Venta sin conexión</a>
+<a href="#flutter">07 · Integrar Flutter</a>
+<a href="#soporte">08 · Resolver problemas</a>
+</nav>
+<article>
+<section id="instalar"><h2 data-label="01 / Administración">Instalar lo necesario</h2>
+<p>MUN conecta Odoo con otras aplicaciones. Para usar REST o una app móvil, instala <code>mun_rest</code>. Odoo instalará también <code>mun_core</code>. La biblioteca <code>mun_flutter</code> se integra en la app de tu empresa.</p>
+<ol>
+<li>Prepara una base de pruebas de Odoo 20. Incluye la carpeta <code>addons</code> de MUN en <code>addons_path</code>. Instala las dependencias de <code>requirements.txt</code> en el entorno de Odoo si vas a utilizar GraphQL u OAuth.</li>
+<li>Reinicia Odoo, activa el modo desarrollador y actualiza la lista de aplicaciones. En <strong>Aplicaciones</strong>, quita el filtro predeterminado de aplicaciones y busca el nombre técnico del módulo.</li>
+<li>Instala <code>mun_rest</code>. Con permisos de administración, abre <strong>MUN → REST integrations</strong>. Si aparece la lista de integraciones, ya puedes configurar el acceso.</li>
+</ol>
+<p>Añade <code>mun_graphql</code> para consultar contratos con GraphQL o <code>mun_oauth</code> para autorizar clientes OAuth. La vinculación de teléfonos funciona con REST.</p>
+<aside>Los nombres de los menús se muestran en inglés como en los módulos. Todas las rutas que empiezan por <code>/</code> se abren en el servidor HTTPS de tu empresa. Por ejemplo, <code>https://odoo.example.org/mun/devices</code>.</aside>
+</section>
+<section id="rest"><h2 data-label="02 / Administración e integración">Consultar un país con REST</h2>
+<ol>
+<li>Crea una integración en <strong>MUN → REST integrations</strong>. Selecciona un usuario que pueda leer países y su empresa principal. Guarda la política inicial, que permite consultar países y abrir el contrato OpenAPI. La pareja usuario y empresa queda fija.</li>
+<li>Inicia sesión con ese usuario. En la seguridad de su cuenta genera una clave con el alcance <strong>MUN REST integration</strong> y vencimiento. Guárdala en el gestor de secretos del servidor.</li>
+<li>Abre <code>/api/docs</code> con tu sesión de Odoo. Conecta la clave y selecciona <code>search_read/res.country</code>. Ejecuta la consulta con este cuerpo.</li>
+</ol>
+<figure><figcaption class="bar">Cuerpo JSON</figcaption><pre>{"fields":["name","code"],"domain":[["code","=","EC"]],"limit":1}</pre></figure>
+<p>También puedes ejecutar la petición desde una terminal. Define <code>ODOO_URL</code> con el origen HTTPS sin barra final, <code>DB</code> con la base y <code>TOKEN</code> con la clave REST.</p>
+<figure><figcaption class="bar">Terminal · Solo lectura</figcaption><pre>curl --fail-with-body "$ODOO_URL/api/v2/search_read/res.country" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "X-Odoo-Database: $DB" \
+  --json '{"fields":["name","code"],"domain":[["code","=","EC"]],"limit":1}'</pre></figure>
+<aside><strong>Comprueba el resultado.</strong> Si Ecuador está visible, recibirás una lista con un registro cuyo código es <code>EC</code>. En <strong>MUN → REST requests</strong> busca la ruta y el estado 200. Las escrituras del explorador modifican la base seleccionada.</aside>
+</section>
+<section id="contratos"><h2 data-label="03 / Administración">Publicar una lectura con campos fijos</h2>
+<p>Usa un contrato cuando quieras entregar una selección estable de columnas a un consumidor. Este ejemplo es independiente de la consulta REST anterior.</p>
+<ol>
+<li>En <strong>MUN → Contracts</strong> crea el contrato <code>countries</code>, versión <code>1</code>. Elige <strong>Countries</strong> y escribe <code>name,code</code> en las columnas. MUN incluye el identificador automáticamente.</li>
+<li>Asigna el usuario y la empresa. Define el tamaño de página entre 1 y 200 y una cuota por minuto. Guarda y pulsa <strong>Publish</strong>.</li>
+<li>Con la cuenta asignada abre <code>/mun</code>. Comprueba que figura la versión publicada. Para consultarla por API genera una clave con alcance <strong>MUN contracts</strong> y guárdala como <code>MUN_KEY</code>.</li>
+</ol>
+<figure><figcaption class="bar">Terminal · Primera página</figcaption><pre>curl -fsS "$ODOO_URL/mun/v1/countries?after=0" \
+  -H "Authorization: Bearer $MUN_KEY"</pre></figure>
+<p>Lee <code>items</code> y pasa el valor de <code>next</code> en <code>after</code> hasta recibir <code>null</code>. Revisa las lecturas en <strong>MUN → Consumption</strong>.</p>
+<p>Para cambiar las columnas, duplica la versión, edita el borrador y publícalo. Migra a los consumidores antes de pulsar <strong>Retire</strong> en la versión anterior. Su historial se conserva. <a href="../#ejemplos">Comparar formatos de consulta</a>.</p>
+</section>
+<section id="ventas"><h2 data-label="04 / Administración">Autorizar al vendedor</h2>
+<p>Instala Ventas y comprueba que el vendedor pueda crear una cotización en Odoo para el cliente elegido. En <strong>MUN → REST integrations</strong> abre o crea la integración del vendedor en la empresa correcta. Activa <strong>Allow Mobile</strong>.</p>
+<p>Para una integración nueva de pruebas, usa estas reglas. Si ya existen reglas, revisa cuáles debes conservar antes de editar la lista.</p>
+<figure><figcaption class="bar">JSON · Política de ejemplo</figcaption><pre>[
+  {"route":"create/sale.order"},
+  {"route":"sync/sale.order","equals":{"fields":["name","state"]}},
+  {"route":"openapi.json"}
+]</pre></figure>
+<p>Guarda los cambios. La primera ruta permite crear cotizaciones con los permisos del vendedor. La segunda admite la lista exacta de campos indicada, en ese orden. La tercera permite consultar el contrato OpenAPI.</p>
+<aside>Las reglas se evalúan por separado. Basta que una permita la solicitud. Evita añadir comodines que amplíen el acceso. En <code>equals</code>, los valores <code>true</code>, <code>1</code> y <code>1.0</code> son distintos incluso dentro de listas y objetos.</aside>
+</section>
+<section id="vincular"><h2 data-label="05 / Ventas">Vincular o retirar un teléfono</h2>
+<ol>
+<li>Con conexión a internet, entra en Odoo con tu cuenta de vendedor y selecciona la empresa configurada.</li>
+<li>Abre <code>/mun/devices</code>. En <strong>Nombre del dispositivo</strong> escribe un nombre reconocible, por ejemplo «Teléfono de ruta 2».</li>
+<li>Pulsa <strong>Generar código de vinculación</strong>. Introduce el código en la app de tu empresa antes de dos minutos. Solo se puede usar una vez.</li>
+<li>Vuelve a cargar la página de dispositivos y comprueba el nombre y la fecha de vencimiento. Si caducó el código antes del canje, genera otro.</li>
+</ol>
+<p>El acceso dura cinco minutos. La app renueva las credenciales hasta el límite de 30 días de la sesión. Antes de cambiar de teléfono, comprueba que tus operaciones estén conciliadas. Una nueva vinculación no hereda la cola anterior.</p>
+<aside class="warn"><strong>Si pierdes el teléfono</strong>, abre <code>/mun/devices</code> desde otro equipo y pulsa <strong>Revocar</strong> junto al dispositivo perdido. Avisa al administrador. Desactivar el permiso móvil o archivar la integración revoca todos sus dispositivos.</aside>
+</section>
+<section id="cotizacion"><h2 data-label="06 / Ventas">Comprobar una cotización sin conexión</h2>
+<p>Haz la primera prueba con un cliente de demostración y una app que utilice la cola de MUN. Los nombres de los botones dependen de tu app.</p>
+<ol>
+<li>Vincula el teléfono y carga los datos del cliente antes de desconectar la red.</li>
+<li>Sin conexión, crea un solo borrador y solicita el envío. Comprueba que la app lo marque como pendiente. Conserva el borrador.</li>
+<li>Recupera la conexión y abre la app. Espera la confirmación. Si la señal se interrumpe, reintenta desde ese mismo borrador.</li>
+<li>En <strong>Ventas → Pedidos → Cotizaciones</strong>, filtra por cliente y vendedor. Comprueba que haya una sola cotización de la prueba y compara su referencia con el resultado de la app.</li>
+</ol>
+<dl>
+<dt>Pendiente · <code>pending</code></dt><dd>El teléfono guardó la operación. Si se perdió la respuesta, Odoo podría haberla procesado. Evita crear otro borrador para la misma venta.</dd>
+<dt>Entregada · <code>confirmed</code></dt><dd>Odoo devolvió el resultado. La confirmación del envío acredita la creación de la cotización. Convertirla en pedido de venta es un paso aparte.</dd>
+<dt>Rechazada · <code>rejected</code></dt><dd>La cola espera una revisión antes de continuar. Comprueba con el administrador el estado en Odoo y el <a href="#soporte">código de error</a>.</dd>
+</dl>
+</section>
+<section id="flutter"><h2 data-label="07 / Desarrollo">Integrar la cola en Flutter</h2>
+<p>Añade <code>mun_flutter</code> como dependencia local por ruta. Configura Keychain en iOS y las exclusiones de copia de seguridad en Android. En la raíz del <code>pubspec.yaml</code> de la app incorpora el siguiente bloque, ejecuta <code>flutter pub get</code> y recompila la app.</p>
+<figure><figcaption class="bar">YAML · SQLite cifrado</figcaption><pre>hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher4</pre></figure>
+<p>Inicializa Flutter con <code>WidgetsFlutterBinding.ensureInitialized()</code>. Crea un <code>MunClient</code> por origen, base y cuenta. Llama a <code>mun.connect(codigo)</code> solo al vincular. En cada arranque con sesión activa abre la cola mediante <code>await mun.openOutbox()</code>.</p>
+<h3>Conserva un UUID por borrador</h3>
+<p>Al crear el borrador, genera <code>MunClient.newOperationId()</code> y guárdalo junto con los datos de la venta. Pasa ese mismo valor al reintentar. El ejemplo crea una cotización sin líneas para un cliente existente.</p>
+<figure><figcaption class="bar">Dart · Encolar una cotización</figcaption><pre>import 'package:mun_flutter/mun_flutter.dart';
+
+Future&lt;String&gt; enviar(MunOutbox cola, String uuid, int clienteId) {
+  return cola.enqueue(
+    mutation: MunMutation.create,
+    model: 'sale.order',
+    operationId: uuid,
+    body: {'values': {'partner_id': clienteId}},
+  );
+}</pre></figure>
+<p>El resultado de <code>enqueue</code> es el UUID local. Al iniciar, al reanudar y cuando cambie la cola, consulta <code>await cola.receipts()</code>. Para cada recibo confirmado, guarda la lista de IDs de Odoo por UUID y después llama a <code>await cola.acknowledge(recibo.operationId)</code>. Así podrás recuperar el resultado si se cierra la app.</p>
+<p>La versión 1.2.3 admite reordenar las claves de un objeto JSON durante un reintento. Conserva la ruta, los valores, sus tipos y el orden de las listas. Si usas REST directamente, envía el UUID como <code>Idempotency-Key</code>.</p>
+<h3>Enviar en segundo plano y descargar cambios</h3>
+<p>Completa la <a href="../#background">configuración nativa</a>. Programa una tarea por app con <code>await MunBackground.schedule()</code> y activa cada cola con <code>cola.setBackgroundEnabled(true)</code>. La tarea envía escrituras pendientes. El sistema operativo decide cuándo ejecutarla.</p>
+<p>Para descargar cambios, envía este cuerpo por POST a <code>/api/v2/sync/sale.order</code> con la sesión del vendedor.</p>
+<figure><figcaption class="bar">JSON · Primera descarga</figcaption><pre>{"fields":["name","state"],"limit":100}</pre></figure>
+<p>Actualiza los registros locales por ID. En la página siguiente agrega <code>cursor</code> con el objeto <code>next</code> completo. Cuando <code>next</code> sea nulo y hayas guardado todos los cambios, conserva <code>updated_until</code> para usarlo como <code>updated_since</code> en la siguiente descarga. <a href="../#paginacion">Ver ejemplo de paginación</a>.</p>
+<aside class="warn"><strong>COMP-030 sigue pendiente.</strong> Falta verificar dos activaciones periódicas automáticas en un iPhone físico. Mientras tanto, comprueba los recibos al volver a la app. <a href="../#comp-030">Consultar la prueba en simulador</a>.</aside>
+</section>
+<section id="soporte"><h2 data-label="08 / Soporte">Resolver problemas sin duplicar ventas</h2>
+<p>Busca la solicitud por hora, ruta e integración en <strong>MUN → REST requests</strong>. Si la autenticación falló antes de identificar la integración, puede que no haya una entrada.</p>
+<dl>
+<dt>400 · Solicitud inválida</dt><dd>Revisa el JSON, los parámetros y, para escrituras, el UUID. Un identificador formado solo por ceros es inválido.</dd>
+<dt>401 · Credencial rechazada</dt><dd>Comprueba la base y el alcance de la clave. En móvil revisa el dispositivo y la sesión. Antes de volver a vincular, identifica las ventas pendientes y concílialas con Odoo.</dd>
+<dt>403 · Acceso denegado</dt><dd>Revisa la empresa activa, los permisos del usuario sobre el registro y la regla de la ruta. Para contratos, confirma también el usuario asignado y la versión publicada.</dd>
+<dt>409 · Conflicto de operación</dt><dd>Busca el resultado anterior y compara ruta y contenido. Recupera el UUID y el cuerpo originales para repetir el mismo envío. Reserva otro UUID para una operación realmente nueva.</dd>
+<dt>429 · Cuota agotada</dt><dd>Espera un minuto antes de reintentar. La cola respeta la espera aunque cambie la conectividad.</dd>
+<dt>Sin respuesta o error 5xx</dt><dd>Conserva la operación original. Reabre la app con conexión y revisa el recibo. Si la cola está en pausa, verifica la sesión y el almacenamiento antes de ejecutar <code>await cola.flush()</code>.</dd>
+<dt>La base cifrada no abre</dt><dd>Comprueba SQLCipher y el acceso a <code>flutter_secure_storage</code>. Conserva el archivo y las claves. Evita reinstalar la app mientras haya operaciones sin conciliar.</dd>
+</dl>
+<aside>Si necesitas ayuda, indica la hora, la ruta, el estado HTTP y la versión de la app. Omite claves, códigos de vinculación, datos de clientes y cuerpos de pedidos.</aside>
+</section>
+</article>
+</main>
+<footer><a href="../">← MUN · mangrovex</a><a href="#inicio">Volver al inicio ↑</a></footer>
+<script>
+const printButton = document.querySelector('#print');
+printButton.hidden = false;
+printButton.onclick = () => window.print();
+if (navigator.clipboard) document.querySelectorAll('figure').forEach(figure => {
+  const button = document.createElement('button');
+  button.textContent = 'Copiar';
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(figure.querySelector('pre').textContent);
+      button.textContent = 'Copiado';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(figure.querySelector('pre'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = 'Texto seleccionado';
+    }
+    setTimeout(() => button.textContent = 'Copiar', 2200);
+  };
+  figure.querySelector('.bar').append(button);
+});
+const links = [...document.querySelectorAll('nav a')];
+function highlight() {
+  const current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 90).pop() || links[0];
+  for (const link of links) {
+    if (link === current) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll',highlight,{passive:true});
+highlight();
+</script>
+</body>
+</html>
