@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MUN · API REST y Flutter para Odoo 20 | mangrovex</title>
-<meta name="description" content="Conecta Flutter con Odoo 20. Explora ejemplos de Dart, sesiones por dispositivo, escrituras idempotentes, sincronización, REST, JSON:API, GraphQL y JSON-2.">
+<meta name="description" content="Conecta Flutter con Odoo 20. Explora ejemplos de Dart, SQLite cifrado y sincronización en segundo plano, escrituras idempotentes, sincronización, REST, JSON:API, GraphQL y JSON-2.">
 <meta name="theme-color" content="#103e37">
 <style>
 :root{--ink:#103e37;--paper:#f6f6ef;--line:#becfc3;--lime:#d6fa89;--green:#17664f;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -91,6 +91,13 @@ summary{overflow-wrap:anywhere}
 @media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.setup,.steps article{grid-template-columns:1fr;gap:20px}header{flex-wrap:wrap}nav{flex-wrap:wrap}nav a:first-child{display:none}.tabs{flex-wrap:wrap}}
 @media(max-width:590px){.grid{grid-template-columns:1fr}.setup>div,.steps pre,.sample{padding:16px}nav{width:100%;gap:7px;font-size:clamp(11px,3.2vw,15px)}.tabs{grid-template-columns:1fr 1fr}.hero{grid-template-columns:minmax(0,1fr)}.guide{grid-template-columns:minmax(0,1fr)}}
+.walk{background:var(--ink);color:white;padding:clamp(16px,3vw,34px);border-radius:20px;margin:28px 0}
+.walk .tabs{display:flex;flex-wrap:wrap;gap:8px}
+.walk p{color:#d4e8dc;margin:10px 0}
+.walk code{color:var(--lime);font-size:14px}
+.native{margin-top:30px}
+.native p{max-width:85ch}
+@media(max-width:520px){.walk .tabs{display:grid;grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -104,7 +111,7 @@ summary{overflow-wrap:anywhere}
 <defs><path id="leaf" d="M5 94C4 39 36 5 95 6C95 61 59 95 5 94Z"/></defs>
 <use href="#leaf" fill="#d6fa89"/><use href="#leaf" transform="rotate(9 50 50)"/><use href="#leaf" transform="rotate(18 50 50)"/><use href="#leaf" transform="rotate(27 50 50)"/><use href="#leaf" transform="rotate(36 50 50)"/><use href="#leaf" transform="rotate(45 50 50)"/></svg></h1>
 <h2>Conecta tus aplicaciones con Odoo 20.</h2>
-<p>Publica datos con contratos de lectura o conecta Flutter para crear cotizaciones y sincronizar cambios con los permisos de cada usuario.</p>
+<p>Publica datos con contratos de lectura o conecta Flutter para guardar cotizaciones sin conexión en SQLite cifrado y enviarlas en segundo plano con los permisos de cada usuario.</p>
 <div class="actions"><a class="primary" href="#flutter">Integrar Flutter <span>↓</span></a><a href="#api">Explorar la API</a></div>
 </div>
 <article class="demo" id="ejemplos" aria-label="Ejemplos interactivos de integración">
@@ -129,7 +136,7 @@ Authorization: Bearer $MUN_KEY</pre></section>
 </div>
 <section class="block" id="arquitectura">
 <div class="tag">Arquitectura</div><h2>Cuatro módulos para Odoo 20</h2>
-<p>Empieza con <code>mun_core</code>. Para conectar una app Flutter basta con instalar <code>mun_rest</code>, que incorpora la base automáticamente.</p>
+<p>El trabajo de fondo envía escrituras pendientes. Para descargar cambios, llama a <code>sincronizar</code> desde la app. Empieza con <code>mun_core</code>. Para conectar una app Flutter basta con instalar <code>mun_rest</code>, que incorpora la base automáticamente.</p>
 <div class="grid">
 <article class="card"><small>01 / Base</small><h3><code>mun_core</code></h3><p>Publica contratos de lectura por usuario y empresa. Incluye JSON-2, cuotas por versión, historial y análisis de consumo.</p></article>
 <article class="card"><small>02 / Requiere mun_core</small><h3><code>mun_rest</code></h3><p>Sirve el catálogo, REST y JSON:API. Añade operaciones sobre modelos, dispositivos móviles, sincronización y documentación OpenAPI.</p></article>
@@ -139,8 +146,17 @@ Authorization: Bearer $MUN_KEY</pre></section>
 <details><summary>Cómo migrar desde mun_gateway</summary><p>El catálogo y las rutas de lectura ahora forman parte de <code>mun_rest</code>. Ensaya la migración en una copia. Detén el tráfico y respalda la base y el filestore. Con el código anterior, desinstala primero <code>mun_graphql</code> si depende de la pasarela y después <code>mun_gateway</code>. Conserva <code>mun_core</code>.</p><p>Despliega el código nuevo, actualiza <code>mun_core</code>, instala <code>mun_rest</code> y reinstala GraphQL si lo usabas. Comprueba las rutas y los permisos antes de reabrir el acceso.</p></details>
 </section>
 <section class="block" id="flutter">
-<div class="tag">Flutter · Guía práctica</div><h2>De la vinculación a la primera cotización</h2>
-<p>El ejemplo crea una cotización en Ventas y descarga los cambios por página. Usa una base de prueba con HTTPS. Sustituye el dominio, la base y la cuenta por los de tu entorno.</p>
+<div class="tag">mun_flutter · 1.2.0</div><h2>Guarda cotizaciones sin conexión y envíalas al volver la red</h2>
+<p>La app guarda cada operación en SQLite cifrado con SQLCipher. Si Odoo crea la cotización y se pierde la respuesta, el siguiente envío conserva el UUID y recupera el mismo identificador de Odoo.</p>
+<div class="walk">
+<small>Simulación local · Sin llamadas a Odoo</small>
+<div class="tabs" role="group" aria-label="Estado de la cotización">
+<button aria-pressed="true">1 · Sin red</button><button aria-pressed="false">2 · Reintento</button><button aria-pressed="false">3 · Confirmación</button>
+</div>
+<div aria-live="polite"><h3 id="phase">Pendiente en el teléfono</h3><p id="story">El vendedor guarda el borrador. La cola cifra el contenido y el UUID antes del primer intento de envío.</p>
+<code id="receipt">UUID 61ab…790e · pending · 0 cotizaciones en Odoo</code></div>
+</div>
+<p>Usa una base de prueba con HTTPS. Sustituye el dominio, la base y la cuenta por los de tu entorno.</p>
 <div class="setup">
 <div><h3>Prepara Odoo</h3><p>Instala Ventas y <code>mun_rest</code>. En <strong>MUN → REST integrations</strong>, selecciona el usuario y su empresa, activa <strong>Allow Mobile</strong> y configura estas rutas. Odoo sigue aplicando los permisos del vendedor.</p>
 <pre id="policy">[
@@ -148,11 +164,36 @@ Authorization: Bearer $MUN_KEY</pre></section>
   {"route":"sync/sale.order",
    "equals":{"fields":["name","state"]}}
 ]</pre></div>
-<div><h3>Conecta tu proyecto Flutter</h3><p>Si tu app y el repositorio MUN comparten carpeta padre, añade esta dependencia a <code>pubspec.yaml</code> y ejecuta <code>flutter pub get</code>. Configura Keychain en iOS y las exclusiones de copia de seguridad en Android.</p>
-<pre>dependencies:
+<div><h3>Conecta tu proyecto Flutter</h3><p>Si la app y MUN comparten carpeta padre, añade la dependencia y el bloque <code>hooks</code> en la raíz del <code>pubspec.yaml</code> de la app. Ejecuta <code>flutter pub get</code> y recompila.</p>
+<pre id="yaml">dependencies:
   mun_flutter:
-    path: ../mun/clients/mun_flutter</pre></div>
+    path: ../mun/clients/mun_flutter
+
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher4</pre></div>
 </div>
+<div class="native" id="sqlite"><details open><summary>SQLite cifrado y migración desde 1.1</summary>
+<p>Al abrir <code>mun_outbox.db</code> por primera vez, MUN guarda una clave aleatoria de 256 bits en <code>flutter_secure_storage</code>. Si falta SQLCipher o se pierde la clave de una base cifrada, la apertura se detiene. Evita borrar el almacén seguro al cerrar sesión.</p>
+<p>Cierra las conexiones anteriores y reserva espacio para dos copias. MUN migra la cola a un archivo cifrado, verifica la integridad y el número de filas y sustituye el original. Excluye la base y sus archivos auxiliares de las copias de seguridad. Las copias antiguas siguen sin cifrar.</p></details>
+<details id="background"><summary>Android e iOS · Configuración de segundo plano</summary>
+<p>En Android incluye el permiso de Internet en el manifiesto de producción, dentro de <code>manifest</code> y fuera de <code>application</code>.</p>
+<pre class="sample">&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</pre>
+<p>En iOS configura Keychain, activa Background Fetch en Background Modes y combina estas entradas con las existentes en <code>ios/Runner/Info.plist</code>.</p>
+<pre class="sample">&lt;key&gt;UIBackgroundModes&lt;/key&gt;
+&lt;array&gt;&lt;string&gt;fetch&lt;/string&gt;&lt;/array&gt;
+&lt;key&gt;BGTaskSchedulerPermittedIdentifiers&lt;/key&gt;
+&lt;array&gt;&lt;string&gt;com.mangrovex.mun.outbox&lt;/string&gt;&lt;/array&gt;</pre>
+<p>Añade <code>import workmanager_apple</code> al inicio de <code>AppDelegate.swift</code>. En <code>application(_:didFinishLaunchingWithOptions:)</code>, antes de devolver el resultado de la superclase, registra la tarea. Conserva el registro normal de plugins.</p>
+<pre class="sample">WorkmanagerPlugin.setPluginRegistrantCallback { registry in
+  GeneratedPluginRegistrant.register(with: registry)
+}
+WorkmanagerPlugin.registerPeriodicTask(
+  withIdentifier: "com.mangrovex.mun.outbox",
+  earliestBeginInSeconds: 900
+)</pre>
+<p>Si la app ya inicializa Workmanager, llama a <code>MunBackground.schedule(initialize: false)</code> y devuelve <code>MunBackground.run()</code> al recibir <code>MunBackground.taskName</code> en tu dispatcher. Si personalizas el almacenamiento seguro, pasa la misma configuración a <code>run(storage: ...)</code>.</p></details></div>
 <div class="row toolbar"><h3>Ejemplo en Dart</h3><button id="download" hidden>Descargar ejemplo .dart ↓</button></div>
 <div class="steps">
 <article><div><small>01 / Dispositivo</small><h3>Vincula una vez</h3><p>Abre <code>/mun/devices</code> en el navegador con la sesión del vendedor. Genera un código para el teléfono y pásalo a <code>vincular</code> en dos minutos. Solo se admite un uso.</p><p><code>flutter_secure_storage</code> separa los tokens por servidor, base y cuenta. La vinculación determina la identidad. El acceso dura cinco minutos y el cliente renueva ambos tokens hasta el límite de 30 días.</p></div>
@@ -167,25 +208,49 @@ final mun = MunClient(
 Future&lt;String&gt; vincular(String codigo) {
   return mun.connect(codigo);
 }</pre></article>
-<article><div><small>02 / Escritura</small><h3>Crea una cotización una sola vez</h3><p>La app implementa <code>guardar</code> para persistir el UUID y los valores antes del envío. Si se corta la conexión, el cliente reintenta una vez. Si reinicias la app, recupera ambos datos y llama a <code>enviar</code> directamente.</p><p>Elimina la operación de la cola cuando recibas los identificadores. Un UUID nuevo representa otra operación. La cotización queda sin confirmar.</p></div>
-<pre>Future&lt;List&lt;int&gt;&gt; cotizar(
-  int clienteId,
-  Future&lt;void&gt; Function(String, JsonMap) guardar,
-) async {
-  final uuid = MunClient.newOperationId();
-  final datos = {'partner_id': clienteId};
-  await guardar(uuid, datos);
-  return enviar(uuid, datos);
+<article><div><small>02 / Segundo plano</small><h3>Activa los envíos por dispositivo</h3>
+<p>Completa la configuración nativa de arriba. Inicializa Flutter con <code>WidgetsFlutterBinding.ensureInitialized()</code> antes de usar plugins. Llama a <code>iniciarEnvios</code> al arrancar con la sesión vinculada y la opción de fondo habilitada.</p>
+<p>Workmanager solicita una tarea cada 15 minutos. Android requiere red e iOS decide cuándo ejecutarla. La batería, el cierre forzado y el bloqueo del dispositivo pueden retrasarla. Con la app activa, la cola también escucha los cambios de red.</p></div>
+<pre>Future&lt;MunOutbox&gt; iniciarEnvios() async {
+  await MunBackground.schedule();
+  final cola = await mun.openOutbox();
+  cola.setBackgroundEnabled(true);
+  return cola;
 }
 
-Future&lt;List&lt;int&gt;&gt; enviar(String uuid, JsonMap datos) {
-  return mun.create(
+void desactivarEnviosDeFondo(MunOutbox cola) {
+  cola.setBackgroundEnabled(false);
+}</pre></article>
+<article><div><small>03 / Escritura</small><h3>Un UUID por borrador</h3><p>Genera el UUID al crear el borrador y consérvalo si el usuario puede pulsar dos veces. <code>encolar</code> devuelve el UUID local. La cotización de Odoo se identifica al recibir la confirmación.</p><p>La cola conserva el orden y reintenta con el mismo cuerpo. También admite <code>write</code>, <code>unlink</code>, <code>batch</code> y <code>upsert</code>. Usa una única vía de envío por operación.</p></div>
+<pre>String nuevoBorrador() =&gt; MunClient.newOperationId();
+
+Future&lt;String&gt; encolar(
+  MunOutbox cola, String uuid, int clienteId,
+) {
+  return cola.enqueue(
+    mutation: MunMutation.create,
     model: 'sale.order',
     operationId: uuid,
-    values: datos,
+    body: {
+      'values': {'partner_id': clienteId},
+    },
   );
 }</pre></article>
-<article><div><small>03 / Lectura incremental</small><h3>Trae solo los cambios</h3><p>Empieza con <code>desde</code> en <code>null</code>. Implementa <code>aplicar</code> para actualizar los registros locales por ID. Guarda la fecha que devuelve la función solo cuando termine la última página.</p><p>En la siguiente consulta usa esa marca ISO 8601 con zona horaria. El cursor mantiene la ventana de tiempo y ordena por <code>write_date</code> e ID.</p></div>
+<article><div><small>04 / Confirmaciones</small><h3>Recupera el ID de Odoo</h3><p>Llama a <code>conciliar</code> al iniciar, al volver a la app y cuando recibas eventos de <code>cola.changes</code>. Ejecuta una conciliación a la vez. El proceso de fondo tiene su propio flujo de eventos.</p><p>Implementa <code>guardar</code> como actualización local por UUID. Retira el recibo después de guardar el resultado. Una creación devuelve la lista de IDs.</p><p>Un rechazo permanente bloquea la cola. Revisa <code>statusCode</code> y el pedido en Odoo antes de retirar ese rechazo. Un 429 aplaza los envíos un minuto en ambos procesos.</p></div>
+<pre>Future&lt;void&gt; conciliar(
+  MunOutbox cola,
+  Future&lt;void&gt; Function(String, Object?) guardar,
+) async {
+  for (final recibo in await cola.receipts()) {
+    if (recibo.state == MunDelivery.confirmed) {
+      await guardar(
+        recibo.operationId, recibo.result,
+      );
+      await cola.acknowledge(recibo.operationId);
+    }
+  }
+}</pre></article>
+<article><div><small>05 / Lectura incremental</small><h3>Trae solo los cambios</h3><p>El trabajo de fondo envía escrituras pendientes. Para descargar cambios, llama a <code>sincronizar</code> desde la app. Empieza con <code>desde</code> en <code>null</code>. Implementa <code>aplicar</code> para actualizar los registros locales por ID. Guarda la fecha que devuelve la función solo cuando termine la última página.</p><p>En la siguiente consulta usa esa marca ISO 8601 con zona horaria. El cursor mantiene la ventana de tiempo y ordena por <code>write_date</code> e ID.</p></div>
 <pre>Future&lt;String&gt; sincronizar(
   String? desde,
   Future&lt;void&gt; Function(List&lt;JsonMap&gt;) aplicar,
@@ -206,7 +271,7 @@ Future&lt;List&lt;int&gt;&gt; enviar(String uuid, JsonMap datos) {
     }
   }
 }</pre></article>
-<article><div><small>04 / Sesión</small><h3>Revoca un teléfono</h3><p>Usa <code>desvincular</code> con conexión para revocar la sesión y borrar los tokens locales. Si pierdes el teléfono, revócalo desde <code>/mun/devices</code>. El administrador también puede revocar sesiones por integración.</p></div>
+<article><div><small>06 / Sesión</small><h3>Revoca un teléfono</h3><p>Concilia los pendientes antes de desvincular. Una nueva vinculación no hereda los pedidos anteriores. <code>MunBackground.cancel()</code> cancela la tarea global para todas las cuentas.</p><p>Usa <code>desvincular</code> con conexión para revocar la sesión y borrar los tokens locales. Si pierdes el teléfono, revócalo desde <code>/mun/devices</code>. El administrador también puede revocar sesiones por integración.</p></div>
 <pre>Future&lt;void&gt; desvincular() async {
   await mun.disconnect();
 }
@@ -276,7 +341,7 @@ const examples=[
   "next": 42
 }`,'Para clientes internos de confianza con acceso a la API general de Odoo.']
 ];
-const buttons=document.querySelectorAll('.tabs button');
+const buttons=document.querySelectorAll('.demo .tabs button');
 buttons.forEach((button,index)=>button.addEventListener('click',()=>{
   const [scope,path,body,response,hint]=examples[index];
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
@@ -284,6 +349,19 @@ buttons.forEach((button,index)=>button.addEventListener('click',()=>{
   document.querySelector('#req').textContent=[path,'Authorization: Bearer $'+scope.toUpperCase()+'_KEY',body].filter(Boolean).join('\n');
   document.querySelector('#res').textContent=response;
   document.querySelector('#hint').textContent=hint;
+}));
+const phases=[
+  ['Pendiente en el teléfono',document.querySelector('#story').textContent,'pending · 0 cotizaciones en Odoo'],
+  ['Se perdió la respuesta','Odoo ya creó la cotización 42. La app o la tarea de fondo reenvía el mismo UUID y los mismos datos al recuperar la conexión.','pending · 1 cotización en Odoo'],
+  ['Cotización 42 confirmada','Odoo reconoce el UUID y devuelve el ID 42. La app registra ese ID antes de retirar el recibo local.','confirmed · 1 cotización en Odoo']
+];
+const states=document.querySelectorAll('.walk button');
+states.forEach((button,i)=>button.addEventListener('click',()=>{
+  states.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  const [title,story,receipt]=phases[i];
+  document.querySelector('#phase').textContent=title;
+  document.querySelector('#story').textContent=story;
+  document.querySelector('#receipt').textContent='UUID 61ab…790e · '+receipt;
 }));
 const download=document.querySelector('#download');
 download.hidden=false;
