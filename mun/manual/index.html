@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manual de uso de MUN · Odoo 20 | mangrovex</title>
-<meta name="description" content="Cómo configurar MUN en Odoo 20, publicar contratos, vincular un teléfono y comprobar cotizaciones sin conexión con mun_flutter.">
+<meta name="description" content="Instala MUN Ventas en Android e iOS, configura Odoo 20 y verifica una cotización sin conexión con mun_flutter.">
 <meta name="theme-color" content="#103e37">
 <style>
 :root{--ink:#103e37;--green:#17664f;--lime:#d6fa89;--paper:#f6f6ef;--line:#becfc3;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -81,6 +81,13 @@ body:has(dialog[open]){overflow:hidden}
 .mobile-step h3{font-size:24px}
 @media(max-width:520px){.pair .screen span{font-size:11px;letter-spacing:0}.pair .screen{border-radius:10px}.mobile-demo .pair{gap:8px}}
 @media print{.mobile-step{break-inside:avoid}.mobile-demo .pair{grid-template-columns:1fr 1fr;max-width:118mm;margin:8pt auto 12pt}.pair .screen img{max-height:108mm}.pair .screen{box-shadow:none}.mobile-step h3{font-size:14pt;margin:10pt 0}}
+#pantalla-ventas img{max-width:290px}
+#pantalla-ventas{background:#e3efdb}
+#pantalla-ventas a{padding:18px 0}
+#pantalla-ventas img{border-radius:20px}
+#prueba-ventas{scroll-margin-top:15px}
+#mun-ventas li{break-inside:avoid}
+@media print{#pantalla-ventas a{padding:0}#pantalla-ventas img{border-radius:0;max-height:108mm}}
 </style>
 </head>
 <body id="inicio">
@@ -88,7 +95,7 @@ body:has(dialog[open]){overflow:hidden}
 <div class="intro">
 <small>Odoo 20 · mun_rest 20.0.1.0.2 · mun_flutter 1.2.3</small>
 <h1>Manual de uso de MUN</h1>
-<p>Si administras Odoo, empieza por la <a href="#instalar">instalación</a>. Si trabajas en Ventas y ya tienes la app de tu empresa, ve a <a href="#vincular">vincular el teléfono</a>. Si desarrollas la app, consulta la <a href="#flutter">integración con Flutter</a>.</p><p class="note">Consulta el <a href="#movil">paso a paso en Android e iOS</a> y comprueba el resultado en Odoo 20. Selecciona una imagen para ampliarla.</p>
+<p>Si administras Odoo, empieza por la <a href="#instalar">instalación</a>. Para probar el ejemplo, <a href="#mun-ventas">instala MUN Ventas</a>. Si ya tienes la app, ve a <a href="#vincular">vincular el teléfono</a>. Si desarrollas la app, consulta la <a href="#flutter">integración con Flutter</a>.</p><p class="note">Consulta el <a href="#movil">paso a paso en Android e iOS</a> y comprueba el resultado en Odoo 20. Selecciona una imagen para ampliarla.</p>
 <button hidden id="print">Imprimir o guardar en PDF</button>
 </div>
 <main>
@@ -97,11 +104,12 @@ body:has(dialog[open]){overflow:hidden}
 <a href="#rest">02 · Primera consulta</a>
 <a href="#contratos">03 · Contratos de lectura</a>
 <a href="#ventas">04 · Configurar Ventas</a>
-<a href="#vincular">05 · Vincular el teléfono</a>
-<a href="#movil">06 · Android e iOS</a>
-<a href="#cotizacion">07 · Revisar reintentos</a>
-<a href="#flutter">08 · Integrar Flutter</a>
-<a href="#soporte">09 · Resolver problemas</a>
+<a href="#mun-ventas">05 · Instalar MUN Ventas</a>
+<a href="#vincular">06 · Vincular el teléfono</a>
+<a href="#movil">07 · Android e iOS</a>
+<a href="#cotizacion">08 · Revisar reintentos</a>
+<a href="#flutter">09 · Integrar Flutter</a>
+<a href="#soporte">10 · Resolver problemas</a>
 </nav>
 <article>
 <section id="instalar"><h2 data-label="01 / Administración">Instalar lo necesario</h2>
@@ -191,7 +199,53 @@ body:has(dialog[open]){overflow:hidden}
 </figure>
 <aside>Las reglas se evalúan por separado. Basta que una permita la solicitud. Evita añadir comodines que amplíen el acceso. En <code>equals</code>, los valores <code>true</code>, <code>1</code> y <code>1.0</code> son distintos incluso dentro de listas y objetos.</aside>
 </section>
-<section id="vincular"><h2 data-label="05 / Ventas">Vincular o retirar un teléfono</h2>
+<section id="mun-ventas"><h2 data-label="05 / Aplicación de ejemplo">Instalar MUN Ventas</h2>
+<p>MUN Ventas es una app de ejemplo para Android e iOS. Usa <code>mun_flutter</code> 1.2.3 para guardar una cotización de una línea y enviarla a Odoo 20 cuando recupere la conexión. Puedes ejecutar el proyecto completo sin crear tu propia app ni configurar SQLCipher por separado.</p>
+<aside class="warn"><strong>Usa una base de pruebas.</strong> Cada envío crea una cotización real en la empresa del vendedor. Necesitas acceso al <a href="https://github.com/mangrovex/mun/tree/main/clients/mun_flutter/example">repositorio privado de MUN</a> y un servidor HTTPS con certificado de confianza al que pueda acceder el teléfono. En el teléfono, <code>localhost</code> apunta al propio dispositivo.</aside>
+<h3>1. Prepara Odoo y los datos de prueba</h3>
+<p>Instala Ventas y <code>mun_rest</code>. Sigue los pasos para <a href="#ventas">autorizar al vendedor</a>. La app necesita las dos reglas siguientes. Si ya configuraste las del capítulo anterior, no necesitas cambiarlas.</p>
+<figure><figcaption class="bar">JSON · Rutas para MUN Ventas</figcaption><pre>[
+  {"route":"create/sale.order"},
+  {"route":"sync/sale.order","equals":{"fields":["name","state"]}}
+]</pre></figure>
+<p>En modo desarrollador, abre el cliente y consulta sus metadatos para obtener el ID de <code>res.partner</code>. Haz lo mismo con una variante que puedas vender. Anota su ID de <code>product.product</code>, que puede diferir del ID de la plantilla <code>product.template</code>.</p>
+<h3>2. Prepara el dispositivo</h3>
+<p>La versión se probó con Flutter 3.50.1 y Dart 3.14. Ejecuta <code>flutter doctor</code> y revisa los requisitos de la plataforma elegida.</p>
+<dl><dt>Android</dt><dd>Configura el SDK de Android y JDK 17. Inicia un emulador o conecta un teléfono con depuración USB autorizada.</dd>
+<dt>iOS</dt><dd>Usa macOS con Xcode. Inicia un simulador. Para instalar en un iPhone físico, abre <code>ios/Runner.xcworkspace</code> desde la carpeta del ejemplo y selecciona tu equipo de firma en el destino Runner.</dd></dl>
+<h3>3. Obtén el código y ejecuta la app</h3>
+<p>Si ya tienes MUN, empieza en la raíz del repositorio y pasa al segundo bloque. Para una copia nueva, usa tu cuenta autorizada de GitHub.</p>
+<figure><figcaption class="bar">Terminal · Solo la primera vez</figcaption><pre>git clone https://github.com/mangrovex/mun.git
+cd mun</pre></figure>
+<p>Conserva la carpeta completa del proyecto. La app depende de la biblioteca situada un nivel por encima de <code>example</code>.</p>
+<figure><figcaption class="bar">Terminal · Desde la raíz de MUN</figcaption><pre>cd clients/mun_flutter/example
+flutter pub get
+flutter devices</pre></figure>
+<p>Sustituye <code>ID_DEL_DISPOSITIVO</code> por el identificador que aparece en la lista. Flutter compilará, instalará y abrirá MUN Ventas.</p>
+<figure><figcaption class="bar">Terminal · Instalar y abrir</figcaption><pre>flutter run -d ID_DEL_DISPOSITIVO</pre></figure>
+<h3>4. Vincula el teléfono</h3>
+<p>Completa los cuatro campos. La app se inicia sin credenciales ni datos de venta precargados.</p>
+<dl>
+<dt>Servidor HTTPS</dt><dd>Escribe el origen de Odoo, por ejemplo <code>https://odoo.example.org</code>. Omite rutas como <code>/web</code> o <code>/api/v2</code>.</dd>
+<dt>Base de datos</dt><dd>Usa el nombre exacto de la base de pruebas.</dd>
+<dt>Cuenta local</dt><dd>Elige una etiqueta estable, por ejemplo <code>vendedor</code>. La identidad y los permisos corresponden al usuario que genera el código en Odoo.</dd>
+<dt>Código de vinculación</dt><dd><a href="#vincular">Genera un código</a> desde <code>/mun/devices</code> con la sesión del vendedor. Úsalo antes de dos minutos y pulsa <strong>Vincular teléfono</strong>. Genera un código distinto para cada dispositivo.</dd>
+</dl>
+<figure class="screen" id="pantalla-ventas"><a href="movil/ventas.png" aria-label="Ampliar la pantalla de vinculación de MUN Ventas"><img src="movil/ventas.png" width="1179" height="2556" loading="lazy" alt="Formulario de MUN Ventas con campos de servidor HTTPS, base de datos, cuenta local y código de vinculación."></a><figcaption><span>MUN Ventas · iOS 18.5</span>Pantalla inicial de la app del repositorio en un simulador de iPhone 16. El formulario es el mismo en Android.</figcaption></figure>
+<h3>5. Prueba un envío sin conexión</h3>
+<ol>
+<li>Pulsa <strong>Nueva cotización</strong>. Introduce los ID del cliente y de la variante y una cantidad entera positiva.</li>
+<li>Interrumpe la conexión con Odoo. Pulsa <strong>Guardar y enviar</strong> una vez. El borrador sin enviar es temporal. Espera a ver <strong>En cola</strong> y anota el UUID de la operación.</li>
+<li>Vuelve a abrir la app. La cola cifrada debe conservar el UUID. Recupera la conexión y espera el reintento automático. Si lo necesitas, pulsa <strong>Reintentar envío</strong>.</li>
+<li>Al ver <strong>Sincronizada</strong>, busca la referencia en Ventas. Si solo aparece el ID, usa <strong>Consultar referencia</strong>. Comprueba que exista una sola cotización con ese UUID en la referencia del cliente.</li>
+<li>Tras verificarla, pulsa <strong>Ya revisé el resultado · Retirar recibo</strong>. La cotización se conserva en Odoo y la app permite iniciar otra. Si hay un rechazo, <a href="#soporte">revisa la causa</a> antes de retirar el recibo.</li>
+</ol>
+<p>La app gestiona una operación a la vez. Concilia los recibos antes de desvincular el teléfono. Puedes activar <strong>Envíos en segundo plano</strong> en la pantalla de inicio. El sistema operativo decide cuándo ejecutarlos.</p>
+<h3 id="prueba-ventas">Qué se verificó en COMP-036</h3>
+<p>En el emulador Android 16 y el simulador de iPhone 16 con iOS 18.5 se probó el doble toque, la reapertura de la cola y la pérdida de la primera respuesta después de que Odoo guardara la venta. En cada plataforma hubo dos envíos atendidos, una repetición reconocida y una sola cotización por UUID.</p>
+<aside><strong>OpenSpec · 35 de 36 escenarios completados.</strong> COMP-036 se verificó en primer plano. <strong>COMP-030 sigue pendiente</strong> hasta comprobar dos activaciones periódicas automáticas en un iPhone físico. <a href="../#openspec">Ver el desglose de escenarios</a>.</aside>
+</section>
+<section id="vincular"><h2 data-label="06 / Ventas">Vincular o retirar un teléfono</h2>
 <ol>
 <li>Con conexión a internet, entra en Odoo con tu cuenta de vendedor y selecciona la empresa configurada.</li>
 <li>Abre <code>/mun/devices</code>. En <strong>Nombre del dispositivo</strong> escribe un nombre reconocible, por ejemplo «Teléfono de ruta 2».
@@ -209,8 +263,8 @@ body:has(dialog[open]){overflow:hidden}
 <p>Puedes seguir el <a href="#movil">ejemplo completo en el teléfono</a>. El acceso dura cinco minutos. La app renueva las credenciales hasta el límite de 30 días de la sesión. Antes de cambiar de teléfono, comprueba que tus operaciones estén conciliadas. Una nueva vinculación no hereda la cola anterior.</p>
 <aside class="warn"><strong>Si pierdes el teléfono</strong>, abre <code>/mun/devices</code> desde otro equipo y pulsa <strong>Revocar</strong> junto al dispositivo perdido. Avisa al administrador. Desactivar el permiso móvil o archivar la integración revoca todos sus dispositivos.</aside>
 </section>
-<section id="movil" class="mobile-demo"><h2 data-label="06 / Android e iOS">Del teléfono a Odoo 20</h2>
-<p>Estas capturas reales muestran una app de demostración que usa <code>mun_flutter</code> 1.2.3. Cada columna sigue un pedido distinto. La biblioteca gestiona la sesión y la cola. El diseño de la pantalla y los botones dependen de la app de tu empresa.</p>
+<section id="movil" class="mobile-demo"><h2 data-label="07 / Android e iOS">Del teléfono a Odoo 20</h2>
+<p>Estas capturas corresponden a una demostración con datos precargados. Cada columna sigue una venta distinta. En <a href="#mun-ventas">MUN Ventas</a> introduces los ID y la cantidad, y el botón equivalente a «Guardar sin conexión» se llama <strong>Guardar y enviar</strong>.</p>
 <p>Usamos un emulador Android 16 y un simulador de iPhone 16 con iOS 18.5. Para probar el guardado local, interrumpimos el acceso a Odoo y lo restablecimos con la app abierta. El teléfono puede seguir mostrando el icono de wifi mientras el servidor está inaccesible.</p>
 <div class="mobile-step" id="paso-movil-1"><h3>1. Vincula el teléfono</h3><p>En <a href="#vincular">Dispositivos MUN</a>, genera un código con la sesión del vendedor. Introdúcelo en tu app antes de dos minutos. Comprueba la empresa y el usuario y pulsa <strong>Vincular teléfono</strong>. El código aparece oculto.</p><div class="pair">
 <figure class="screen" id="movil-android-0">
@@ -271,7 +325,7 @@ body:has(dialog[open]){overflow:hidden}
 <a href="movil/lineas.png" aria-label="Ampliar imagen de Odoo 20 · Detalle de S00002. Cotización de iOS con dos unidades de Cuaderno A5 en Order Lines."><img src="movil/lineas.png" width="2010" height="1215" alt="Odoo 20 · Detalle de S00002. Cotización de iOS con dos unidades de Cuaderno A5 en Order Lines." loading="lazy"></a>
 </figure><aside class="warn"><strong>COMP-030 sigue pendiente.</strong> Estas capturas corresponden al reintento en primer plano. Para validar la sincronización periódica aún faltan dos activaciones automáticas en un iPhone físico.</aside>
 </section>
-<section id="cotizacion"><h2 data-label="07 / Ventas">Comprobar un reintento sin duplicar la venta</h2>
+<section id="cotizacion"><h2 data-label="08 / Ventas">Comprobar un reintento sin duplicar la venta</h2>
 <p>Este ejemplo independiente usa otra base de pruebas y crea una cotización sin líneas. Por eso vuelve a aparecer la referencia S00001. Los nombres de los botones dependen de tu app.</p>
 <ol>
 <li>Vincula el teléfono y carga los datos del cliente antes de desconectar la red.</li>
@@ -293,7 +347,7 @@ body:has(dialog[open]){overflow:hidden}
 <dt>Rechazada · <code>rejected</code></dt><dd>La cola espera una revisión antes de continuar. Comprueba con el administrador el estado en Odoo y el <a href="#soporte">código de error</a>.</dd>
 </dl>
 </section>
-<section id="flutter"><h2 data-label="08 / Desarrollo">Integrar la cola en Flutter</h2>
+<section id="flutter"><h2 data-label="09 / Desarrollo">Integrar la cola en Flutter</h2>
 <p>Añade <code>mun_flutter</code> como dependencia local por ruta. Configura Keychain en iOS y las exclusiones de copia de seguridad en Android. En la raíz del <code>pubspec.yaml</code> de la app incorpora el siguiente bloque, ejecuta <code>flutter pub get</code> y recompila la app.</p>
 <figure><figcaption class="bar">YAML · SQLite cifrado</figcaption><pre>hooks:
   user_defines:
@@ -325,7 +379,7 @@ Future&lt;String&gt; enviar(MunOutbox cola, String uuid, int clienteId) {
 <p>Actualiza los registros locales por ID. En la página siguiente agrega <code>cursor</code> con el objeto <code>next</code> completo. Cuando <code>next</code> sea nulo y hayas guardado todos los cambios, conserva <code>updated_until</code> para usarlo como <code>updated_since</code> en la siguiente descarga. <a href="../#paginacion">Ver ejemplo de paginación</a>.</p>
 <aside class="warn"><strong>COMP-030 sigue pendiente.</strong> Falta verificar dos activaciones periódicas automáticas en un iPhone físico. Mientras tanto, comprueba los recibos al volver a la app. <a href="../#comp-030">Consultar la prueba en simulador</a>.</aside>
 </section>
-<section id="soporte"><h2 data-label="09 / Soporte">Resolver problemas sin duplicar ventas</h2>
+<section id="soporte"><h2 data-label="10 / Soporte">Resolver problemas sin duplicar ventas</h2>
 <p>Busca la solicitud por hora, ruta e integración en <strong>MUN → REST requests</strong>. Si la autenticación falló antes de identificar la integración, puede que no haya una entrada.</p>
 <figure class="screen" id="odoo-solicitudes">
 <a href="odoo20/solicitudes.png" aria-label="Ampliar captura 16. Historial REST con dos POST a create/sale.order con estado 200, consultas de países y accesos a models con 403."><img loading="lazy" width="1695" height="720" alt="Historial REST con dos POST a create/sale.order con estado 200, consultas de países y accesos a models con 403." src="odoo20/solicitudes.png"></a>

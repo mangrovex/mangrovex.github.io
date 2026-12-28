@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MUN · API REST y Flutter para Odoo 20 | mangrovex</title>
-<meta name="description" content="Conecta Flutter con Odoo 20. Descubre mun_flutter 1.2.3 y mun_rest, las pruebas de carga y los 34 escenarios completados de OpenSpec.">
+<meta name="description" content="Conecta Flutter con Odoo 20. Instala MUN Ventas en Android e iOS con mun_flutter 1.2.3 y consulta los 35 escenarios completados de OpenSpec.">
 <meta name="theme-color" content="#103e37">
 <style>
 :root{--ink:#103e37;--paper:#f6f6ef;--line:#becfc3;--lime:#d6fa89;--green:#17664f;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -127,7 +127,7 @@ summary{overflow-wrap:anywhere}
 #v122 .suite{color:var(--green);font-size:16px;font-weight:600}
 #v122,#comp-031,#comp-032,#uuid,#paginacion{scroll-margin-top:24px}
 #openspec{scroll-margin-top:12px}
-.coverage{height:14px;margin:24px 0 32px;background:linear-gradient(to right,var(--green) calc(100% * 34 / 35),#e6ad45 calc(100% * 34 / 35));border-radius:4px;mask:repeating-linear-gradient(to right,#000 0 calc((100% / 35) - 2px),transparent calc((100% / 35) - 2px) calc(100% / 35))}
+.coverage{height:14px;margin:24px 0 32px;background:linear-gradient(to right,var(--green) calc(100% * 35 / 36),#e6ad45 calc(100% * 35 / 36));border-radius:4px;mask:repeating-linear-gradient(to right,#000 0 calc((100% / 36) - 2px),transparent calc((100% / 36) - 2px) calc(100% / 36))}
 .spec-columns{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
 .spec-columns>div>p{margin-top:0}
 .spec-columns aside{background:#fff0cc;color:#63420b;padding:24px;border-radius:16px;margin-top:24px}
@@ -155,6 +155,14 @@ header nav{flex-wrap:wrap;gap:12px clamp(12px,2vw,28px)}
 header .manual{background:var(--lime);padding:7px 13px;border-radius:24px}
 footer{flex-wrap:wrap}
 @media(max-width:590px){header nav{justify-content:flex-start;gap:10px 16px;font-size:14px}}
+#mun-ventas{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,1fr);gap:6%;align-items:center}
+#mun-ventas figure{margin:0;background:#e3efdb;padding:26px;border-radius:22px;text-align:center}
+#mun-ventas img{display:block;width:min(100%,246px);height:auto;border:5px solid var(--ink);border-radius:30px;box-shadow:0 12px 26px #103e371c;margin:auto}
+#mun-ventas figcaption{font-size:14px;margin-top:18px}
+#mun-ventas .sample{line-height:1.65}
+#mun-ventas .actions{margin-top:22px}
+#comp-036{border-left:3px solid var(--green);padding-left:16px;font-size:16px}
+@media(max-width:760px){#mun-ventas{grid-template-columns:minmax(0,1fr);gap:26px}}
 </style>
 </head>
 <body>
@@ -168,8 +176,8 @@ footer{flex-wrap:wrap}
 <defs><path id="leaf" d="M5 94C4 39 36 5 95 6C95 61 59 95 5 94Z"/></defs>
 <use href="#leaf" fill="#d6fa89"/><use href="#leaf" transform="rotate(9 50 50)"/><use href="#leaf" transform="rotate(18 50 50)"/><use href="#leaf" transform="rotate(27 50 50)"/><use href="#leaf" transform="rotate(36 50 50)"/><use href="#leaf" transform="rotate(45 50 50)"/></svg></h1>
 <h2>Conecta tus aplicaciones con Odoo 20.</h2>
-<p>Publica datos con contratos de lectura o conecta Flutter para guardar cotizaciones sin conexión en SQLite cifrado y enviarlas en segundo plano con los permisos de cada usuario.</p>
-<div class="actions"><a class="primary" href="#flutter">Integrar Flutter <span>↓</span></a><a href="#pruebas">Pruebas ↓</a><a href="#carga">Carga ↓</a><a href="#openspec">OpenSpec ↓</a></div>
+<p>Publica datos con contratos de lectura o prueba MUN Ventas. La app guarda cotizaciones sin conexión en SQLite cifrado y las envía a Odoo con los permisos del vendedor.</p>
+<div class="actions"><a class="primary" href="#mun-ventas">Probar MUN Ventas <span>↓</span></a><a href="#flutter">Integrar Flutter ↓</a><a href="#pruebas">Pruebas ↓</a><a href="#carga">Carga ↓</a><a href="#openspec">OpenSpec ↓</a></div>
 </div>
 <article class="demo" id="ejemplos" aria-label="Ejemplos interactivos de integración">
 <div class="row"><small>Contrato de ejemplo</small><code>countries / v1</code></div>
@@ -191,6 +199,22 @@ Authorization: Bearer $MUN_KEY</pre></section>
 </div>
 </article>
 </div>
+<section class="block" id="mun-ventas" aria-labelledby="ventas-title">
+<div>
+<div class="tag">Aplicación de ejemplo · Android e iOS</div>
+<h2 id="ventas-title">MUN Ventas</h2>
+<p>Vincula un teléfono, crea una cotización con una línea de producto y recupera la referencia de Odoo cuando vuelva la conexión. La app usa la copia local de <code>mun_flutter</code> 1.2.3 y conserva una operación a la vez hasta que revises el recibo.</p>
+<h3>Ejecuta el ejemplo desde el repositorio</h3>
+<p>Necesitas acceso al repositorio privado, Flutter y una base de pruebas de Odoo 20 con Ventas y <code>mun_rest</code>. Desde la raíz de MUN, sustituye <code>ID_DEL_DISPOSITIVO</code> por el identificador que muestre Flutter.</p>
+<pre class="sample">cd clients/mun_flutter/example
+flutter pub get
+flutter devices
+flutter run -d ID_DEL_DISPOSITIVO</pre>
+<div class="actions"><a class="primary" href="./manual/#mun-ventas">Guía de instalación <span>→</span></a><a href="https://github.com/mangrovex/mun/tree/main/clients/mun_flutter/example">Código en GitHub ↗</a></div>
+<p id="comp-036"><strong>COMP-036 · Completado.</strong> En Android 16 emulado y en un iPhone 16 simulado con iOS 18.5, la app recuperó la operación pendiente y reintentó el envío tras perder la respuesta. Odoo guardó una sola cotización por UUID. <a href="./manual/#prueba-ventas">Ver la prueba</a>.</p>
+</div>
+<figure><a href="./manual/#pantalla-ventas"><img src="./manual/movil/ventas.png" width="1179" height="2556" alt="MUN Ventas. Formulario de vinculación del teléfono en iOS." loading="lazy"></a><figcaption>Inicio de MUN Ventas · Simulador de iPhone 16</figcaption></figure>
+</section>
 <section class="block" id="arquitectura">
 <div class="tag">Arquitectura</div><h2>Cuatro módulos para Odoo 20</h2>
 <p>Empieza con <code>mun_core</code>. Para conectar una app Flutter basta con instalar <code>mun_rest</code>, que incorpora la base automáticamente.</p>
@@ -204,11 +228,11 @@ Authorization: Bearer $MUN_KEY</pre></section>
 </section>
 <section class="block" id="openspec" aria-labelledby="spec-title">
 <div class="tag">Estado de OpenSpec</div>
-<h2 id="spec-title">34 de 35 escenarios completados</h2>
-<div class="coverage" role="progressbar" aria-label="Escenarios completados" aria-valuenow="34" aria-valuemin="0" aria-valuemax="35" aria-valuetext="34 de 35 completados"></div>
+<h2 id="spec-title">35 de 36 escenarios completados</h2>
+<div class="coverage" role="progressbar" aria-label="Escenarios completados" aria-valuenow="35" aria-valuemin="0" aria-valuemax="36" aria-valuetext="35 de 36 completados"></div>
 <div class="spec-columns">
 <div>
-<p>Las cinco especificaciones vigentes reúnen 34 escenarios completados. Se archivaron nueve cambios después de incorporar sus requisitos a OpenSpec.</p>
+<p>Las cinco especificaciones vigentes reúnen 35 escenarios completados. Se archivaron diez cambios después de incorporar sus requisitos a OpenSpec. El último, <a href="#comp-036">COMP-036</a>, verifica la entrega de cotizaciones desde MUN Ventas en primer plano.</p>
 <aside><small>COMP-030 · Pendiente</small>
 <h3>Sincronización periódica en un iPhone físico</h3>
 <p>Cuando dispongamos de un iPhone, verificaremos que iOS active la tarea automáticamente dos veces en segundo plano y que Odoo conserve una sola cotización.</p>
@@ -222,7 +246,7 @@ Authorization: Bearer $MUN_KEY</pre></section>
 <tr><th scope="row">Lecturas concurrentes<code>COMP-010 a COMP-014</code></th><td>5</td></tr>
 <tr><th scope="row">REST y OAuth<code>COMP-015 a COMP-020 y COMP-033</code></th><td>7</td></tr>
 <tr><th scope="row">API móvil y paginación<code>COMP-021 a COMP-024, COMP-031 y COMP-035</code></th><td>6</td></tr>
-<tr><th scope="row">Cola de operaciones en Flutter<code>COMP-025 a COMP-029, COMP-032 y COMP-034</code></th><td>7</td></tr>
+<tr><th scope="row">Cola de Flutter y MUN Ventas<code>COMP-025 a COMP-029, COMP-032, COMP-034 y COMP-036</code></th><td>8</td></tr>
 </tbody></table>
 </div></section>
 <section class="block" id="flutter">
@@ -242,7 +266,7 @@ Authorization: Bearer $MUN_KEY</pre></section>
 <p>La regla <code>equals</code> distingue <code>true</code>, <code>1</code> y <code>1.0</code> incluso dentro de listas y objetos. Revisa los tipos de tus reglas al actualizar.</p>
 <p id="comp-035">Si desactivas el acceso móvil o archivas la integración, los dispositivos pierden el vínculo. Al reactivarla, cada dispositivo debe vincularse de nuevo.</p></article>
 </div>
-<p class="suite">Pasaron las 21 pruebas de Flutter y las 29 pruebas de Odoo 20 tanto al instalar como al actualizar el conjunto. Las instalaciones independientes pasaron 10 pruebas con GraphQL y 24 con REST, incluido el núcleo en cada caso.</p>
+<p class="suite">Pasaron las 21 pruebas de la biblioteca y las 5 de MUN Ventas. Odoo 20 superó 29 pruebas al instalar el conjunto y otras 29 al actualizarlo. Las instalaciones independientes pasaron 10 pruebas con GraphQL y 24 con REST, incluido el núcleo en cada caso.</p>
 </div>
 <section id="carga" aria-labelledby="load-title">
 <small>Carga concurrente · 9 de 9 casos superados</small>
@@ -342,7 +366,7 @@ WorkmanagerPlugin.registerPeriodicTask(
   earliestBeginInSeconds: 900
 )</pre>
 <p>Si la app ya inicializa Workmanager, llama a <code>MunBackground.schedule(initialize: false)</code> y devuelve <code>MunBackground.run()</code> al recibir <code>MunBackground.taskName</code> en tu dispatcher. Si personalizas el almacenamiento seguro, pasa la misma configuración a <code>run(storage: ...)</code>.</p></details></div>
-<div class="row toolbar"><h3>Ejemplo en Dart</h3><button id="download" hidden>Descargar ejemplo .dart ↓</button></div>
+<div class="row toolbar"><h3>Fragmentos para tu propia app</h3><button id="download" hidden>Descargar código .dart ↓</button></div>
 <div class="steps">
 <article><div><small>01 / Dispositivo</small><h3>Vincula una vez</h3><p>Abre <code>/mun/devices</code> en el navegador con la sesión del vendedor. Genera un código para el teléfono y pásalo a <code>vincular</code> en dos minutos. Solo se admite un uso.</p><p><code>flutter_secure_storage</code> separa los tokens por servidor, base y cuenta. La vinculación determina la identidad. El acceso dura cinco minutos y el cliente renueva ambos tokens hasta el límite de 30 días.</p></div>
 <pre>import 'package:mun_flutter/mun_flutter.dart';
@@ -539,7 +563,7 @@ download.addEventListener('click',()=>{
   const dart=Array.from(document.querySelectorAll('.steps pre'),pre=>pre.textContent).join('\n\n')+'\n';
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([dart],{type:'text/plain;charset=utf-8'}));
-  link.download='mun_ventas.dart';
+  link.download='mun_integracion.dart';
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 });
