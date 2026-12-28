@@ -126,6 +126,20 @@ summary{overflow-wrap:anywhere}
 #v122 .platforms a{margin-top:auto;font-size:15px;font-weight:650}
 #v122 .suite{color:var(--green);font-size:16px;font-weight:600}
 #v122,#comp-031,#comp-032,#uuid,#paginacion{scroll-margin-top:24px}
+#openspec{scroll-margin-top:12px}
+.coverage{height:14px;margin:24px 0 32px;background:linear-gradient(to right,var(--green) 96.875%,#e6ad45 96.875%);border-radius:4px;mask:repeating-linear-gradient(to right,#000 0 calc(3.125% - 2px),transparent calc(3.125% - 2px) 3.125%)}
+.spec-columns{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+.spec-columns>div>p{margin-top:0}
+.spec-columns aside{background:#fff0cc;color:#63420b;padding:24px;border-radius:16px;margin-top:24px}
+.spec-columns aside p{color:inherit;font-size:16px}
+.spec-columns aside a{display:inline-block;margin-top:18px;font-size:15px;font-weight:650}
+.spec-columns table{border-collapse:collapse;width:100%;text-align:left}
+.spec-columns caption{text-align:left;font-weight:700;margin-bottom:10px}
+.spec-columns th,.spec-columns td{border-bottom:1px solid var(--line);padding:9px 0;font-size:16px;font-weight:600}
+.spec-columns thead th,.spec-columns code{color:var(--green);font:13px/1.5 var(--mono)}
+.spec-columns code{display:block}
+.spec-columns td,.spec-columns th:last-child{text-align:right}
+@media(max-width:860px){.spec-columns{grid-template-columns:minmax(0,1fr);gap:30px}.spec-columns aside{padding:18px}.spec-columns code{font-size:12px}}
 </style>
 </head>
 <body>
@@ -140,7 +154,7 @@ summary{overflow-wrap:anywhere}
 <use href="#leaf" fill="#d6fa89"/><use href="#leaf" transform="rotate(9 50 50)"/><use href="#leaf" transform="rotate(18 50 50)"/><use href="#leaf" transform="rotate(27 50 50)"/><use href="#leaf" transform="rotate(36 50 50)"/><use href="#leaf" transform="rotate(45 50 50)"/></svg></h1>
 <h2>Conecta tus aplicaciones con Odoo 20.</h2>
 <p>Publica datos con contratos de lectura o conecta Flutter para guardar cotizaciones sin conexión en SQLite cifrado y enviarlas en segundo plano con los permisos de cada usuario.</p>
-<div class="actions"><a class="primary" href="#flutter">Integrar Flutter <span>↓</span></a><a href="#pruebas">Resultados de pruebas ↓</a></div>
+<div class="actions"><a class="primary" href="#flutter">Integrar Flutter <span>↓</span></a><a href="#pruebas">Resultados de pruebas ↓</a><a href="#openspec">OpenSpec ↓</a></div>
 </div>
 <article class="demo" id="ejemplos" aria-label="Ejemplos interactivos de integración">
 <div class="row"><small>Contrato de ejemplo</small><code>countries / v1</code></div>
@@ -173,6 +187,29 @@ Authorization: Bearer $MUN_KEY</pre></section>
 </div>
 <details><summary>Cómo migrar desde mun_gateway</summary><p>El catálogo y las rutas de lectura ahora forman parte de <code>mun_rest</code>. Ensaya la migración en una copia. Detén el tráfico y respalda la base y el filestore. Con el código anterior, desinstala primero <code>mun_graphql</code> si depende de la pasarela y después <code>mun_gateway</code>. Conserva <code>mun_core</code>.</p><p>Despliega el código nuevo, actualiza <code>mun_core</code>, instala <code>mun_rest</code> y reinstala GraphQL si lo usabas. Comprueba las rutas y los permisos antes de reabrir el acceso.</p></details>
 </section>
+<section class="block" id="openspec" aria-labelledby="spec-title">
+<div class="tag">Estado de OpenSpec</div>
+<h2 id="spec-title">31 de 32 escenarios completados</h2>
+<div class="coverage" role="progressbar" aria-label="Escenarios completados" aria-valuenow="31" aria-valuemin="0" aria-valuemax="32" aria-valuetext="31 de 32 completados"></div>
+<div class="spec-columns">
+<div>
+<p>Las cinco especificaciones vigentes reúnen 31 escenarios completados. Se archivaron ocho cambios después de incorporar sus requisitos a OpenSpec.</p>
+<aside><small>COMP-030 · Pendiente</small>
+<h3>Sincronización periódica en un iPhone físico</h3>
+<p>Cuando dispongamos de un iPhone, verificaremos que iOS active la tarea automáticamente dos veces en segundo plano y que Odoo conserve una sola cotización.</p>
+<a href="#comp-030">Ver el control en el simulador ↓</a></aside>
+</div>
+<table>
+<caption>Escenarios completados por especificación</caption>
+<thead><tr><th scope="col">Área</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Contratos de lectura<code>COMP-001 a COMP-009</code></th><td>9</td></tr>
+<tr><th scope="row">Lecturas concurrentes<code>COMP-010 a COMP-014</code></th><td>5</td></tr>
+<tr><th scope="row">REST y OAuth<code>COMP-015 a COMP-020</code></th><td>6</td></tr>
+<tr><th scope="row">API móvil y paginación<code>COMP-021 a COMP-024 y COMP-031</code></th><td>5</td></tr>
+<tr><th scope="row">Cola de operaciones en Flutter<code>COMP-025 a COMP-029 y COMP-032</code></th><td>6</td></tr>
+</tbody></table>
+</div></section>
 <section class="block" id="flutter">
 <div class="tag">mun_flutter · 1.2.2</div><h2>Guarda cotizaciones sin conexión y envíalas al volver la red</h2>
 <p>La app guarda cada operación en SQLite cifrado con SQLCipher. Si Odoo crea la cotización y se pierde la respuesta, el siguiente envío conserva el UUID y recupera el mismo identificador de Odoo.</p>
@@ -214,7 +251,7 @@ Authorization: Bearer $MUN_KEY</pre></section>
 <li><strong>Primer ciclo</strong><p>La app reenvió el mismo UUID y recuperó el ID de la cotización original.</p></li>
 <li><strong>Segundo ciclo</strong><p>La app conservó el recibo sin enviar otra solicitud de creación. PostgreSQL confirmó una sola cotización del vendedor.</p></li>
 </ol>
-<aside><strong>Validación pendiente en un iPhone físico</strong><p>Falta comprobar que iOS active automáticamente la sincronización periódica en segundo plano. Los dos ciclos del simulador se iniciaron de forma controlada.</p></aside>
+<aside><strong>Validación pendiente en un iPhone físico</strong><p>Para cerrar COMP-030 falta comprobar dos activaciones automáticas de iOS en segundo plano sin duplicar la cotización. Los dos ciclos del simulador se iniciaron de forma controlada.</p></aside>
 </article>
 <details><summary>Qué cambió en mun_flutter 1.2.1</summary>
 <p>La actualización de Workmanager de <code>0.9.3</code> a <code>0.10.11</code> corrigió el fallo de compilación del complemento Android con Gradle. Actualiza las dependencias y recompila la app completa.</p>
