@@ -110,6 +110,16 @@ summary{overflow-wrap:anywhere}
 .metrics b{display:block;font:700 31px/1.2 var(--mono)}
 .metrics span+span{border-left:1px solid var(--line)}
 @media(max-width:760px){.platforms{grid-template-columns:1fr}}
+#comp-030{margin:32px 0;padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:24px}
+#cycles{font-size:clamp(25px,2.5vw,35px);margin-top:10px}
+#comp-030>p{max-width:84ch}
+#comp-030 ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;padding:0;margin:26px 0;counter-reset:stage}
+#comp-030 li{border-top:2px solid var(--green);padding-top:14px;counter-increment:stage}
+#comp-030 li:before{content:counter(stage,decimal-leading-zero);color:var(--green);font:600 14px var(--mono);margin-right:10px}
+#comp-030 li p,#comp-030 aside p{font-size:16px;margin-top:6px}
+#comp-030 aside{background:#fff0cc;color:#63420b;padding:18px 22px;border-radius:14px}
+#comp-030 aside p{color:inherit}
+@media(max-width:760px){#comp-030 ol{grid-template-columns:1fr;gap:18px}}
 </style>
 </head>
 <body>
@@ -173,7 +183,17 @@ Authorization: Bearer $MUN_KEY</pre></section>
 <div class="metrics"><span><b>2</b>envíos</span><span><b>1</b>cotización</span><span><b>0</b>duplicados</span></div></article>
 </div>
 <p>En ambos casos se comprobó en PostgreSQL que había una sola fila de <code>sale.order</code> por UUID y que la creó el vendedor. El ID coincidió con el recibo de Flutter.</p>
-<p><strong>Pendiente en iOS</strong> · Falta comprobar la activación periódica automática en un iPhone físico. Las pruebas cubren el reenvío de escrituras pendientes. No midieron intervalos posteriores, suspensión prolongada ni cierre forzado.</p>
+<article id="comp-030" aria-labelledby="cycles">
+<small>COMP-030 · iPhone 16 simulado · iOS 18.5</small>
+<h3 id="cycles">Dos ciclos de sincronización, una sola cotización</h3>
+<p>En el simulador ejecutamos dos tareas puntuales contra Odoo 20. El envío inicial y el reintento sumaron <strong>dos solicitudes de creación y cero duplicados</strong>.</p>
+<ol>
+<li><strong>Envío inicial</strong><p>Odoo guardó la cotización. La app recibió un error 503 y dejó la operación pendiente.</p></li>
+<li><strong>Primer ciclo</strong><p>La app reenvió el mismo UUID y recuperó el ID de la cotización original.</p></li>
+<li><strong>Segundo ciclo</strong><p>La app conservó el recibo sin enviar otra solicitud de creación. PostgreSQL confirmó una sola cotización del vendedor.</p></li>
+</ol>
+<aside><strong>Validación pendiente en un iPhone físico</strong><p>Falta comprobar que iOS active automáticamente la sincronización periódica en segundo plano. Los dos ciclos del simulador se iniciaron de forma controlada.</p></aside>
+</article>
 <details><summary>Qué cambió en mun_flutter 1.2.1</summary>
 <p>La actualización de Workmanager de <code>0.9.3</code> a <code>0.10.11</code> corrigió el fallo de compilación del complemento Android con Gradle. Actualiza las dependencias y recompila la app completa.</p>
 <p>En el ensayo iOS se eliminó el retraso de la tarea puntual para evitar un aviso de Flutter por el uso de un hilo incorrecto. La biblioteca mantiene la programación periódica para producción.</p></details>
