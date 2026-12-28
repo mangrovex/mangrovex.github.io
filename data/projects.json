@@ -979,7 +979,7 @@
     },
     {
       "name": "runakuna",
-      "desc": "Seis módulos de Odoo 20 Community para gestionar listas, buscar con Tantivy y revisar coincidencias de personas y organizaciones.",
+      "desc": "Seis módulos de Odoo 20 Community para gestionar listas, buscar en PostgreSQL y cotejar personas y organizaciones en Python.",
       "vis": "private"
     },
     {

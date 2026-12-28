@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Runakuna · Cotejo de entidades en Odoo 20 Community</title>
-<meta name="description" content="Runakuna reúne seis módulos de Odoo 20 Community para cotejar contactos y gestionar listas. Prueba la demostración y conoce la búsqueda local con Tantivy.">
+<meta name="description" content="Runakuna reúne seis módulos de Odoo 20 Community para cotejar contactos y gestionar listas. Explora la búsqueda en PostgreSQL y los resultados de 2.732 consultas.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://mangrovex.github.io/runakuna/">
 </head>
 <body>
 <header><a class="brand" href="./"><img src="icon.svg" width="40" height="40" alt="">Runakuna</a>
-<nav><a href="#modulos">Módulos</a><a href="../#iniciativas">Más proyectos ↗</a></nav></header>
+<nav><a href="#modulos">Módulos</a><a href="#benchmark">Resultados</a><a href="../#iniciativas">Más proyectos ↗</a></nav></header>
 <main>
 <section class="hero">
 <div class="intro"><div class="eyebrow">ODOO 20 COMMUNITY</div>
@@ -37,7 +37,7 @@
 <article><span>01 / Recopilar</span><h3>Zavod</h3><p>Configura los recolectores y programa la actualización de las fuentes que utilizas.</p></article>
 <article><span>02 / Estructurar</span><h3>FollowTheMoney</h3><p>Conserva nombres, identificadores y relaciones en un formato común.</p></article>
 <article><span>03 / Vincular</span><h3>Nomenklatura</h3><p>Revisa registros duplicados y enriquece las fichas de entidades.</p></article>
-<article><span>04 / Buscar</span><h3>Yente</h3><p>Busca nombres y alias con Tantivy. Combina frases, fechas y filtros en PostgreSQL para afinar los resultados.</p></article>
+<article><span>04 / Buscar</span><h3>Yente</h3><p>Busca nombres y alias en PostgreSQL. Combina frases, fechas y filtros para afinar los resultados.</p></article>
 <article><span>05 / Comparar</span><h3>Screening</h3><p>Examina candidatos y consulta el historial de búsquedas de tu empresa.</p></article>
 <article><span>06 / Revisar</span><h3>Contactos</h3><p>Inicia el cotejo desde la ficha de una persona o compañía en Odoo.</p></article>
 </div></section>
@@ -49,7 +49,30 @@
 <li><strong>Elige dónde buscar.</strong> Abre Nueva consulta desde Odoo y selecciona la lista de empresa o un catálogo sincronizado.</li>
 <li><strong>Revisa las coincidencias.</strong> Compara identificadores y fuentes antes de registrar tu decisión en el historial.</li>
 </ol>
-<p>Yente indexa los catálogos con Tantivy dentro de Odoo. PostgreSQL conserva las entidades y el historial de revisión. La búsqueda local funciona sin Java ni Elasticsearch.</p>
+<p>Desde la versión 20.0.16.0.0, Yente guarda las entidades en JSONB y mantiene todos los índices en PostgreSQL. Odoo ejecuta el cotejo en Python con Nomenklatura y conserva el historial de revisión. La búsqueda local funciona sin Java ni un servidor de búsqueda adicional.</p>
+</section>
+<section id="benchmark" aria-labelledby="medicion">
+<div class="eyebrow">PRUEBA LOCAL · POSTGRESQL 18</div>
+<h2 id="medicion">Del nombre al candidato</h2>
+<p>Buscamos a 683 personas de la lista de la ONU de cuatro formas distintas. PostgreSQL incluyó a la persona esperada entre los primeros 50 candidatos en las <strong>2.732 consultas</strong>. Después, <code>logic-v2</code> puntuó cada candidato en Python.</p>
+<dl class="metrics">
+<div><dt>Personas en el catálogo</dt><dd>101.937</dd></div>
+<div><dt>Tiempo de carga</dt><dd>57,2 s</dd></div>
+<div><dt>Índices de cotejo</dt><dd>120,6 MiB</dd></div>
+</dl>
+<table>
+<caption>Resultado de la persona esperada y tiempos medianos por consulta</caption>
+<thead><tr><th scope="col">Consulta</th><th scope="col">Puntaje ≥ 0,70</th><th scope="col">Preselección</th><th scope="col">Puntuación</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nombre exacto</th><td>683/683 · 100 %</td><td>4,60 ms</td><td>4,77 ms</td></tr>
+<tr><th scope="row">Alterado por Yente</th><td>643/683 · 94,1 %</td><td>4,60 ms</td><td>4,81 ms</td></tr>
+<tr><th scope="row">Una errata</th><td>590/683 · 86,4 %</td><td>4,01 ms</td><td>4,53 ms</td></tr>
+<tr><th scope="row">Errata sin fecha</th><td>590/683 · 86,4 %</td><td>2,17 ms</td><td>4,44 ms</td></tr>
+</tbody></table>
+<p>Con una errata, 93 personas aparecieron entre los candidatos y quedaron por debajo del umbral. Por eso conviene revisar los identificadores y las fuentes antes de decidir.</p>
+<details><summary>Cómo se hizo la prueba y qué límites tiene</summary>
+<p>Usamos los <a href="https://github.com/opensanctions/yente/tree/17f4eaaf07b1c68611d7af67d44c3f1f19c1dfef/contrib/candidate_generation_benchmark/fixtures">datos de prueba de Yente</a> con nombre y fecha de nacimiento cuando estaba disponible. En la serie alterada omitimos tres fechas imposibles. Para simular una errata quitamos la letra central del nombre. Las tablas de cotejo y sus índices ocuparon juntos 238,7 MiB.</p>
+<p>Medimos una sesión de Odoo sin tráfico HTTP. Ajustamos las reglas con la misma muestra. Los resultados no estiman falsos positivos, concurrencia ni rendimiento sobre el catálogo completo de OpenSanctions.</p></details>
 </section>
 <aside><h2>¿Qué muestra el ejemplo?</h2><p>La demostración filtra tres fichas inventadas en tu navegador. Ignora las tildes del nombre y compara el país y el año de nacimiento que selecciones. No consulta listas reales ni ejecuta el motor de Odoo. Incluso con una sola coincidencia, hace falta verificar la identidad y la fuente.</p></aside>
 </main>
