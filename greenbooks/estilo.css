@@ -1,0 +1,50 @@
+@import url("https://mangrovex.github.io/mangrovex-typeface/mangrovex.css");
+
+:root {
+  color-scheme: light;
+  --papel: #f9fbf5;
+  --negro: #000;
+  --verde: #215a42;
+  --linea: #bdcebc;
+  --fuente: Mangrovex, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { border-top: .42rem solid var(--verde); }
+body { margin: 0; background: var(--papel); color: var(--negro); font: 1rem/1.65 var(--fuente); }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--verde); outline-offset: 4px; }
+.contenedor { width: min(69rem, 100% - 2.5rem); margin-inline: auto; }
+.salto { position: absolute; top: 1rem; left: 1rem; padding: .45rem .65rem; background: white; transform: translateY(-200%); }
+.salto:focus { transform: none; z-index: 1; }
+.cabecera { border-bottom: 1px solid var(--linea); }
+.barra, .pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.logo { display: block; width: 9.375rem; height: auto; }
+.introduccion { padding-block: clamp(2rem, 6vw, 4rem); }
+.introduccion h1 { font-size: clamp(3rem, 8.7vw, 6.625rem); line-height: 1; letter-spacing: -.065em; font-weight: 800; }
+.introduccion h1 span { color: var(--verde); }
+.introduccion p { max-width: 42ch; font-size: 1.1rem; margin-top: .9rem; }
+#catalogo { border-top: 1px solid var(--linea); padding-top: 1rem; }
+#catalogo h2 { font-size: 1.05rem; font-weight: 750; margin-bottom: 1rem; }
+.libro { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 6vw, 4rem); align-items: start; }
+.cubierta { display: block; width: 100%; max-width: 24rem; background: white; border: 1px solid var(--linea); box-shadow: .55rem .65rem 0 #dce6da; }
+.cubierta img, details img { display: block; width: 100%; height: auto; }
+.ficha h3 { margin-top: .35rem; font-size: clamp(1.8rem, 4.2vw, 3.25rem); line-height: 1.09; letter-spacing: -.045em; font-weight: 800; }
+.ficha p { margin-top: .75rem; }
+.ficha > .metadatos:first-child { margin-top: 0; }
+.metadatos { font-size: .85rem; }
+.subtitulo { font-size: 1.1rem; }
+.autor { font-weight: 700; }
+.acciones { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.2rem; }
+.acciones a { padding: .55rem .95rem; font-weight: 700; border: 1px solid var(--verde); border-radius: .25rem; background: #fff; text-decoration: none; }
+.acciones .principal { background: #e7f1e8; }
+.acciones a:hover { text-decoration: underline; }
+details { margin-top: 1.15rem; }
+summary { cursor: pointer; text-decoration: underline; text-underline-offset: .22em; }
+details img { max-width: 23rem; margin-top: .65rem; border: 1px solid var(--linea); }
+.pie { margin-top: 3.2rem; border-top: 1px solid var(--linea); font-size: .9rem; }
+@media (max-width: 680px) {
+  .libro { grid-template-columns: 1fr; }
+  .cubierta { width: min(80%, 17rem); }
+}
