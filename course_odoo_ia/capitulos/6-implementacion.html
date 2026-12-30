@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>6. Implementación | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a aria-current=page href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>6. Implementación</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#crear-el-modulo-del-laboratorio">Crear el módulo del laboratorio</a></li><li><a href="#implementar-el-modelo">Implementar el modelo</a></li><li><a href="#grupos-y-permisos-en-odoo-20">Grupos y permisos en Odoo 20</a></li><li><a href="#publicar-lista-formulario-y-menu">Publicar lista, formulario y menú</a></li></ul></nav>
+<section class="lesson" id="crear-el-modulo-del-laboratorio"><p class="eyebrow">Estructura</p><h2>Crear el módulo del laboratorio</h2>
+<p>Dentro de custom-addons crea el directorio lab_internal_request. El prefijo lab_ identifica el ejemplo. En tu organización utiliza el prefijo que ya tenga el repositorio.</p>
+<div class="listing"><pre><code>lab_internal_request/
+  __init__.py
+  __manifest__.py
+  models/
+    __init__.py
+    internal_request.py
+  security/
+    request_groups.xml
+    ir.access.csv
+  views/
+    internal_request_views.xml
+  tests/
+    __init__.py
+    test_internal_request.py</code></pre></div>
+<h3>__manifest__.py</h3>
+<div class="listing"><pre><code>{
+    &quot;name&quot;: &quot;Solicitudes internas (laboratorio)&quot;,
+    &quot;author&quot;: &quot;Cuadernos técnicos&quot;,
+    &quot;version&quot;: &quot;20.0.1.0.0&quot;,
+    &quot;depends&quot;: [&quot;base&quot;],
+    &quot;license&quot;: &quot;LGPL-3&quot;,
+    &quot;data&quot;: [
+        &quot;security/request_groups.xml&quot;,
+        &quot;security/ir.access.csv&quot;,
+        &quot;views/internal_request_views.xml&quot;,
+    ],
+    &quot;application&quot;: True,
+    &quot;installable&quot;: True,
+}</code></pre></div>
+<p>En __init__.py escribe from . import models. En models/__init__.py escribe from . import internal_request. Los tests se importan en tests/__init__.py según el capítulo 7.</p>
+<p>La secuencia del manifiesto importa. Los grupos existen antes de que el CSV los referencie y antes de cargar el menú. Las vistas y la acción referencian el nombre técnico registrado por Python.</p>
+<aside class="callout"><strong>Diagnóstico</strong><p>Si aparece «External ID not found», identifica qué archivo crea ese ID y comprueba los prefijos y el orden del manifiesto. Si el modelo no figura en el registro, revisa las dos importaciones y reinicia el proceso.</p></aside>
+</section>
+<section class="lesson" id="implementar-el-modelo"><p class="eyebrow">ORM</p><h2>Implementar el modelo</h2>
+<p>El modelo representa una solicitud, con título, detalle y atribución. Se usa el ORM para que la validación y el control de acceso apliquen también a operaciones fuera del formulario. [<a href="apendice-b.html#ref-4">4</a>]</p>
+<h3>models/internal_request.py</h3>
+<div class="listing"><pre><code>from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
+
+
+class InternalRequest(models.Model):
+    _name = &quot;lab.internal.request&quot;
+    _description = &quot;Solicitud interna de laboratorio&quot;
+    _order = &quot;id desc&quot;
+
+    name = fields.Char(string=&quot;Título&quot;, required=True)
+    description = fields.Text(string=&quot;Detalle&quot;)
+    company_id = fields.Many2one(
+        &quot;res.company&quot;, string=&quot;Compañía&quot;, required=True,
+        readonly=True, index=True,
+    )
+    requester_id = fields.Many2one(
+        &quot;res.users&quot;, string=&quot;Solicitante&quot;, required=True,
+        readonly=True, index=True,
+    )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        prepared = [
+            dict(vals, company_id=self.env.company.id,
+                 requester_id=self.env.uid)
+            for vals in vals_list
+        ]
+        return super().create(prepared)
+
+    @api.constrains(&quot;name&quot;)
+    def _check_name(self):
+        for request in self:
+            if not (request.name or &quot;&quot;).strip():
+                raise ValidationError(_(&quot;Escribe un título para la solicitud.&quot;))</code></pre></div>
+<p>El método create acepta lotes. La compañía y el solicitante se determinan antes de delegar al ORM. La declaración readonly guía la interfaz. La prohibición de escritura proviene de los permisos.</p>
+<aside class="callout callout-warning"><strong>Advertencia</strong><p>Si una versión futura añade edición del detalle, aprueba un delta y protege compañía y solicitante en el servidor antes de habilitar la operación de actualización.</p></aside>
+</section>
+<section class="lesson" id="grupos-y-permisos-en-odoo-20"><p class="eyebrow">Seguridad</p><h2>Grupos y permisos en Odoo 20</h2>
+<p>En Odoo 20, ir.access reúne operación y dominio. Para este módulo, un acceso con grupo aporta un permiso y uno global, sin grupo, actúa como restricción. Los permisos de los grupos se unen. Las restricciones globales acotan el resultado. [<a href="apendice-b.html#ref-4">4</a>]</p>
+<h3>security/request_groups.xml</h3>
+<div class="listing"><pre><code>&lt;odoo&gt;
+    &lt;record id=&quot;group_request_user&quot; model=&quot;res.groups&quot;&gt;
+        &lt;field name=&quot;name&quot;&gt;Solicitudes: solicitante&lt;/field&gt;
+        &lt;field name=&quot;implied_ids&quot;
+               eval=&quot;[(4, ref(&#x27;base.group_user&#x27;))]&quot;/&gt;
+    &lt;/record&gt;
+    &lt;record id=&quot;group_request_supervisor&quot; model=&quot;res.groups&quot;&gt;
+        &lt;field name=&quot;name&quot;&gt;Solicitudes: supervisor&lt;/field&gt;
+        &lt;field name=&quot;implied_ids&quot;
+               eval=&quot;[(4, ref(&#x27;group_request_user&#x27;))]&quot;/&gt;
+    &lt;/record&gt;
+&lt;/odoo&gt;</code></pre></div>
+<h3>security/ir.access.csv</h3>
+<p>Cada línea de datos es una sola fila en el CSV. El campo model_id usa el nombre técnico del modelo. En operation, c = crear, r = leer, u = actualizar y d = eliminar.</p>
+<div class="listing"><pre><code>id,name,model_id,group_id/id,operation,domain
+req_company,Por compañía,lab.internal.request,,crud,&quot;[(&#x27;company_id&#x27;,&#x27;in&#x27;,company_ids)]&quot;
+req_own,Propias,lab.internal.request,group_request_user,cr,&quot;[(&#x27;requester_id&#x27;,&#x27;=&#x27;,user.id)]&quot;
+req_super,Todas habilitadas,lab.internal.request,group_request_supervisor,r,</code></pre></div>
+<p>La fila global restringe incluso cuando el supervisor agrega un permiso de lectura amplio. Los dos roles crean por el permiso de solicitante, sujeto al dominio de atribución y al de compañía. Como el módulo solo concede c y r, ninguno de esos roles recibe u o d.</p>
+<h3>Ejercicio de revisión</h3>
+<p>Dibuja el conjunto de registros visible para un supervisor con A y B autorizadas, pero solo A habilitada. Explica por qué un menú oculto o un dominio en la acción serían insuficientes para proteger los registros ante otras operaciones del ORM.</p>
+</section>
+<section class="lesson" id="publicar-lista-formulario-y-menu"><p class="eyebrow">Interfaz</p><h2>Publicar lista, formulario y menú</h2>
+<h3>views/internal_request_views.xml</h3>
+<div class="listing"><pre><code>&lt;odoo&gt;
+    &lt;record id=&quot;view_internal_request_list&quot; model=&quot;ir.ui.view&quot;&gt;
+        &lt;field name=&quot;name&quot;&gt;lab.internal.request.list&lt;/field&gt;
+        &lt;field name=&quot;model&quot;&gt;lab.internal.request&lt;/field&gt;
+        &lt;field name=&quot;arch&quot; type=&quot;xml&quot;&gt;
+            &lt;list edit=&quot;0&quot; delete=&quot;0&quot;&gt;
+                &lt;field name=&quot;name&quot;/&gt;
+                &lt;field name=&quot;company_id&quot;/&gt;
+                &lt;field name=&quot;requester_id&quot;/&gt;
+            &lt;/list&gt;
+        &lt;/field&gt;
+    &lt;/record&gt;
+    &lt;record id=&quot;view_internal_request_form&quot; model=&quot;ir.ui.view&quot;&gt;
+        &lt;field name=&quot;name&quot;&gt;lab.internal.request.form&lt;/field&gt;
+        &lt;field name=&quot;model&quot;&gt;lab.internal.request&lt;/field&gt;
+        &lt;field name=&quot;arch&quot; type=&quot;xml&quot;&gt;
+            &lt;form delete=&quot;0&quot; duplicate=&quot;0&quot;&gt;
+                &lt;sheet&gt;
+                    &lt;group&gt;
+                        &lt;field name=&quot;name&quot;/&gt;
+                        &lt;field name=&quot;description&quot;/&gt;
+                        &lt;field name=&quot;company_id&quot; invisible=&quot;not id&quot;/&gt;
+                        &lt;field name=&quot;requester_id&quot; invisible=&quot;not id&quot;/&gt;
+                    &lt;/group&gt;
+                &lt;/sheet&gt;
+            &lt;/form&gt;
+        &lt;/field&gt;
+    &lt;/record&gt;
+    &lt;record id=&quot;action_requests&quot; model=&quot;ir.actions.act_window&quot;&gt;
+        &lt;field name=&quot;name&quot;&gt;Solicitudes internas&lt;/field&gt;
+        &lt;field name=&quot;res_model&quot;&gt;lab.internal.request&lt;/field&gt;
+        &lt;field name=&quot;view_mode&quot;&gt;list,form&lt;/field&gt;
+    &lt;/record&gt;
+    &lt;menuitem id=&quot;menu_requests&quot; name=&quot;Solicitudes internas&quot;
+              action=&quot;action_requests&quot; groups=&quot;group_request_user&quot;/&gt;
+&lt;/odoo&gt;</code></pre></div>
+<p>En el recorrido manual comprueba que el solicitante pueda guardar título y detalle y que, después de guardar, vea la atribución. Verifica que una cuenta interna sin rol carezca de acceso aunque conozca el modelo.</p>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="5-conceptos-de-odoo-20.html">← 5. Conceptos de Odoo 20</a></span><a href="7-verificacion.html">7. Verificación →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

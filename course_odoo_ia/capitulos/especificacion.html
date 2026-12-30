@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>Especificación del laboratorio | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a aria-current=page href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>Especificación del laboratorio</h1>
+
+<section class="lesson"><h3 id="added-requirements">ADDED Requirements</h3>
+<h4 id="requirement-captura-atribuida-reg-01">Requirement: Captura
+atribuida (REG-01)</h4>
+<p>El sistema SHALL registrar título no vacío y atribuir la solicitud al
+usuario y compañía actual del entorno.</p>
+<h5 id="scenario-comp-01-guardar-una-solicitud">Scenario: COMP-01
+Guardar una solicitud</h5>
+<ul>
+<li><strong>WHEN</strong> un solicitante con rol guarda un título
+válido</li>
+<li><strong>THEN</strong> la solicitud queda atribuida al usuario
+autenticado</li>
+<li><strong>AND</strong> pertenece a la compañía actual del entorno</li>
+</ul>
+<h5 id="scenario-comp-02-rechazar-título-vacío">Scenario: COMP-02
+Rechazar título vacío</h5>
+<ul>
+<li><strong>WHEN</strong> un solicitante guarda un título de solo
+espacios</li>
+<li><strong>THEN</strong> se informa un error y no queda una solicitud
+guardada</li>
+</ul>
+<h4 id="requirement-acceso-a-solicitudes-sec-01-a-sec-03">Requirement:
+Acceso a solicitudes (SEC-01 a SEC-03)</h4>
+<p>El módulo MUST limitar lectura según rol y compañías habilitadas, y
+reservar la creación a los dos roles. Esos roles carecen de edición y
+eliminación.</p>
+<h5 id="scenario-comp-03-lectura-del-solicitante">Scenario: COMP-03
+Lectura del solicitante</h5>
+<ul>
+<li><strong>WHEN</strong> un solicitante consulta las solicitudes</li>
+<li><strong>THEN</strong> solo accede a las propias de compañías
+habilitadas</li>
+</ul>
+<h5 id="scenario-comp-04-lectura-del-supervisor">Scenario: COMP-04
+Lectura del supervisor</h5>
+<ul>
+<li><strong>WHEN</strong> un supervisor consulta las solicitudes</li>
+<li><strong>THEN</strong> lee las de las compañías habilitadas</li>
+<li><strong>AND</strong> se deniega una lectura directa fuera de ese
+alcance</li>
+</ul>
+<h5 id="scenario-comp-05-operaciones-denegadas">Scenario: COMP-05
+Operaciones denegadas</h5>
+<ul>
+<li><strong>WHEN</strong> un rol del módulo edita o borra una
+solicitud</li>
+<li><strong>THEN</strong> la operación se deniega</li>
+</ul>
+<h5 id="scenario-comp-06-usuario-sin-rol">Scenario: COMP-06 Usuario sin
+rol</h5>
+<ul>
+<li><strong>WHEN</strong> un empleado sin rol intenta crear o
+consultar</li>
+<li><strong>THEN</strong> el modelo le deniega esas operaciones</li>
+</ul>
+</section>
+<nav class="next-pages" aria-label="Laboratorio"><a href="practicas.html">← Prácticas del laboratorio</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

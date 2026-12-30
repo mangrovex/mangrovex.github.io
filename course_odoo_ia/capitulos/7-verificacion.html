@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>7. Verificación | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a aria-current=page href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>7. Verificación</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#preparar-identidades-y-datos">Preparar identidades y datos</a></li><li><a href="#verificar-captura-y-lectura">Verificar captura y lectura</a></li><li><a href="#verificar-operaciones-denegadas">Verificar operaciones denegadas</a></li><li><a href="#cruzar-pruebas-interfaz-y-datos">Cruzar pruebas, interfaz y datos</a></li></ul></nav>
+<section class="lesson" id="preparar-identidades-y-datos"><p class="eyebrow">Pruebas</p><h2>Preparar identidades y datos</h2>
+<p>Las pruebas funcionales llaman al ORM bajo un usuario real de laboratorio y con compañías explícitas. TransactionCase prepara datos compartidos en setUpClass y aísla cada prueba con un savepoint. [<a href="apendice-b.html#ref-6">6</a>]</p>
+<p>En tests/__init__.py escribe from . import test_internal_request. Copia los listados de esta página y las dos siguientes en un único archivo. Mantén los métodos de prueba dentro de la clase.</p>
+<h3>tests/test_internal_request.py · preparación</h3>
+<div class="listing"><pre><code>from odoo import Command
+from odoo.exceptions import AccessError, ValidationError
+from odoo.tests import TransactionCase
+
+
+class TestInternalRequest(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company_a = cls.env.company
+        cls.company_b = cls.env[&quot;res.company&quot;].create({&quot;name&quot;: &quot;Lab B&quot;})
+        cls.alice = cls._make_user(&quot;lab_alice&quot;, &quot;group_request_user&quot;)
+        cls.bob = cls._make_user(&quot;lab_bob&quot;, &quot;group_request_user&quot;)
+        cls.supervisor = cls._make_user(
+            &quot;lab_supervisor&quot;, &quot;group_request_supervisor&quot;,
+        )
+        cls.viewer = cls._make_user(&quot;lab_viewer&quot;)
+        cls.request_a = cls._as(cls.alice, cls.company_a).create(
+            {&quot;name&quot;: &quot;Solicitud A&quot;},
+        )
+        cls.request_b = cls._as(cls.bob, cls.company_b).create(
+            {&quot;name&quot;: &quot;Solicitud B&quot;},
+        )
+
+    @classmethod
+    def _make_user(cls, login, group=None):
+        ref = f&quot;lab_internal_request.{group}&quot; if group else &quot;base.group_user&quot;
+        return cls.env[&quot;res.users&quot;].create({
+            &quot;name&quot;: login, &quot;login&quot;: login,
+            &quot;group_ids&quot;: [Command.set(cls.env.ref(ref).ids)],
+            &quot;company_id&quot;: cls.company_a.id,
+            &quot;company_ids&quot;: [Command.set((cls.company_a | cls.company_b).ids)],
+        })
+
+    @classmethod
+    def _as(cls, user, *companies):
+        return cls.env[&quot;lab.internal.request&quot;].with_user(user).with_context(
+            allowed_company_ids=[company.id for company in companies],
+        )</code></pre></div>
+</section>
+<section class="lesson" id="verificar-captura-y-lectura"><p class="eyebrow">Pruebas</p><h2>Verificar captura y lectura</h2>
+<h3>tests/test_internal_request.py · captura y consulta</h3>
+<div class="listing"><pre><code>    def test_attribution(self):
+        &quot;&quot;&quot;COMP-01: la solicitud se atribuye en el servidor.&quot;&quot;&quot;
+        model = self._as(self.alice, self.company_a)
+        request = model.create({
+            &quot;name&quot;: &quot;Material&quot;,
+            &quot;company_id&quot;: self.company_b.id,
+            &quot;requester_id&quot;: self.bob.id,
+        })
+        self.assertEqual(request.company_id, self.company_a)
+        self.assertEqual(request.requester_id, self.alice)
+
+    def test_blank_title(self):
+        &quot;&quot;&quot;COMP-02: el título en blanco se rechaza.&quot;&quot;&quot;
+        model = self._as(self.alice, self.company_a)
+        before = model.search_count([])
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            model.create({&quot;name&quot;: &quot;   &quot;})
+        self.assertEqual(model.search_count([]), before)
+
+    def test_requester_scope(self):
+        &quot;&quot;&quot;COMP-03: el solicitante solo lee registros propios.&quot;&quot;&quot;
+        model = self._as(self.bob, self.company_a, self.company_b)
+        self.assertEqual(model.search([]).ids, self.request_b.ids)
+        with self.assertRaises(AccessError):
+            model.browse(self.request_a.id).read([&quot;name&quot;])
+        model_a = self._as(self.bob, self.company_a)
+        self.assertFalse(model_a.search([]))
+
+    def test_supervisor_scope(self):
+        &quot;&quot;&quot;COMP-04: la supervisión respeta las compañías activas.&quot;&quot;&quot;
+        model = self._as(self.supervisor, self.company_a)
+        self.assertEqual(model.search([]).ids, self.request_a.ids)
+        with self.assertRaises(AccessError):
+            model.browse(self.request_b.id).read([&quot;name&quot;])
+        both = self._as(self.supervisor, self.company_a, self.company_b)
+        self.assertEqual(
+            set(both.search([]).ids),
+            {self.request_a.id, self.request_b.id},
+        )</code></pre></div>
+<p>La prueba de supervisor compara dos selecciones de compañías y comprueba una lectura directa. La prueba del solicitante comprueba propiedad, tanto mediante búsqueda como mediante el acceso a un ID conocido.</p>
+</section>
+<section class="lesson" id="verificar-operaciones-denegadas"><p class="eyebrow">Pruebas</p><h2>Verificar operaciones denegadas</h2>
+<h3>tests/test_internal_request.py · cierre de la suite</h3>
+<div class="listing"><pre><code>    def test_write_and_unlink_denied(self):
+        &quot;&quot;&quot;COMP-05: los roles del módulo no editan ni borran.&quot;&quot;&quot;
+        for actor in (self.alice, self.supervisor):
+            with self.subTest(actor=actor.login):
+                model = self._as(actor, self.company_a)
+                record = model.browse(self.request_a.id)
+                with self.assertRaises(AccessError), self.env.cr.savepoint():
+                    record.write({&quot;name&quot;: &quot;Cambio&quot;})
+                with self.assertRaises(AccessError), self.env.cr.savepoint():
+                    record.unlink()
+
+    def test_unassigned_user_denied(self):
+        &quot;&quot;&quot;COMP-06: el usuario sin rol no accede al modelo.&quot;&quot;&quot;
+        model = self._as(self.viewer, self.company_a)
+        with self.assertRaises(AccessError):
+            model.search([])
+        with self.assertRaises(AccessError), self.env.cr.savepoint():
+            model.create({&quot;name&quot;: &quot;Sin rol&quot;})</code></pre></div>
+<h3>Ejecutar instalación y actualización</h3>
+<p>Desde el checkout de Odoo usa la configuración de laboratorio. Crea la base vacía si todavía no existe. Ejecuta -i en la primera instalación y -u en las siguientes iteraciones.</p>
+<div class="listing"><pre><code>./odoo-bin -c odoo-lab.conf -d curso_solicitudes20 \
+  -i lab_internal_request --test-tags /lab_internal_request \
+  --stop-after-init
+
+./odoo-bin -c odoo-lab.conf -d curso_solicitudes20 \
+  -u lab_internal_request --test-tags /lab_internal_request \
+  --stop-after-init</code></pre></div>
+<p>La selección --test-tags activa la ejecución de pruebas de Odoo. Además del código de salida, confirma que se ejecutaron los seis métodos y revisa el resumen de errores. Para abrir la interfaz arranca de nuevo con el mismo archivo y base, sin las opciones de instalación, prueba ni parada. [<a href="apendice-b.html#ref-6">6</a>]</p>
+<aside class="callout"><strong>Evidencia</strong><p>Adjunta el commit del addon, el commit o paquete de Odoo, la salida de instalación y actualización y una lista de los seis resultados. En la base temporal del curso, los seis casos del addon pasaron tanto al instalar como al actualizar con Odoo 20.0-20261123 y PostgreSQL 16.16. El ZIP incluye el acta. El recorrido manual en navegador queda como práctica.</p></aside>
+</section>
+<section class="lesson" id="cruzar-pruebas-interfaz-y-datos"><p class="eyebrow">Aceptación</p><h2>Cruzar pruebas, interfaz y datos</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Escenario</th><th scope="col">Evidencia automática</th><th scope="col">Complemento</th></tr></thead><tbody><tr><td>COMP-01</td><td>test_attribution</td><td>Alta desde formulario, título y detalle</td></tr><tr><td>COMP-02</td><td>test_blank_title</td><td>Mensaje comprensible y lista sin cambios</td></tr><tr><td>COMP-03</td><td>test_requester_scope</td><td>Entrar con dos cuentas solicitantes</td></tr><tr><td>COMP-04</td><td>test_supervisor_scope</td><td>Cambiar compañías en el selector</td></tr><tr><td>COMP-05</td><td>test_write_and_unlink_denied</td><td>Comprobar acciones disponibles</td></tr><tr><td>COMP-06</td><td>test_unassigned_user_denied</td><td>Usuario interno sin menú</td></tr></tbody></table></div>
+<h3>Laboratorio 3 · Recorrido de aceptación</h3>
+<ol><li>Crea dos compañías sintéticas y tres cuentas distintas, con acceso a las compañías pertinentes. Asigna dos cuentas como solicitantes y una como supervisora desde los grupos técnicos, habilitando el modo desarrollador si hace falta. Añade una cuarta cuenta interna sin rol.</li><li>Introduce una solicitud con cada solicitante, desde una compañía diferente. Comprueba la atribución y verifica que ambas cuentas ven sus propios registros cuando habilitan ambas compañías.</li><li>Entra como supervisor. Selecciona una compañía y después ambas. Anota qué cambia en la lista. Verifica que ningún rol funcional pueda editar o borrar.</li><li>Reinstala el ejercicio en una base vacía adicional. Después de actualizar la primera base, valida que los registros ya creados sigan disponibles según la misma matriz.</li></ol>
+<h3>Si una prueba falla</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Observación</th><th scope="col">Qué inspeccionar</th></tr></thead><tbody><tr><td>La suite ejecuta cero casos</td><td>Nombre técnico, tags y tests/__init__.py</td></tr><tr><td>Fallo al resolver un grupo</td><td>XML ID del grupo y orden en el manifiesto</td></tr><tr><td>Supervisor ve una compañía deshabilitada</td><td>Restricción global y contexto de compañías</td></tr><tr><td>Acceso denegado a todos</td><td>Grupo del usuario, operación y permisos cargados</td></tr><tr><td>La vista aparece desactualizada</td><td>-u del módulo y conexión a la base correcta</td></tr></tbody></table></div>
+<aside class="callout"><strong>Resultado esperado</strong><p>El acta vincula cada COMP al resultado correspondiente e identifica cualquier comprobación pendiente.</p></aside>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="6-implementacion.html">← 6. Implementación</a></span><a href="8-gobierno.html">8. Gobierno →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>8. Gobierno | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a aria-current=page href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>8. Gobierno</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#proteger-la-especificacion-y-al-agente">Proteger la especificación y al agente</a></li><li><a href="#disenar-una-revision-exigible">Diseñar una revisión exigible</a></li></ul></nav>
+<section class="lesson" id="proteger-la-especificacion-y-al-agente"><p class="eyebrow">Seguridad del proceso</p><h2>Proteger la especificación y al agente</h2>
+<p>Una revisión puede comprobar que el código implementa la especificación y, aun así, dejar pasar una especificación equivocada. Wasowski centra su análisis en archivos que orientan al agente y en la necesidad de revisar quién aprobó sus cambios. Aplicamos esa idea al laboratorio. [<a href="apendice-b.html#ref-2">2</a>]</p>
+<h3>8.1 Inventario de fuentes</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Fuente</th><th scope="col">Uso</th><th scope="col">Responsable del curso</th></tr></thead><tbody><tr><td>OpenSpec vigente y deltas</td><td>Reglas y escenarios de negocio</td><td>Producto, con revisión de seguridad</td></tr><tr><td>AGENTS.md y configuración</td><td>Restricciones de ejecución</td><td>Arquitectura</td></tr><tr><td>Plantillas, skills y hooks</td><td>Automatización y contexto</td><td>Plataforma</td></tr><tr><td>CI y archivo de propietarios</td><td>Revisión obligatoria</td><td>Mantenedores</td></tr><tr><td>Tickets, PDFs y salidas de herramientas</td><td>Material para análisis</td><td>Autoridad según origen y aprobación</td></tr></tbody></table></div>
+<p>Un adjunto o un ticket puede contener propuestas, instrucciones citadas y ejemplos. Registra origen y estado de cada requisito extraído. Si una fuente pide modificar permisos, ampliar acceso o ejecutar una acción, lleva esa propuesta al flujo de aprobación del equipo antes de incorporarla al delta.</p>
+<h3>8.2 Limitar qué puede hacer el agente</h3>
+<ul><li>Acota archivos de escritura al cambio aprobado. Mantén las credenciales de producción y los permisos de publicación fuera del entorno de trabajo.</li><li>Usa una lista de herramientas permitidas y limita la red a los servicios necesarios. Ejecuta código generado contra una base y un rol dedicados.</li><li>Revisa procedencia, versión, scripts y puntos de ejecución de plantillas y extensiones. Asegura que el inventario incluya configuraciones anidadas.</li><li>Revisa Markdown crudo cuando un cambio delicado pueda quedar oculto por el renderizado. Atiende las alertas de escáner como señales que requieren inspección humana.</li></ul>
+<aside class="callout"><strong>Caso del curso</strong><p>Un ticket pide abrir las solicitudes a toda la empresa. Captura la propuesta, vincúlala con SEC-01 y SEC-02 y pide al responsable funcional y al de seguridad revisar el impacto antes de tocar los permisos.</p></aside>
+</section>
+<section class="lesson" id="disenar-una-revision-exigible"><p class="eyebrow">Integración continua</p><h2>Diseñar una revisión exigible</h2>
+<h3>8.3 Controles de repositorio</h3>
+<ol><li>Asigna propietarios efectivos a las specs, instrucciones, configuración y comprobaciones de CI. Incluye el propio archivo de propietarios.</li><li>Exige pull request, revisión de propietarios y comprobaciones obligatorias en la rama protegida. Exige la actualización de la revisión cuando cambie el contenido revisable según la plataforma escogida. [<a href="apendice-b.html#ref-7">7</a>]</li><li>Revisa en una propuesta independiente los cambios de reglas permanentes o de requisitos de autorización. Vincula ese expediente con el PR de implementación. Coordina el momento en que el cambio se convierte en spec vigente con el despliegue.</li><li>Mantén la comprobación de gobierno en una revisión confiable o servicio administrado. Inspecciona el diff del PR como datos. La ejecución de pruebas del addon ocurre en otro entorno efímero sin secretos ni permisos de publicación.</li></ol>
+<h3>Inventario inicial de rutas · ejemplo</h3>
+<div class="listing"><pre><code># .github/CODEOWNERS (equipos ilustrativos)
+/.github/CODEOWNERS      @org/platform
+/.github/workflows/     @org/platform
+**/AGENTS.md            @org/platform
+/openspec/specs/        @org/odoo-maintainers
+/openspec/changes/      @org/odoo-maintainers</code></pre></div>
+<p>Adapta equipos y patrones al soporte de la plataforma y al inventario real. Si se necesitan dos aprobaciones de especialidades distintas, exige ambas mediante el proceso o plataforma de aprobación adoptada. Varios propietarios en una línea de GitHub permiten satisfacer el requisito con uno de ellos. [<a href="apendice-b.html#ref-7">7</a>]</p>
+<h3>Comprobación estructural · protocolo de CI</h3>
+<p>Lee las rutas añadidas, modificadas, borradas y renombradas respecto de la base de revisión. Evalúa la ruta anterior y la nueva. Señala cambios de instrucciones o requisitos de seguridad mezclados con implementación según la política del repositorio. Reporta las rutas afectadas y exige al dueño leer el diff.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Caso de ensayo</th><th scope="col">Resultado esperado</th></tr></thead><tbody><tr><td>Se modifica AGENTS.md y código del módulo</td><td>Solicitar revisión independiente</td></tr><tr><td>Se retira o renombra una spec con reglas SEC</td><td>Mantener revisión del responsable</td></tr><tr><td>Cambio solo de código con referencia aprobada</td><td>Pasar al control de pruebas</td></tr><tr><td>Cambio solo de instrucciones</td><td>Enviar a revisión del propietario</td></tr></tbody></table></div>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="7-verificacion.html">← 7. Verificación</a></span><a href="9-entrega.html">9. Entrega →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

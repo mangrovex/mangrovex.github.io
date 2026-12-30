@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>3. Especificaciones verificables | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a aria-current=page href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>3. Especificaciones verificables</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#de-la-reunion-a-una-decision">De la reunión a una decisión</a></li><li><a href="#de-una-regla-a-escenarios-comprobables">De una regla a escenarios comprobables</a></li><li><a href="#mantener-el-contrato-y-sus-deltas">Mantener el contrato y sus deltas</a></li></ul></nav>
+<section class="lesson" id="de-la-reunion-a-una-decision"><p class="eyebrow">Descubrimiento</p><h2>De la reunión a una decisión</h2>
+<p>Una entrevista explica el trabajo actual, los problemas y las excepciones. La persona que hace el levantamiento confirma qué parte del relato representa una decisión autorizada. Un asistente puede ordenar las notas, identificar contradicciones y proponer preguntas. El caso publicado por Arsalan Yasin muestra cómo convertir transcripciones en borradores con alcance, ajuste al estándar y criterios de aceptación. [<a href="apendice-b.html#ref-13">13</a>]</p>
+<h3>Taller · Solicitudes internas</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Nota sintética de la reunión</th><th scope="col">Interpretación para revisar</th></tr></thead><tbody><tr><td>Operaciones, 00:21. «Queremos saber quién pidió cada material».</td><td>Necesidad confirmada en el caso. La propuesta especifica la atribución al usuario autenticado.</td></tr><tr><td>Supervisión, 00:44. «Necesito ver todos los pedidos».</td><td>Alcance ambiguo. Aclarar si «todos» se limita a las compañías seleccionadas y a qué rol.</td></tr><tr><td>Administración, 01:13. «A veces queremos corregir el título».</td><td>Propuesta pendiente. Preguntar quién corrige, cómo se conserva el historial y en qué circunstancias.</td></tr></tbody></table></div>
+<h3>Preparar el análisis de brechas</h3>
+<ol><li>Registra fuente, fecha, participante, alcance y quién confirma cada decisión. Usa notas sintéticas en clase y minimiza los datos reales compartidos con herramientas.</li><li>Describe el flujo vigente y el resultado esperado. Identifica entidades, responsables, excepciones y operaciones posteriores que podrían verse afectadas.</li><li>Reproduce el flujo estándar en 20.0 Community. Clasifica la solución como configuración, extensión o nuevo addon y documenta la evidencia.</li><li>Lleva decisiones confirmadas a la propuesta y convierte las pendientes en preguntas con responsable.</li></ol>
+<aside class="callout callout-warning"><strong>Advertencia</strong><p>En un flujo que une pedidos, entregas y facturas, una edición aparentemente local puede cambiar cantidades o trazabilidad en los otros documentos. Antes de elegir un botón o campo, dibuja las consecuencias en cada etapa y valida quién decide. [<a href="apendice-b.html#ref-14">14</a>]</p></aside>
+</section>
+<section class="lesson" id="de-una-regla-a-escenarios-comprobables"><p class="eyebrow">Redacción</p><h2>De una regla a escenarios comprobables</h2>
+<p>El requisito declara un resultado exigible. El escenario fija las condiciones que lo demuestran. La decisión técnica explica cómo conseguirlo. Las tareas y las pruebas enlazan esos tres niveles mediante IDs estables.</p>
+<h3>Una misma regla con dos formas de expresarla</h3>
+<p>En notación de requisito al estilo EARS, la condición precede a la obligación. Kiro usa esta estructura en sus Feature Specs. OpenSpec permite conservar la condición y la expectativa en un escenario con encabezados propios. [<a href="apendice-b.html#ref-15">15</a>, <a href="apendice-b.html#ref-16">16</a>]</p>
+<div class="listing"><pre><code>SEC-02 · Alcance del supervisor
+CUANDO el supervisor consulta desde una sesión con solo A
+habilitada, el sistema DEBE limitar la lectura a A.
+
+#### Scenario: COMP-04 Lectura del supervisor
+- **WHEN** un supervisor consulta con solo la compañía A habilitada
+- **THEN** puede leer las solicitudes de A
+- **AND** se deniega la lectura directa de una solicitud de B</code></pre></div>
+<p>En el laboratorio real, COMP-04 incorpora una segunda comprobación con A y B habilitadas. Esa variante verifica que la restricción responde a la sesión y no a una compañía asignada de forma fija.</p>
+<h3>Criterios para revisar una especificación</h3>
+<ul><li>Declara condiciones observables. Si el usuario tiene varias compañías asignadas, especifica cuáles están habilitadas y cuál es la actual.</li><li>Comprueba una acción permitida y una denegada. Identifica qué debe permanecer sin cambios tras una operación rechazada.</li><li>Si el flujo tiene estados, indica origen, destino, actor y efecto. Para operaciones repetidas o concurrentes, acuerda qué se considera un resultado válido.</li><li>Si se acuerda un requisito de rendimiento, usa volumen, operación, entorno de medida y umbral acordados. Registra el responsable de validarlo.</li></ul>
+<h3>Práctica</h3>
+<p>Convierte «los supervisores pueden ver todo» en un requisito normativo, un caso permitido y un caso denegado. Después asigna la prueba de ORM y la demostración en interfaz que necesita cada resultado.</p>
+</section>
+<section class="lesson" id="mantener-el-contrato-y-sus-deltas"><p class="eyebrow">Ciclo de cambio</p><h2>Mantener el contrato y sus deltas</h2>
+<p>En OpenSpec, la propuesta explica el motivo y el impacto. El delta expresa el cambio de comportamiento. El diseño desarrolla las decisiones y las tareas ordenan la implementación. La spec vigente representa el comportamiento aceptado. El archivo incorpora el cambio y conserva su rastro. [<a href="apendice-b.html#ref-5">5</a>, <a href="apendice-b.html#ref-16">16</a>]</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Momento</th><th scope="col">Acción</th><th scope="col">Evidencia</th></tr></thead><tbody><tr><td>Explorar</td><td>Levantar el problema y revisar el estándar</td><td>Notas, brechas y decisiones pendientes</td></tr><tr><td>Proponer</td><td>Redactar propuesta, delta, diseño y tareas</td><td>Revisión funcional y técnica</td></tr><tr><td>Implementar</td><td>Ejecutar una tarea delimitada</td><td>Diff y pruebas por escenario</td></tr><tr><td>Verificar</td><td>Contrastar requisito y resultado observado</td><td>Instalación, suite y acta</td></tr><tr><td>Archivar</td><td>Incorporar el delta aceptado</td><td>Spec vigente y cambio archivado</td></tr></tbody></table></div>
+<h3>Qué tipo de delta elegir</h3>
+<ul><li>ADDED Requirements agrega un comportamiento nuevo. La prioridad del proyecto final puede formularse de esta manera.</li><li>MODIFIED Requirements cambia un requisito vigente. Incluye el requisito completo con los escenarios que sigan aplicando. Si se permite editar, revisa tanto la operación como la atribución.</li><li>REMOVED Requirements retira un requisito. Identifica a los consumidores anteriores y registra la transición acordada antes de quitarlo.</li></ul>
+<h3>Taller · Cambio posterior</h3>
+<p>Imagina que el responsable aprueba que el solicitante corrija el detalle mientras el título, la compañía y el autor conservan su valor. Localiza SEC-03, añade al diseño los campos editables y escribe los casos de aceptación y denegación. Incluye una operación por ORM y un registro de otro autor. Revisa el impacto de habilitar la operación de actualización en ir.access aunque el formulario solo muestre un campo editable.</p>
+<aside class="callout"><strong>Verificación</strong><p>openspec validate con --strict comprueba la estructura del cambio. Comprobar un requisito exige pruebas del addon y revisión de sus resultados.</p></aside>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="2-especificacion.html">← 2. Especificación</a></span><a href="4-desarrollo-asistido.html">4. Desarrollo asistido →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>1. Preparación | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a aria-current=page href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>1. Preparación</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#preparar-el-laboratorio">Preparar el laboratorio</a></li><li><a href="#anatomia-de-un-addon">Anatomía de un addon</a></li></ul></nav>
+<section class="lesson" id="preparar-el-laboratorio"><p class="eyebrow">Entorno</p><h2>Preparar el laboratorio</h2>
+<p>Crea una instancia local y una base desechable llamada curso_solicitudes20. Usa una cuenta de PostgreSQL dedicada con capacidad de crear la base del ejercicio, sin privilegios de superusuario. Conserva la configuración local fuera de Git.</p>
+<h3>1.1 Fijar el entorno</h3>
+<p>Instala el código Community de la rama estable 20.0 o un paquete oficial 20.0. Para una instalación desde código fuente, la documentación de Odoo 20 pide Python 3.12 o posterior y PostgreSQL 16 o posterior. Para un entorno de código fuente, sigue la guía de instalación de la versión, crea un entorno virtual e instala el requirements.txt de ese checkout. Si usas un paquete, sustituye ./odoo-bin por odoo en los ejemplos y configura las rutas del paquete. [<a href="apendice-b.html#ref-3">3</a>]</p>
+<div class="listing"><pre><code>git clone --branch 20.0 --single-branch --depth 1 \
+  https://github.com/odoo/odoo.git odoo20
+cd odoo20
+git rev-parse HEAD
+./odoo-bin --version</code></pre></div>
+<p>Desde el checkout usa una carpeta de addons externa, por ejemplo ../custom-addons. Activa el entorno virtual antes de ejecutar Odoo. En odoo-lab.conf configura el acceso a la base y un directorio de datos local dedicado.</p>
+<div class="listing"><pre><code>[options]
+addons_path = addons,../custom-addons
+db_user = odoo_lab
+http_interface = 127.0.0.1
+dbfilter = ^curso_solicitudes20$
+list_db = False</code></pre></div>
+<p>Si tu PostgreSQL usa conexión TCP, configura host, puerto y autenticación para ese entorno. Resuelve rutas relativas desde el directorio del checkout o utiliza rutas absolutas en el archivo de configuración.</p>
+<p>Si no existe la base, puedes crearla con createdb -U odoo_lab curso_solicitudes20 y la misma conexión configurada para Odoo.</p>
+<h3>Laboratorio 1 · Inventario</h3>
+<ol><li>Registra la versión de Odoo, el commit o versión del paquete, Python, PostgreSQL y OpenSpec si lo usas.</li><li>Crea la base de laboratorio con tu rol local. Abre el repositorio del addon separado del checkout de Odoo.</li><li>Define los directorios que el agente puede leer y editar. Usa únicamente datos sintéticos en el ejercicio.</li></ol>
+<aside class="callout"><strong>Resultado esperado</strong><p>El participante identifica dónde vive el núcleo, dónde vive el addon y qué base podrá modificar al instalar y probar.</p></aside>
+</section>
+<section class="lesson" id="anatomia-de-un-addon"><p class="eyebrow">Arquitectura</p><h2>Anatomía de un addon</h2>
+<p>El manifiesto declara dependencias y archivos de datos. Python registra modelos en el ORM. XML configura la interfaz y otros registros de Odoo. La seguridad del modelo se carga como datos y se aplica a las operaciones ejecutadas por el ORM. [<a href="apendice-b.html#ref-3">3</a>, <a href="apendice-b.html#ref-4">4</a>]</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Pieza</th><th scope="col">Responsabilidad</th><th scope="col">Evidencia</th></tr></thead><tbody><tr><td>__manifest__.py</td><td>Dependencias y carga ordenada</td><td>Instalación limpia</td></tr><tr><td>models/</td><td>Campos y comportamiento</td><td>TransactionCase</td></tr><tr><td>security/</td><td>Grupos, permisos y dominios</td><td>Pruebas por identidad</td></tr><tr><td>views/</td><td>Acción, menú, lista y formulario</td><td>Recorrido manual</td></tr><tr><td>tests/</td><td>Escenarios reproducibles</td><td>Log de la suite</td></tr></tbody></table></div>
+<h3>1.2 Revisar antes de modelar</h3>
+<p>Busca primero si una aplicación Community instalada ya cubre el proceso. Si hay un modelo adecuado y el requisito extiende su ciclo de vida, usa _inherit con la dependencia declarada. Si el registro tiene identidad, ciclo de vida y permisos propios, puede justificar un modelo nuevo con _name.</p>
+<p>En el caso ficticio se adopta un modelo específico para conservar solicitudes capturadas y demostrar un contrato pequeño, aislado de los flujos de proyectos o ventas. La dependencia funcional es base. Una implementación real deberá justificar el modelo frente a las aplicaciones ya instaladas.</p>
+<h3>Particularidades que debe verificar el agente</h3>
+<ul><li>La vista de lista usa el elemento list y la acción declara list,form.</li><li>La seguridad del caso se declara en ir.access.csv con operaciones y dominios. Los ejemplos de seguridad de series anteriores requieren adaptación.</li><li>Los usuarios de prueba se crean con group_ids. Los XML IDs de grupos y modelos se comprueban contra el checkout de 20.0.</li><li>Los cambios de datos XML y CSV requieren actualizar el módulo. En desarrollo, reinicia Odoo cuando cambies Python.</li></ul>
+<h3>Ejercicio de lectura</h3>
+<p>Toma un módulo Community con un modelo de negocio. Encuentra un archivo Python, su importación, el manifiesto, una acción de ventana y una entrada de acceso. Dibuja el orden de carga y justifica en qué capa validarías un requisito que también aplica a importaciones.</p>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="guia-de-estudio.html">← Guía de estudio</a></span><a href="2-especificacion.html">2. Especificación →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>4. Desarrollo asistido | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a aria-current=page href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>4. Desarrollo asistido</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#dar-contexto-a-un-agente-de-codigo">Dar contexto a un agente de código</a></li><li><a href="#del-prototipo-a-una-entrega-revisada">Del prototipo a una entrega revisada</a></li><li><a href="#openspec-kiro-y-entornos-con-agente">OpenSpec, Kiro y entornos con agente</a></li></ul></nav>
+<section class="lesson" id="dar-contexto-a-un-agente-de-codigo"><p class="eyebrow">IA</p><h2>Dar contexto a un agente de código</h2>
+<p>La guía de OEC.sh propone adaptar el contexto a la versión del proyecto, dividir el trabajo y revisar cada iteración. En este curso cada iteración corresponde a una tarea de OpenSpec y se cierra con evidencia de ejecución. [<a href="apendice-b.html#ref-1">1</a>, <a href="apendice-b.html#ref-5">5</a>]</p>
+<h3>4.1 Definir el contexto antes de editar</h3>
+<p>Entrega la ruta del delta revisado, el ID de la tarea, la versión 20.0 CE y los archivos que corresponden a ese cambio. Incluye decisiones de diseño y pruebas aplicables. Para una duda de API, comparte el fragmento del código fuente de la rama fijada o una página versionada.</p>
+<h3>Prompt inicial · inspección</h3>
+<div class="listing"><pre><code>Proyecto: Odoo 20.0 Community. Lee proposal.md, design.md,
+tasks.md y el delta del cambio add-internal-requests.
+Identifica qué implementa la tarea 1.2 y qué duda bloquea
+la autorización. Contrasta ir.access con el código 20.0.
+Devuelve el plan, los archivos afectados y los COMP.
+Trabaja en modo lectura durante esta revisión.</code></pre></div>
+<h3>Prompt de implementación · tarea 1.2</h3>
+<div class="listing"><pre><code>Implementa únicamente la tarea 1.2 del cambio aprobado.
+Usa ir.access.csv y valida separación de compañías.
+Puedes editar security/ y el manifiesto del addon.
+Entrega un resumen del diff y cómo verificar COMP-03 a 06.
+Si detectas una contradicción, repórtala para revisión.</code></pre></div>
+<h3>Prompt de revisión</h3>
+<div class="listing"><pre><code>Revisa el diff contra SEC-01 a SEC-03.
+Traza cada grupo, operación y dominio hasta sus pruebas.
+Indica las comprobaciones ejecutadas y las pendientes.
+Justifica cualquier cambio de dependencia o privilegio.</code></pre></div>
+<h3>Laboratorio 2 · Reducir el alcance</h3>
+<p>Simula que la IA entrega también una ruta HTTP para consultar solicitudes. Busca el requisito que la justificaría y decide qué devolver al agente. La solución del apéndice usa el alcance aprobado como criterio de revisión.</p>
+</section>
+<section class="lesson" id="del-prototipo-a-una-entrega-revisada"><p class="eyebrow">Revisión</p><h2>Del prototipo a una entrega revisada</h2>
+<p>Producto valida el proceso y los ejemplos. El consultor funcional demuestra el flujo con datos sintéticos y registra diferencias. El desarrollador verifica accesos, extensiones de otros módulos e integraciones aplicables. Si otro addon modifica la misma vista o método, ensaya ambos juntos y revisa la cadena de herencia antes de aprobar. [<a href="apendice-b.html#ref-10">10</a>, <a href="apendice-b.html#ref-21">21</a>]</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Momento</th><th scope="col">Evidencia que se entrega</th></tr></thead><tbody><tr><td>Antes de generar</td><td>Edición y versión fijadas, spec revisada y alternativas comprobadas</td></tr><tr><td>Durante la iteración</td><td>Rama separada, tarea acotada y diff explicable</td></tr><tr><td>Antes de aceptar</td><td>Pruebas de acceso con usuarios reales de ensayo, dependencias resueltas e instalación reproducible</td></tr><tr><td>Antes de desplegar</td><td>Actualización en datos representativos, revisión humana y aprobación</td></tr></tbody></table></div>
+<h3>Prompt · Informe por requisito</h3>
+<div class="listing"><pre><code>Para cada requisito del cambio, devuelve su ID y estado:
+implementado, satisfecho por capacidad existente o pendiente.
+Enlaza el diff o la capacidad comprobada y la evidencia.
+Distingue pruebas ejecutadas de pruebas solo propuestas.
+Reporta cualquier diferencia de versión o de dependencia.
+Para los pendientes, indica qué decisión o dato hace falta.</code></pre></div>
+<h3>Laboratorio · Revisar una entrega que parece completa</h3>
+<p>El agente declara «listo, todas las pruebas pasan». Al inspeccionar la suite, ves solo pruebas bajo el usuario administrador y ninguna lectura directa fuera de la compañía de sesión.</p>
+<ol><li>Marca sin evidencia los escenarios de acceso afectados.</li><li>Pide identificar el rol, las compañías habilitadas y el resultado en cada operación.</li><li>Ejecuta la suite y compara el log con los IDs de la matriz. Revisa con el responsable si cada comprobación demuestra el escenario completo.</li></ol>
+<aside class="callout"><strong>Criterio de revisión</strong><p>Una evidencia válida identifica la operación, la identidad y el resultado observado. Un requisito atendido mediante reutilización aparece explícitamente en el informe de entrega.</p></aside>
+</section>
+<section class="lesson" id="openspec-kiro-y-entornos-con-agente"><p class="eyebrow">Herramientas</p><h2>OpenSpec, Kiro y entornos con agente</h2>
+<p>En el curso, OpenSpec organiza la especificación y el agente implementa tareas a partir del contrato revisado. Kiro aporta su propio flujo de requisitos, diseño y tareas, con variantes que empiezan por el comportamiento o por el diseño técnico. Si el equipo usa el editor de Kiro con OpenSpec, referencia los artefactos acordados en la tarea para evitar decisiones duplicadas en dos carpetas. [<a href="apendice-b.html#ref-15">15</a>, <a href="apendice-b.html#ref-16">16</a>]</p>
+<h3>Entorno de ejecución</h3>
+<p>OEC.sh describe un contenedor auxiliar de desarrollo con asistentes de terminal y código de addons montado. Un montaje facilita inspeccionar dependencias y ejecutar el caso en la misma versión. Para el curso configura un checkout de desarrollo y base aislada. Define explícitamente qué rutas puede modificar el agente, qué credenciales se le entregan y si el entorno puede alcanzar otros servicios. [<a href="apendice-b.html#ref-17">17</a>]</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Capa</th><th scope="col">Qué decide el equipo</th></tr></thead><tbody><tr><td>Especificación</td><td>Dónde está el requisito aprobado y quién lo cambia</td></tr><tr><td>Agente</td><td>Qué tarea ejecuta y a qué archivos tiene acceso</td></tr><tr><td>Entorno Odoo</td><td>Versión, edición, dependencias y base sintética</td></tr><tr><td>Automatización</td><td>Qué puede disparar un hook y quién autoriza su ejecución</td></tr><tr><td>Entrega</td><td>Qué comprobaciones reproduce un revisor antes de aceptar</td></tr></tbody></table></div>
+<h3>Diferenciar dos usos de IA</h3>
+<p>La IA para desarrollo redacta o revisa código y pruebas. Una IA integrada en la operación del ERP procesaría documentos, consultas u otros datos del negocio. GetOdooAi describe ejemplos comerciales de automatización de documentos y consultas. Si se propone esa integración, diseña un cambio propio con contrato de entrada, validación humana, tratamiento de errores y permisos de escritura. El laboratorio usa IA durante el desarrollo. [<a href="apendice-b.html#ref-18">18</a>]</p>
+<aside class="callout"><strong>Ejercicio</strong><p>Dibuja qué puede leer y escribir un asistente que revisa COMP-04. Justifica por qué basta el addon, el código de referencia y una base de ensayo.</p></aside>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="3-especificaciones-verificables.html">← 3. Especificaciones verificables</a></span><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20 →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

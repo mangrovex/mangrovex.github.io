@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>Verificación del laboratorio | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a aria-current=page href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>Verificación del laboratorio</h1>
+
+<section class="lesson">
+<p>El addon <code>lab_internal_request</code> quedó instalado con
+versión <code>20.0.1.0.0</code> en la base temporal
+<code>curso_solicitudes20</code>. Se ejecutaron los seis casos del addon
+al instalar y al actualizar. Resultado en ambas ejecuciones: <strong>6
+de 6, sin fallos ni errores</strong>.</p>
+<ul>
+<li>Odoo Server <strong>20.0-20261123</strong>, imagen
+<code>odoo:20.0</code> con digest
+<code>sha256:6709a38456a588273462c83400a0b6dbe09038deefc05846a8d3d25231dbb82e</code>.</li>
+<li>PostgreSQL <strong>16.16</strong>.</li>
+<li>OpenSpec <strong>2.4.1</strong>.
+<code>openspec validate add-internal-requests --strict</code> pasó.</li>
+<li>Ejecución en contenedores aislados, sin puertos publicados. La base
+y los contenedores se retiraron al terminar.</li>
+<li>El recorrido manual en navegador queda pendiente. La instalación
+cargó los grupos, los accesos y la definición de las vistas.</li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Prueba</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COMP-01</td>
+<td><code>test_attribution</code></td>
+<td>El servidor fija usuario y compañía actual.</td>
+</tr>
+<tr>
+<td>COMP-02</td>
+<td><code>test_blank_title</code></td>
+<td>El título de espacios provoca rechazo y no se conserva una
+solicitud.</td>
+</tr>
+<tr>
+<td>COMP-03</td>
+<td><code>test_requester_scope</code></td>
+<td>El solicitante solo accede a registros propios de compañías
+habilitadas.</td>
+</tr>
+<tr>
+<td>COMP-04</td>
+<td><code>test_supervisor_scope</code></td>
+<td>El supervisor accede a las compañías habilitadas y se le deniega una
+lectura directa fuera de ellas.</td>
+</tr>
+<tr>
+<td>COMP-05</td>
+<td><code>test_write_and_unlink_denied</code></td>
+<td>Se deniega actualizar y borrar a ambos roles.</td>
+</tr>
+<tr>
+<td>COMP-06</td>
+<td><code>test_unassigned_user_denied</code></td>
+<td>Se deniega consultar y crear a un usuario interno sin rol.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="extractos-del-registro-de-odoo">Extractos del registro de
+Odoo</h3>
+<p>La instalación también enumeró dos casos de Web en el resumen global.
+Los seis casos propios del addon se identifican por clase y método.</p>
+<h4 id="instalación">Instalación</h4>
+<pre class="text"><code>Starting TestInternalRequest.test_attribution ...
+Starting TestInternalRequest.test_blank_title ...
+Starting TestInternalRequest.test_requester_scope ...
+Starting TestInternalRequest.test_supervisor_scope ...
+Starting TestInternalRequest.test_unassigned_user_denied ...
+Starting TestInternalRequest.test_write_and_unlink_denied ...
+0 failed, 0 error(s) of 8 tests when loading database &#39;curso_solicitudes20&#39;</code></pre>
+<h4 id="actualización">Actualización</h4>
+<pre class="text"><code>Starting TestInternalRequest.test_attribution ...
+Starting TestInternalRequest.test_blank_title ...
+Starting TestInternalRequest.test_requester_scope ...
+Starting TestInternalRequest.test_supervisor_scope ...
+Starting TestInternalRequest.test_unassigned_user_denied ...
+Starting TestInternalRequest.test_write_and_unlink_denied ...
+0 failed, 0 error(s) of 6 tests when loading database &#39;curso_solicitudes20&#39;</code></pre>
+</section>
+<nav class="next-pages" aria-label="Laboratorio"><a href="practicas.html">← Prácticas del laboratorio</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

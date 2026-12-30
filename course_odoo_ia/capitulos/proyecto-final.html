@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>Proyecto final | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a aria-current=page href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>Proyecto final</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#ampliar-el-caso-sin-perder-trazabilidad">Ampliar el caso sin perder trazabilidad</a></li></ul></nav>
+<section class="lesson" id="ampliar-el-caso-sin-perder-trazabilidad"><p class="eyebrow">Transferencia</p><h2>Ampliar el caso sin perder trazabilidad</h2>
+<p>Operaciones pide clasificar las solicitudes por prioridad. Propón una versión que permita elegir Normal o Alta al crear, con valor por defecto Normal. Incluye filtro de Alta en la lista y conserva el alcance multiempresa. En esta práctica el filtro se aplica sobre los registros donde el usuario ya tiene permiso de lectura.</p>
+<h3>Entregables</h3>
+<ol><li>Cambio update-request-priority con propuesta, diseño, tareas y delta. Registra el efecto en datos previos y qué vista o filtro puedes reutilizar.</li><li>Addon actualizado, instalable y comprobado mediante actualización sobre datos de la versión inicial.</li><li>Pruebas nuevas de prioridad y resultados de los escenarios previos de autorización.</li><li>Registro de una iteración de IA, con tarea delegada, diff revisado y correcciones aplicadas.</li><li>Acta de revisión con versiones, comando, salida, hallazgos y resultado final.</li></ol>
+<h3>Rúbrica · 100 puntos</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Criterio</th><th scope="col">Puntos</th><th scope="col">Evidencia</th></tr></thead><tbody><tr><td>Contrato funcional</td><td>25</td><td>Escenarios claros, datos previos y alcance revisado</td></tr><tr><td>Implementación Odoo 20</td><td>25</td><td>Campo, valor por defecto, filtro y carga del módulo</td></tr><tr><td>Autorización</td><td>25</td><td>COMP-03 a COMP-06 y consulta con filtro</td></tr><tr><td>Pruebas y entrega</td><td>15</td><td>Instalación, actualización y evidencia reproducible</td></tr><tr><td>Uso de IA y gobernanza</td><td>10</td><td>Contexto aprobado, permisos mínimos y diff revisado</td></tr></tbody></table></div>
+<h3>Guía de corrección</h3>
+<p>Puedes usar fields.Selection con claves técnicas estables. Añade el requisito de prioridad mediante ADDED Requirements y usa MODIFIED Requirements si cambias un requisito vigente, incluyendo sus escenarios que sigan aplicando. Define el tratamiento de registros previos y verifícalo en una base que ya tenga solicitudes. Añade una vista de búsqueda con un filtro por el valor técnico de Alta. La prueba de interfaz debe confirmar que el filtro reduce los resultados dentro del alcance del usuario.</p>
+<aside class="callout"><strong>Aprobación</strong><p>Objetivo sugerido de 80 puntos o más con todas las pruebas de autorización pasando.</p></aside>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="9-entrega.html">← 9. Entrega</a></span><a href="apendice-a.html">Apéndice A →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

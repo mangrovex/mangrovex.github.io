@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>9. Entrega | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a aria-current=page href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>9. Entrega</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#cerrar-el-cambio-y-actualizar-la-base">Cerrar el cambio y actualizar la base</a></li><li><a href="#comparar-un-addon-generado-con-uno-existente">Comparar un addon generado con uno existente</a></li></ul></nav>
+<section class="lesson" id="cerrar-el-cambio-y-actualizar-la-base"><p class="eyebrow">Operación</p><h2>Cerrar el cambio y actualizar la base</h2>
+<h3>Evidencia que acompaña al pull request</h3>
+<ul><li>Propuesta y delta revisados, con referencias a REG-01 y SEC-01 a SEC-03.</li><li>Matriz de escenarios, capturas sintéticas y log de instalación limpia y actualización.</li><li>Diff del addon, versión de Odoo, prueba de permisos y registro de decisiones de producto.</li><li>Impacto de migración, procedimiento de recuperación acordado y pendientes visibles.</li></ul>
+<h3>9.1 Actualización en un entorno de ensayo</h3>
+<p>Repite la actualización sobre una copia de prueba representativa. Conserva datos, filestore y revisión del código como conjunto recuperable. Registra qué cambió en XML IDs, datos y permisos. Ajusta el procedimiento si la nueva versión introduce campos obligatorios o convierte reglas antiguas.</p>
+<p>Al migrar desde una serie anterior, reconstruye la matriz efectiva de acceso y compárala con ir.access. Incluye usuarios con varios grupos y varias compañías. Confirma también sintaxis de vistas, dependencias Community y campos usados en datos de usuario. [<a href="apendice-b.html#ref-4">4</a>, <a href="apendice-b.html#ref-8">8</a>]</p>
+<h3>9.2 Archivo en OpenSpec</h3>
+<p>Cuando el cambio cumpla sus escenarios y tenga aprobación, incorpora los deltas a la spec vigente con el flujo de archivo de la versión de OpenSpec instalada. Comprueba que el árbol final conserva los IDs de requisitos y escenarios. Vincula la revisión de la spec con la revisión del addon y el despliegue que la hace efectiva.</p>
+<h3>Lista de aceptación</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Pregunta</th><th scope="col">Evidencia</th></tr></thead><tbody><tr><td>¿Qué se pidió?</td><td>Propuesta, requisito e ID del escenario</td></tr><tr><td>¿Quién lo aprobó?</td><td>Revisión de producto, seguridad y mantenimiento</td></tr><tr><td>¿Qué se probó?</td><td>Matriz de acceso, suite y recorrido de interfaz</td></tr><tr><td>¿Dónde se puede reproducir?</td><td>Versiones, configuración local y base sintética</td></tr><tr><td>¿Cómo se vuelve al estado anterior?</td><td>Copia de datos y filestore y versión anterior del código</td></tr></tbody></table></div>
+<aside class="callout callout-caution"><strong>Cuidado</strong><p>Los resultados pendientes quedan registrados con su responsable. Una actualización con un resultado desconocido en un escenario de autorización se mantiene en revisión.</p></aside>
+</section>
+<section class="lesson" id="comparar-un-addon-generado-con-uno-existente"><p class="eyebrow">Decisión técnica</p><h2>Comparar un addon generado con uno existente</h2>
+<p>El artículo de OdoMate enfrenta dos addons de listas de tareas para Odoo 19 Community. El proveedor de uno de ellos reportó coincidencia en el flujo central y diferencias en pruebas, visibilidad de registros, salvaguardas al sustituir listas e historial de adopción. Usa el caso para diseñar una comparación reproducible en tu instancia objetivo. [<a href="apendice-b.html#ref-12">12</a>]</p>
+<h3>Preparar una comparación</h3>
+<p>Fija versión, edición, módulos instalados, datos y perfiles. Escribe los mismos escenarios para ambas alternativas. Examina el paquete y sus dependencias y ejecuta las pruebas bajo las mismas condiciones. Cuando falte acceso a código, licencia o entorno, registra la evidencia como pendiente.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Criterio</th><th scope="col">Qué observar</th></tr></thead><tbody><tr><td>Cobertura funcional</td><td>Casos principales, flujo interrumpido y reglas de cálculo</td></tr><tr><td>Seguridad y pérdida de datos</td><td>Aislamiento por rol y compañía, operaciones denegadas y confirmaciones</td></tr><tr><td>Verificación</td><td>Casos repetibles, datos de prueba y actualización de una copia</td></tr><tr><td>Encaje técnico</td><td>Dependencias Community, integración ORM y revisión de consultas</td></tr><tr><td>Operación y propiedad</td><td>Licencia, mantenedor, versiones compatibles y costo de actualización</td></tr></tbody></table></div>
+<h3>Práctica · Elaborar una recomendación</h3>
+<p>Supón que existe un addon de terceros que registra solicitudes. Compara esa opción con el laboratorio usando los seis escenarios del curso. Incluye al menos un escenario con lectura fuera de la compañía habilitada, otro con actualización de datos existentes y una comprobación del responsable de mantenimiento. Usa etiquetas «cumple», «brecha» o «pendiente» y adjunta evidencia a cada una.</p>
+<aside class="callout"><strong>Criterio de decisión</strong><p>Exige evidencia de los permisos críticos antes de recomendar una opción. La adopción reportada y la cobertura de pruebas aportan información distinta a la demostración de que el addon funciona con tus datos y dependencias.</p></aside>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="8-gobierno.html">← 8. Gobierno</a></span><a href="proyecto-final.html">Proyecto final →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

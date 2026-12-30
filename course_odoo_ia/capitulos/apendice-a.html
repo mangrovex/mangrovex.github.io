@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>Apéndice A | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a aria-current=page href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>Apéndice A</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#respuestas-y-patrones-reutilizables">Respuestas y patrones reutilizables</a></li></ul></nav>
+<section class="lesson" id="respuestas-y-patrones-reutilizables"><p class="eyebrow">Soluciones</p><h2>Respuestas y patrones reutilizables</h2>
+<h3>Laboratorio 1 · Orden de carga</h3>
+<p>El manifiesto declara dependencias. Las importaciones hacen visible el modelo al registro de Odoo. Después se cargan los datos del módulo en el orden indicado. Una validación de negocio que se aplica a importaciones pertenece al modelo. Un cambio de UI sobre esa validación puede orientar al usuario mediante un mensaje.</p>
+<h3>Laboratorio 2 · Propuesta de la IA fuera de alcance</h3>
+<p>Identifica el controlador y sus archivos en el diff. Solicita una revisión limitada al alcance original y revalida las pruebas. Si producto confirma que necesita una API, crea un cambio con actores autorizados, contrato, alcance multiempresa y pruebas específicas antes de implementarla.</p>
+<h3>Laboratorio 3 · Matriz esperada</h3>
+<p>Con ambas compañías habilitadas, cada solicitante ve solamente su solicitud. El supervisor ve ambas. Al deshabilitar B, el supervisor ve la solicitud de A. La cuenta sin rol carece de creación y lectura. Los registros conservados después de -u mantienen el mismo comportamiento.</p>
+<h3>Plantilla breve de evidencia</h3>
+<div class="listing"><pre><code>Cambio:
+Commit del addon:
+Odoo 20.0 CE · commit o paquete:
+PostgreSQL / Python:
+Base de prueba:
+Escenario | Prueba o recorrido | Resultado | Evidencia
+Revisión funcional:
+Revisión de permisos:
+Incidencias pendientes:</code></pre></div>
+<h3>Preguntas de repaso</h3>
+<ol><li>¿Qué implica dejar vacío group_id en ir.access? Aplica una restricción global para las operaciones especificadas.</li><li>¿Por qué probar con with_user? Para verificar el comportamiento bajo una identidad representativa y sin modo superusuario.</li><li>¿Qué demuestra un check de CI sobre rutas? Que el cambio cumple una regla estructural. La revisión humana interpreta qué permisos o políticas cambian.</li><li>¿Cuándo se modifica la spec? Cuando cambia el comportamiento acordado, con revisión antes de incorporar ese cambio al código.</li></ol>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="proyecto-final.html">← Proyecto final</a></span><a href="apendice-b.html">Apéndice B →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>2. Especificación | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a aria-current=page href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>2. Especificación</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#comprobar-que-resuelve-odoo">Comprobar qué resuelve Odoo</a></li><li><a href="#del-pedido-al-contrato">Del pedido al contrato</a></li><li><a href="#seis-preguntas-para-especificar">Seis preguntas para especificar</a></li><li><a href="#propuesta-delta-diseno-y-tareas">Propuesta, delta, diseño y tareas</a></li><li><a href="#especificar-los-limites-de-acceso">Especificar los límites de acceso</a></li></ul></nav>
+<section class="lesson" id="comprobar-que-resuelve-odoo"><p class="eyebrow">Descubrimiento</p><h2>Comprobar qué resuelve Odoo</h2>
+<p>Antes de diseñar un addon, identifica el resultado de negocio y comprueba si puedes obtenerlo con la configuración disponible en la versión y edición objetivo. El laboratorio fija Odoo 20.0 Community. Revisar una función en otra serie o edición solo aporta una pista.</p>
+<h3>2.1 Revisar el estándar con evidencia</h3>
+<ol><li>Identifica la aplicación y el escenario que el usuario intenta completar.</li><li>Reproduce el escenario con datos sintéticos. Registra versión, dependencias, menú o modelo, identidad y resultado.</li><li>Documenta la brecha que queda. Decide entre configurar, extender un modelo existente, evaluar un addon de terceros o crear un addon propio.</li><li>Si se reutiliza una capacidad, comunica la decisión y enlaza la prueba que confirma que cubre el requisito.</li></ol>
+<h3>Caso de lectura · Un informe ya existente</h3>
+<p>OdoMate relata que en Odoo 19 su generador reutilizó la medida estándar de descuentos de Ventas, agregó una comprobación y explicó el uso en la guía. El resumen de entrega omitió esa decisión. Un revisor tuvo que abrir los archivos para entender qué se había resuelto. [<a href="apendice-b.html#ref-11">11</a>]</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Resultado del análisis</th><th scope="col">Evidencia que debe quedar</th></tr></thead><tbody><tr><td>Cubierto por configuración</td><td>Pasos, identidad y prueba de aceptación</td></tr><tr><td>Cubierto mediante extensión</td><td>Modelo de origen, dependencia y brecha concreta</td></tr><tr><td>Nuevo desarrollo justificado</td><td>Regla ausente y costo de mantenerla</td></tr><tr><td>Pendiente de comprobación</td><td>Hipótesis, responsable y acción siguiente</td></tr></tbody></table></div>
+<h3>Aplicación al laboratorio</h3>
+<p>Si operaciones pide «otra lista para ver solo mis solicitudes», reproduce el caso con el solicitante del addon. Su lista ya se limita por permisos a sus propios registros dentro de las compañías seleccionadas. Registra COMP-03 y la prueba de filtrado. Si el pedido es para un supervisor que quiere alternar entre «propias» y «todas», define un requisito de interfaz y verifica que el filtro conserve el alcance autorizado.</p>
+<aside class="callout"><strong>Entregable</strong><p>Escribe una línea de cierre para el usuario que indique qué se reutilizó, dónde se usa y con qué evidencia se comprobó.</p></aside>
+</section>
+<section class="lesson" id="del-pedido-al-contrato"><p class="eyebrow">Caso de estudio</p><h2>Del pedido al contrato</h2>
+<p>El equipo de operaciones recibe pedidos internos de material por canales informales. Quiere conservar un registro que permita localizar quién lo levantó y en qué compañía se originó. El alcance inicial cubre captura y consulta.</p>
+<h3>2.2 Propuesta · add-internal-requests</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Decisión</th><th scope="col">Alcance acordado para el ejercicio</th></tr></thead><tbody><tr><td>REG-01</td><td>Al crear se fija solicitante y compañía actual en el servidor.</td></tr><tr><td>SEC-01</td><td>El solicitante consulta solo sus propios registros dentro de las compañías habilitadas en la sesión.</td></tr><tr><td>SEC-02</td><td>El supervisor consulta todos los registros dentro de esas compañías.</td></tr><tr><td>SEC-03</td><td>Los dos roles pueden crear. La actualización y eliminación quedan excluidas para ambos.</td></tr></tbody></table></div>
+<p>Los títulos vacíos o compuestos únicamente por espacios se rechazan. El detalle es opcional. El formulario permite capturar título y detalle. La lista muestra título, compañía y solicitante. El supuesto de negocio es que una solicitud queda como constancia después de guardarse.</p>
+<h3>2.3 Límites y preguntas</h3>
+<p>Aprobaciones, notificaciones, portal, adjuntos, integraciones y eliminación por política de retención se discutirían como cambios posteriores. Si el responsable aún no decide quién corrige una solicitud, registra la pregunta y conserva el comportamiento de esta versión hasta que se apruebe el cambio.</p>
+<h3>2.4 Matriz de acceso acordada</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Identidad</th><th scope="col">Crear</th><th scope="col">Leer</th><th scope="col">Editar / borrar</th></tr></thead><tbody><tr><td>Interno sin rol</td><td>No</td><td>No</td><td>No</td></tr><tr><td>Solicitante</td><td>Compañía actual</td><td>Propios de compañías habilitadas</td><td>No</td></tr><tr><td>Supervisor</td><td>Compañía actual</td><td>Todos de compañías habilitadas</td><td>No</td></tr></tbody></table></div>
+<p>El supervisor hereda el rol de solicitante. «Habilitadas» se refiere al conjunto activo para el entorno de esta operación. La compañía actual es la que Odoo devuelve en env.company. Prueba ambos conceptos con un usuario autorizado para dos compañías y solo una seleccionada.</p>
+<aside class="callout"><strong>Punto de control</strong><p>Antes de implementar, el dueño funcional aprueba el alcance. El responsable de seguridad aprueba la matriz y sus ejemplos negativos.</p></aside>
+</section>
+<section class="lesson" id="seis-preguntas-para-especificar"><p class="eyebrow">Entrevista funcional</p><h2>Seis preguntas para especificar</h2>
+<p>Usa estas preguntas para entrevistar al responsable de un proceso y detectar decisiones pendientes. La ficha se adapta de la lectura sobre especificación de flujos de OdoMate. Para informes, detalla origen, agrupaciones, filtros, totales y formato. Para integraciones, examina contratos, autenticación, reintentos e idempotencia. [<a href="apendice-b.html#ref-9">9</a>]</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Pregunta</th><th scope="col">Respuesta para solicitudes internas</th></tr></thead><tbody><tr><td>¿Qué inicia el proceso?</td><td>Guardar una solicitud desde el formulario o crearla por el ORM.</td></tr><tr><td>¿Quién interviene y con qué alcance?</td><td>Solicitante, supervisor y usuario interno sin rol. Aplica la matriz de la propuesta.</td></tr><tr><td>¿Qué datos se requieren?</td><td>Título con contenido, detalle opcional, compañía actual y autor fijados en el servidor.</td></tr><tr><td>¿Qué estados y transiciones existen?</td><td>Registro persistido al guardar. El alcance no requiere campo de estado ni transiciones de aprobación.</td></tr><tr><td>¿A quién se notifica, cuándo y por qué canal?</td><td>El alcance inicial no incluye avisos. Los rechazos de validación se muestran a quien realiza la operación.</td></tr><tr><td>¿Qué ocurre en los límites?</td><td>Título en blanco, lectura de un registro ajeno y consulta fuera de la compañía habilitada.</td></tr></tbody></table></div>
+<h3>De una respuesta a una prueba</h3>
+<p>Identifica el actor, las condiciones, la acción y el efecto comprobable. Por ejemplo, un supervisor autorizado en A y B abre una sesión con solo A habilitada e intenta leer directamente una solicitud de B. Debe recibir una denegación. El escenario COMP-04 prueba ese límite y después verifica el resultado con A y B habilitadas.</p>
+<h3>Ejercicio · Entrevistar antes de programar</h3>
+<p>Un usuario pide «quiero que me avisen cuando esto esté listo». Completa la ficha del ZIP e identifica al menos dos decisiones sin resolver, como el evento que significa «listo» o el destinatario cuando cambia el responsable. Deja las respuestas pendientes en la propuesta. Convierte solo las decisiones acordadas en escenarios.</p>
+<aside class="callout"><strong>Resultado esperado</strong><p>La ficha indica explícitamente qué aspectos aplican, qué decisiones están aprobadas y qué escenarios deben observarse en Odoo.</p></aside>
+</section>
+<section class="lesson" id="propuesta-delta-diseno-y-tareas"><p class="eyebrow">OpenSpec</p><h2>Propuesta, delta, diseño y tareas</h2>
+<p>OpenSpec organiza el cambio en archivos Markdown. El delta describe lo que cambia y la spec vigente conserva el comportamiento aceptado. El diseño explica las decisiones técnicas y las tareas hacen auditable la ejecución. [<a href="apendice-b.html#ref-5">5</a>]</p>
+<div class="listing"><pre><code>openspec/
+  specs/
+    internal-requests/spec.md
+  changes/
+    add-internal-requests/
+      proposal.md
+      design.md
+      tasks.md
+      specs/internal-requests/spec.md</code></pre></div>
+<p>En un proyecto nuevo, la spec vigente de esta capacidad aparece al incorporar el primer cambio. Conserva proposal.md con el problema, el valor, el alcance y la matriz de «Del pedido al contrato». Registra la decisión de crear un modelo independiente en design.md, junto con el modelo de datos del capítulo 6.</p>
+<h3>Delta inicial · captura</h3>
+<div class="listing"><pre><code>## ADDED Requirements
+
+### Requirement: Captura atribuida (REG-01)
+El sistema SHALL registrar título no vacío y atribuir
+la solicitud al usuario y compañía actual del entorno.
+
+#### Scenario: COMP-01 Guardar una solicitud
+- **WHEN** un solicitante con rol guarda un título válido
+- **THEN** la solicitud queda atribuida al usuario autenticado
+- **AND** pertenece a la compañía actual del entorno
+
+#### Scenario: COMP-02 Rechazar título vacío
+- **WHEN** un solicitante guarda un título de solo espacios
+- **THEN** se informa un error y no queda una solicitud guardada</code></pre></div>
+<p>Añade el requisito de acceso de la página siguiente en el mismo archivo. Completa la propuesta y el diseño con decisiones verificables. Los encabezados y términos normativos del ejemplo siguen el formato de OpenSpec.</p>
+</section>
+<section class="lesson" id="especificar-los-limites-de-acceso"><p class="eyebrow">OpenSpec</p><h2>Especificar los límites de acceso</h2>
+<h3>Delta inicial · autorización</h3>
+<div class="listing"><pre><code>### Requirement: Acceso a solicitudes (SEC-01 a SEC-03)
+El módulo MUST limitar lectura según rol y compañías
+habilitadas, y reservar la creación a los dos roles.
+Esos roles carecen de edición y eliminación.
+
+#### Scenario: COMP-03 Lectura del solicitante
+- **WHEN** un solicitante consulta las solicitudes
+- **THEN** solo accede a las propias de compañías habilitadas
+
+#### Scenario: COMP-04 Lectura del supervisor
+- **WHEN** un supervisor consulta las solicitudes
+- **THEN** lee las de las compañías habilitadas
+- **AND** se deniega una lectura directa fuera de ese alcance
+
+#### Scenario: COMP-05 Operaciones denegadas
+- **WHEN** un rol del módulo edita o borra una solicitud
+- **THEN** la operación se deniega
+
+#### Scenario: COMP-06 Usuario sin rol
+- **WHEN** un empleado sin rol intenta crear o consultar
+- **THEN** el modelo le deniega esas operaciones</code></pre></div>
+<h3>Tareas del cambio</h3>
+<div class="listing"><pre><code>- [ ] 1.1 Crear estructura, modelo y validación (COMP-01/02).
+- [ ] 1.2 Declarar grupos y accesos (COMP-03/04/05/06).
+- [ ] 1.3 Publicar acción, menú, lista y formulario.
+- [ ] 1.4 Correr pruebas por identidad y recorrido de interfaz.
+- [ ] 1.5 Revisar evidencias y archivar el cambio aceptado.</code></pre></div>
+<p>Si la CLI está instalada, consulta openspec --help y ejecuta openspec validate add-internal-requests --strict desde el repositorio inicializado. Revisa además que cada escenario tenga una prueba o una comprobación manual identificable.</p>
+<aside class="callout"><strong>Resultado esperado</strong><p>La validación de formato queda registrada junto con la revisión humana de la semántica. Los IDs COMP vinculan escenarios y pruebas.</p></aside>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="1-preparacion.html">← 1. Preparación</a></span><a href="3-especificaciones-verificables.html">3. Especificaciones verificables →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>

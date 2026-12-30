@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Manuel Vega Ulloa">
+<title>5. Conceptos de Odoo 20 | greenbooks</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../code.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../"><img src="../assets/mangrovex.svg" alt="mangrovex"></a>
+<nav aria-label="Navegación principal"><a href="../#temario">Temario</a><a href="practicas.html">Prácticas</a><a href="../#laboratorio">Laboratorio</a></nav>
+</div></header>
+<div class="wrap reader">
+<nav class="chapter-nav" aria-label="Capítulos del curso"><p class="eyebrow">Capítulos</p><ol><li><a href="guia-de-estudio.html">Guía de estudio</a></li><li><a href="1-preparacion.html">1. Preparación</a></li><li><a href="2-especificacion.html">2. Especificación</a></li><li><a href="3-especificaciones-verificables.html">3. Especificaciones verificables</a></li><li><a href="4-desarrollo-asistido.html">4. Desarrollo asistido</a></li><li><a aria-current=page href="5-conceptos-de-odoo-20.html">5. Conceptos de Odoo 20</a></li><li><a href="6-implementacion.html">6. Implementación</a></li><li><a href="7-verificacion.html">7. Verificación</a></li><li><a href="8-gobierno.html">8. Gobierno</a></li><li><a href="9-entrega.html">9. Entrega</a></li><li><a href="proyecto-final.html">Proyecto final</a></li><li><a href="apendice-a.html">Apéndice A</a></li><li><a href="apendice-b.html">Apéndice B</a></li><li><a href="practicas.html">Prácticas del laboratorio</a></li></ol></nav>
+<main id="contenido" class="chapter">
+<p class="eyebrow">Odoo 20 Community · OpenSpec e IA</p>
+<h1>5. Conceptos de Odoo 20</h1>
+<nav class="sections" aria-label="En este capítulo"><ul><li><a href="#del-menu-al-registro-de-base-de-datos">Del menú al registro de base de datos</a></li><li><a href="#modelos-relaciones-y-reglas-de-negocio">Modelos, relaciones y reglas de negocio</a></li><li><a href="#extender-vistas-sin-cambiar-los-permisos">Extender vistas sin cambiar los permisos</a></li><li><a href="#elegir-la-extension-adecuada">Elegir la extensión adecuada</a></li></ul></nav>
+<section class="lesson" id="del-menu-al-registro-de-base-de-datos"><p class="eyebrow">Arquitectura</p><h2>Del menú al registro de base de datos</h2>
+<p>En Odoo, un addon empaqueta extensiones de servidor, datos de configuración y, cuando hace falta, recursos del navegador. El manifiesto describe dependencias y datos a cargar. Las importaciones Python registran modelos. Al abrir un menú, el cliente ejecuta una acción y usa vistas para operar con los registros del modelo. El ORM aplica las reglas y persiste los datos en PostgreSQL. [<a href="apendice-b.html#ref-3">3</a>, <a href="apendice-b.html#ref-4">4</a>, <a href="apendice-b.html#ref-19">19</a>]</p>
+<div class="listing"><pre><code>Menú -&gt; acción de ventana -&gt; vista lista / formulario
+                                 |
+                           operaciones ORM
+                                 |
+                     modelo y acceso -&gt; PostgreSQL</code></pre></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Concepto</th><th scope="col">En el laboratorio</th></tr></thead><tbody><tr><td>Nombre técnico del addon</td><td>lab_internal_request, visible en rutas e IDs externos</td></tr><tr><td>Nombre técnico del modelo</td><td>lab.internal.request, usado en ORM, vistas y accesos</td></tr><tr><td>Manifest y dependencias</td><td>base se carga antes del addon</td></tr><tr><td>Acción de ventana</td><td>action_requests apunta al modelo y a list,form</td></tr><tr><td>Vistas</td><td>list y form muestran campos del modelo</td></tr><tr><td>XML ID</td><td>lab_internal_request.action_requests identifica la acción por referencia estable</td></tr></tbody></table></div>
+<h3>Laboratorio de lectura</h3>
+<p>Activa el modo desarrollador, busca el menú de solicitudes y sigue su acción hasta la vista y su modelo. Localiza cada elemento en el ZIP. Dibuja dónde se verifica COMP-01, dónde se limita COMP-04 y qué componente muestra el resultado al usuario.</p>
+<h3>Diagnóstico por síntoma</h3>
+<p>Un modelo desconocido apunta a dependencias o importaciones. Un ID externo ausente apunta a referencia o carga. Un error de acceso en un modelo conocido se investiga con identidad, operación y dominio, incluida la compañía activa.</p>
+</section>
+<section class="lesson" id="modelos-relaciones-y-reglas-de-negocio"><p class="eyebrow">ORM</p><h2>Modelos, relaciones y reglas de negocio</h2>
+<p>Un recordset puede contener cero, uno o varios registros. self.env proporciona identidad, contexto y acceso a modelos. search filtra por un dominio y aplica el acceso de lectura. Con browse se construye una referencia por ID; la operación posterior sobre sus datos debe respetar los permisos. [<a href="apendice-b.html#ref-4">4</a>]</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Decisión</th><th scope="col">Opción en Odoo</th><th scope="col">Ejemplo</th></tr></thead><tbody><tr><td>Crear entidad propia</td><td>models.Model con _name</td><td>Solicitud interna</td></tr><tr><td>Extender una entidad</td><td>_inherit y dependencia declarada</td><td>Campo adicional sobre un modelo existente</td></tr><tr><td>Capturar datos temporales</td><td>models.TransientModel</td><td>Asistente de confirmación con alcance propio</td></tr><tr><td>Enlazar registros</td><td>Many2one, One2many, Many2many</td><td>Solicitud y compañía</td></tr><tr><td>Calcular dato derivado</td><td>Campo compute con dependencias</td><td>Total visible a partir de líneas autorizadas</td></tr></tbody></table></div>
+<p>Elige Many2one para apuntar a un registro padre. One2many representa el conjunto inverso de un Many2one. Many2many permite vincular varios registros por ambos lados. Comprueba cardinalidad, comportamiento al borrar y consistencia entre compañías.</p>
+<h3>Validación, cálculo y experiencia de usuario</h3>
+<ul><li>Usa @api.depends para declarar qué cambios invalidan un cálculo. Si guardas el resultado, revisa costo de recomputación y posibilidad de exposición indirecta.</li><li>Un @api.onchange ayuda a editar un formulario. Las importaciones, llamadas de servidor y creaciones desde el ORM necesitan sus propias garantías mediante reglas del modelo.</li><li>@api.constrains valida los campos declarados cuando participan en create o write. Si la regla depende de la ausencia de un campo u otros caminos de entrada, comprueba el comportamiento de esos casos y dónde imponerla.</li><li>Conserva la semántica de lotes al extender create. Revisa super(), operaciones sobre el recordset y consultas repetidas dentro de bucles.</li></ul>
+<aside class="callout"><strong>Comprobación</strong><p>En COMP-01 la atribución se fija en create antes de llamar al ORM. En COMP-02 la restricción de título se comprueba también fuera del formulario.</p></aside>
+</section>
+<section class="lesson" id="extender-vistas-sin-cambiar-los-permisos"><p class="eyebrow">Interfaz y acceso</p><h2>Extender vistas sin cambiar los permisos</h2>
+<p>La interfaz presenta el estado y permite iniciar operaciones. Para modificar una vista existente, declara inherit_id y aplica un xpath estable sobre una estructura conocida. Localiza el XML ID y el elemento en el checkout fijado. Si la estructura cambia en una actualización, la prueba de instalación y el recorrido de UI deben detectarlo. [<a href="apendice-b.html#ref-19">19</a>]</p>
+<h3>Datos del módulo</h3>
+<p>Los archivos data del manifiesto se cargan en su orden. Define los grupos antes de referenciarlos en el CSV y la acción antes de declararla en el menú. Mantén los XML IDs estables si otros addons los referencian. Usa noupdate para datos que deban conservar modificaciones de la instancia y planifica cómo aplicar cambios posteriores a esos registros. [<a href="apendice-b.html#ref-19">19</a>, <a href="apendice-b.html#ref-20">20</a>]</p>
+<h3>Seguridad multiempresa</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Mecanismo</th><th scope="col">Verificación</th></tr></thead><tbody><tr><td>Menú y modificadores XML</td><td>El usuario encuentra las acciones de su rol y ve los campos esperados</td></tr><tr><td>ir.access con grupo</td><td>Se conceden solo operaciones y registros del dominio aplicable</td></tr><tr><td>ir.access sin grupo</td><td>Se limita el conjunto para todos los roles sujetos a la restricción</td></tr><tr><td>company_id y compañía del entorno</td><td>El registro pertenece a la compañía prevista</td></tr><tr><td>check_company en relaciones pertinentes</td><td>La relación cumple la consistencia entre compañías</td></tr></tbody></table></div>
+<p>La consistencia relacional y la visibilidad son comprobaciones distintas. En el laboratorio, la compañía actual atribuye el alta y el dominio global usa el conjunto habilitado para acotar la lectura. Si el diseño añade relaciones con modelos restringidos por compañía, evalúa _check_company_auto y check_company en los campos pertinentes. [<a href="apendice-b.html#ref-4">4</a>, <a href="apendice-b.html#ref-19">19</a>]</p>
+<aside class="callout callout-caution"><strong>Cuidado</strong><p>Si un supervisor puede abrir un registro fuera de alcance, revisa ir.access y el contexto de compañías. Un filtro de lista o un campo invisible no aplica una restricción de lectura en el servidor.</p></aside>
+</section>
+<section class="lesson" id="elegir-la-extension-adecuada"><p class="eyebrow">Guías aplicadas</p><h2>Elegir la extensión adecuada</h2>
+<p>El índice How-to de Odoo 20 reúne rutas de servidor, frontend y actualización. Empieza por el mecanismo más directo que satisfaga el escenario. Estas extensiones se estudian como diseño para un cambio posterior al laboratorio. [<a href="apendice-b.html#ref-19">19</a>, <a href="apendice-b.html#ref-20">20</a>]</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Si el requisito pide…</th><th scope="col">Considera…</th><th scope="col">Construye una prueba de…</th></tr></thead><tbody><tr><td>Un comprobante por solicitud</td><td>Acción de informe y plantilla QWeb</td><td>Documento, idioma y acceso del usuario que lo imprime</td></tr><tr><td>Análisis por compañía y prioridad</td><td>Vistas de búsqueda, agrupación y análisis del modelo</td><td>Totales y alcance según rol</td></tr><tr><td>Métricas sobre datos de varios modelos</td><td>Un modelo de informe tras definir granularidad y joins</td><td>Conteos sin duplicación y seguridad del modelo de informe</td></tr><tr><td>Textos en varios idiomas</td><td>Extracción de traducciones y archivos i18n</td><td>Etiquetas y mensajes en el idioma objetivo</td></tr><tr><td>Una interacción que las vistas no cubren</td><td>Campo, vista o acción de cliente con Owl y assets</td><td>Interacción, estados de carga y denegación de acceso</td></tr><tr><td>Pasar a otra serie de Odoo</td><td>Adaptar código y datos, restaurar una copia y ensayar</td><td>Instalación limpia y actualización con datos previos</td></tr></tbody></table></div>
+<h3>Ejercicio · Comprobante de solicitud</h3>
+<p>Escribe un delta para un comprobante que contenga título, autor y compañía de una solicitud visible. Decide si requiere QWeb PDF o si basta una vista que se pueda consultar. Prueba de diseño: un supervisor con A habilitada no puede imprimir un registro de B. Indica cómo verificarías la acción de informe bajo esa identidad.</p>
+<h3>Ejercicio · Actualización entre versiones</h3>
+<p>Conserva el nombre técnico, las referencias externas y una copia de los datos a verificar. Haz una lista de métodos, vistas, traducciones y accesos que revisarías en la versión objetivo. Distingue actualizar el addon con -u sobre Odoo 20 de migrar una base desde otra serie. Una actualización limpia por sí sola no prueba la conversión de datos históricos.</p>
+</section>
+<nav class="next-pages" aria-label="Recorrido del curso"><span><a href="4-desarrollo-asistido.html">← 4. Desarrollo asistido</a></span><a href="6-implementacion.html">6. Implementación →</a></nav>
+</main>
+</div>
+<footer class="wrap footer"><a href="../">Inicio del curso</a><a href="../material/Curso-Odoo-20-Community-OpenSpec-IA.pdf">Manual PDF</a></footer>
+</body>
+</html>
