@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" fill="none">
+<defs>
+<linearGradient id="blue" x1="0" y1=".3" x2=".94" y2=".8"><stop stop-color="#72b4ff"/><stop offset=".5" stop-color="#2664f5"/><stop offset="1" stop-color="#1345c5"/></linearGradient>
+<linearGradient id="paper" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f4faff"/><stop offset="1" stop-color="#cfe1ff"/></linearGradient>
+<linearGradient id="mint" x2=".7" y2=".9"><stop stop-color="#55e9c4"/><stop offset="1" stop-color="#009c8a"/></linearGradient>
+<linearGradient id="glass" x2=".8" y2=".7"><stop stop-color="#ecfbff"/><stop offset="1" stop-color="#8ebaff"/></linearGradient>
+<filter id="shadow" x="-50%" y="-60%" width="200%" height="250%"><feGaussianBlur stdDeviation="15"/></filter>
+<pattern id="mesh" width="80" height="44" patternUnits="userSpaceOnUse"><path d="M0 0L80 44M80 0L0 44" stroke="#729eee" stroke-width=".7" opacity=".4"/></pattern>
+<radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+<mask id="oval"><ellipse cx="300" cy="224" rx="317" ry="200" fill="url(#fade)"/></mask>
+<path id="base" d="M-125 -140Q-125 -153 -111 -153H111Q125 -153 125 -140V140Q125 153 111 153H-111Q-125 153 -125 140Z"/>
+<g id="node"><circle r="13" fill="#dcecff" stroke="#91b6ff"/><circle r="6" fill="#3568f5" stroke="white" stroke-width="2"/></g>
+</defs>
+<path fill="url(#mesh)" mask="url(#oval)" d="M0 0H600V410H0Z"/>
+<g stroke="#739ff7" stroke-width="1.6" stroke-linejoin="round"><path d="M12 223l69-38 39 21 85-47M288 291l124 69 108-59V234l67-36M353 107l93-51 93 51v46l-70 39"/><path d="M120 316l-69-38 112-62M102 93l62-34 94 52M462 213l103 57" stroke-dasharray="4 5"/></g>
+<use href="#node" x="81" y="185"/><use href="#node" x="539" y="107"/><use href="#node" x="520" y="301"/><use href="#node" x="120" y="316"/>
+<path d="M82 258L317 119 531 242 301 382Z" fill="#245acf" opacity=".28" filter="url(#shadow)"/>
+<g transform="matrix(.85 .47 -.78 .44 305 251)"><use href="#base" fill="#1549bd"/><use href="#base" x="-8" y="-8" fill="url(#blue)" stroke="#86caff" stroke-width="2"/></g>
+<g transform="matrix(.85 .47 -.78 .44 305 218)">
+<use href="#base" fill="#82afff" stroke="#5187ee"/><use href="#base" x="-5" y="-5" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+</g>
+<g transform="matrix(.85 .47 -.78 .44 305 184)">
+<use href="#base" fill="#89b3f9"/><use href="#base" x="-4" y="-4" fill="url(#paper)" stroke="white" stroke-width="2"/>
+<path fill="#245ce3" d="M-105 -112h9v18h-9zm14-10h9v28h-9zm14-10h9v38h-9z"/>
+<text x="-53" y="-100" font-family="Arial,sans-serif" font-weight="bold" font-size="28" letter-spacing="2" fill="#173478">SAPT2</text>
+<rect x="-105" y="-74" width="202" height="7" rx="3" fill="#afc8f2"/>
+<rect x="-105" y="-59" width="142" height="7" rx="3" fill="#ccddf6"/>
+<rect x="-105" y="-29" width="202" height="26" rx="4" fill="#2763ed"/>
+<path d="M-105 1V91H97V1M-105 23H97M-105 46H97M-105 69H97M-56-28V91M43-28V91" stroke="#a9c7f8" stroke-width="2"/>
+<path d="M-94 11h23m29 0h59m40 0h25M-94 35h23m29 0H7m50 0h25M-94 58h23m29 0h68m31 0h25M-94 80h23m29 0h49m50 0h25" stroke="#90b3f0" stroke-width="5" stroke-linecap="round"/>
+<path d="M-92 -16h18m35 0h50m50 0h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M-104 112h64M-34 112h26" stroke="#4478ed" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g transform="translate(425 196) skewY(-21)">
+<rect x="-40" y="-40" width="86" height="91" rx="20" fill="#05756c"/>
+<rect x="-48" y="-45" width="86" height="91" rx="20" fill="url(#mint)" stroke="#a5ffeb" stroke-width="2"/>
+<path d="M-26 0l14 15 29-32" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(114 115) skewY(23)"><rect x="-4" y="5" width="92" height="51" rx="11" fill="#123cb1"/><rect width="92" height="51" rx="11" fill="url(#blue)" stroke="#a3caff"/><text x="46" y="34" text-anchor="middle" font-family="monospace" font-size="24" font-weight="bold" fill="white">.CSV</text></g>
+<g stroke="#719ffb" stroke-width="2"><path d="M210 31v16m-8-8h16M570 230v16m-8-8h16M49 136v14m-7-7h14M340 363v14m-7-7h14"/></g>
+</svg>
