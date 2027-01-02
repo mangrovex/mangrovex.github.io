@@ -120,7 +120,7 @@
 
     /* libros */
     #libros{padding-top:64px;padding-bottom:64px;scroll-margin-top:40px}
-    .books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+    .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:760px}
     .book{display:flex;flex-direction:column}
     .book-cover{display:block;border-radius:10px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}
     a.book-cover:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(11,46,79,.45)}
@@ -311,18 +311,11 @@
     <div class="sec-head">
       <div>
         <h2 id="titulo-libros"><small>// libros</small>Libros</h2>
-        <p>Libros de Manuel Vega sobre experiencia de usuario, procesos e implementación de Odoo.</p>
+        <p>Libros de Manuel Vega sobre procesos e implementación de Odoo.</p>
         <p><a href="greenbooks/">Explorar la serie greenbooks →</a></p>
       </div>
     </div>
     <div class="books">
-      <article class="book" id="iniciativa-libro-ux">
-        <a class="book-cover" href="que-funcione-de-verdad/" tabindex="-1" aria-hidden="true"><img src="assets/libros/que-funcione-de-verdad.png" width="640" height="880" loading="lazy" alt=""></a>
-        <h3>Que funcione de verdad</h3>
-        <p class="topic">Experiencia de usuario</p>
-        <p class="about">De la primera conversación a la mejora continua. Gratuito, con diez laboratorios para practicar con ChatGPT y Codex.</p>
-        <div class="links"><a href="que-funcione-de-verdad/">Leer el libro →</a><a href="que-funcione-de-verdad/que-funcione-de-verdad.pdf">Descargar PDF</a></div>
-      </article>
       <article class="book" id="iniciativa-libro-bpm">
         <a class="book-cover" href="procesos-que-piensan/" tabindex="-1" aria-hidden="true"><img src="assets/libros/procesos-que-piensan.png" width="640" height="880" loading="lazy" alt=""></a>
         <h3>Procesos que piensan</h3>
